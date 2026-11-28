@@ -20,6 +20,7 @@ import { GameDataProvider, useGameData } from '@/features/data/gameData';
 const CmPlannerPage = lazy(() => import('@/features/cm-planner/CmPlannerPage').then((m) => ({ default: m.CmPlannerPage })));
 const InheritancePage = lazy(() => import('@/features/inheritance/InheritancePage').then((m) => ({ default: m.InheritancePage })));
 const ParentsPage = lazy(() => import('@/features/parents/ParentsPage').then((m) => ({ default: m.ParentsPage })));
+const LoopParentingPage = lazy(() => import('@/features/loop-parenting/LoopParentingPage').then((m) => ({ default: m.LoopParentingPage })));
 const SpOptimizerPage = lazy(() => import('@/features/sp-optimizer/SpOptimizerPage').then((m) => ({ default: m.SpOptimizerPage })));
 const TimelinePage = lazy(() => import('@/features/meta-intel/TimelinePage').then((m) => ({ default: m.TimelinePage })));
 const StyleguidePage = lazy(() => import('@/features/styleguide/StyleguidePage').then((m) => ({ default: m.StyleguidePage })));
@@ -72,6 +73,9 @@ function Shell() {
           <NavLink to="/inheritance" className={navItemClass}>
             Inheritance
           </NavLink>
+          <NavLink to="/loop-parenting" className={navItemClass}>
+            Loop Parenting
+          </NavLink>
           <NavLink to="/sp-optimizer" className={navItemClass}>SP Optimizer</NavLink>
           <NavLink to="/meta-intel" className={navItemClass}>
             Meta Intel
@@ -92,6 +96,7 @@ function Shell() {
             <Route path="/" element={<CmPlannerPage />} />
             <Route path="/parents" element={<ParentsPage />} />
             <Route path="/inheritance" element={<InheritancePage />} />
+            <Route path="/loop-parenting" element={<LoopParentingPage />} />
             <Route path="/sp-optimizer" element={<SpOptimizerPage />} />
             <Route path="/meta-intel" element={<TimelinePage />} />
             <Route path="/styleguide" element={<StyleguidePage />} />

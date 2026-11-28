@@ -1,5 +1,5 @@
 /**
- * Dexie database, schema version 4 (plan §4 "Storage schema (Dexie)").
+ * Dexie database, schema version 5 (plan §4 "Storage schema (Dexie)").
  *
  * Deviation from the plan snippet, by design: `parents` and `cmPlans` use
  * string-uuid primary keys ('id', not '++id') because Parent.id / CmPlan.id
@@ -7,6 +7,7 @@
  */
 import Dexie, { type Table } from 'dexie';
 import type { CmPlan, OwnedCard, Parent } from '@/core/types';
+import type { LoopVeteran } from '@/core/loopLineage';
 import type { MatchLog, SettingRecord, StoredCapture } from './types';
 import { normalizeCmRef } from '@/core/cmRace';
 
@@ -21,6 +22,7 @@ export class UmaCmPlannerDb extends Dexie {
   declare matchLogs: Table<MatchLog, number>;
   declare settings: Table<SettingRecord, string>;
   declare captures: Table<StoredCapture, string>;
+  declare loopVeterans: Table<LoopVeteran, string>;
 
   constructor(name: string = DB_NAME) {
     super(name);
@@ -49,6 +51,8 @@ export class UmaCmPlannerDb extends Dexie {
         plan.cmRef = normalizeCmRef(plan.cmRef);
       });
     });
+    // v5: loop-parenting veterans (umadump import; full P/GP snapshots + create time).
+    this.version(5).stores({ loopVeterans: 'id, cardId' });
   }
 }
 
