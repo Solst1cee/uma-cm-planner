@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   BASE_PORTRAIT_MAX_DISTANCE,
+  otherPortraitFiles,
   portraitDistance,
   preferGameNativePortrait,
   skillSourceFile,
@@ -81,10 +82,7 @@ describe('umaSourceFile', () => {
       source: 'chara/trained_chr_icon_1059_105923_02.png',
       fallback: false,
     });
-    // The other three Global alts found by the same sweep.
-    expect(umaSourceFile('100103', '1001', noTrained).source).toBe(
-      'chara/trained_chr_icon_1001_100130_02.png',
-    );
+    // Two more Global alts found by the same sweep.
     expect(umaSourceFile('101002', '1010', noTrained).source).toBe(
       'chara/trained_chr_icon_1010_101023_02.png',
     );
@@ -95,6 +93,64 @@ describe('umaSourceFile', () => {
     expect(umaSourceFile('106402', '1064', noTrained).source).toBe(
       'chara/trained_chr_icon_1064_106446_02.png',
     );
+  });
+});
+
+describe('outfits whose umaId is also some OTHER outfit\'s asset id', () => {
+  const everythingExists = (): boolean => true;
+
+  it('does not trust a dump file just because its name matches the umaId', () => {
+    // Kitasan Black [Crane's Ambition] (New Year) — the report that surfaced this
+    // class. Asset 106802 exists, but it is the art of card 106803.
+    expect(umaSourceFile('106802', '1068', everythingExists).source).toBe(
+      'chara/trained_chr_icon_1068_106810_02.png',
+    );
+    expect(umaSourceFile('106803', '1068', everythingExists).source).toBe(
+      'chara/trained_chr_icon_1068_106802_02.png',
+    );
+  });
+
+  it('pins the Global outfits to race_dress_id from the client master.mdb', () => {
+    const fromMasterMdb = {
+      '100102': '100130',
+      '100103': '100102',
+      '100602': '100646',
+      '100702': '100730',
+      '101102': '101116',
+      '102302': '102346',
+      '103002': '103040',
+      '103102': '103113',
+      '103502': '103516',
+      '104002': '104043',
+      '105002': '105016',
+      '106702': '106710',
+      '106802': '106810',
+    };
+    expect(UMA_TRAINED_ICON_ID_OVERRIDES).toMatchObject(fromMasterMdb);
+  });
+
+  it('never fixes only one half of a swap', () => {
+    // If X borrows the asset numbered Y, then uma Y must be mapped elsewhere too,
+    // or both would show the same picture.
+    for (const assetId of Object.values(UMA_TRAINED_ICON_ID_OVERRIDES)) {
+      if (/0[123]$/.test(assetId)) expect(UMA_TRAINED_ICON_ID_OVERRIDES).toHaveProperty(assetId);
+    }
+  });
+});
+
+describe('otherPortraitFiles', () => {
+  it('lists the base icon and the other outfits of the same character only', () => {
+    const files = [
+      'chr_icon_1001.png',
+      'chr_icon_1002.png',
+      'trained_chr_icon_1001_100102_01.png',
+      'trained_chr_icon_1001_100102_02.png',
+      'trained_chr_icon_1001_100130_02.png',
+      'trained_chr_icon_1002_100201_02.png',
+    ];
+    expect(
+      otherPortraitFiles('1001', 'chara/trained_chr_icon_1001_100130_02.png', files),
+    ).toEqual(['chara/chr_icon_1001.png', 'chara/trained_chr_icon_1001_100102_02.png']);
   });
 });
 
@@ -139,7 +195,7 @@ describe('preferGameNativePortrait', () => {
       preferGameNativePortrait({
         gameIconExists: true,
         dumpHasTrainedArt: false,
-        gameIconMatchesBase: true,
+        gameIconShowsOtherArt: true,
       }),
     ).toBe(true);
   });
@@ -149,19 +205,19 @@ describe('preferGameNativePortrait', () => {
       preferGameNativePortrait({
         gameIconExists: true,
         dumpHasTrainedArt: true,
-        gameIconMatchesBase: false,
+        gameIconShowsOtherArt: false,
       }),
     ).toBe(true);
   });
 
-  it('rejects a game-native portrait that is just the base chr_icon while the dump has the real art', () => {
+  it('rejects a game-native portrait that shows other art (base chr_icon or another outfit) while the dump has the real art', () => {
     // The Mejiro Dober / Taiki Shuttle case: the client extraction hit the same
     // missing-asset-id fallback, and would otherwise SHADOW the override.
     expect(
       preferGameNativePortrait({
         gameIconExists: true,
         dumpHasTrainedArt: true,
-        gameIconMatchesBase: true,
+        gameIconShowsOtherArt: true,
       }),
     ).toBe(false);
   });
@@ -171,7 +227,7 @@ describe('preferGameNativePortrait', () => {
       preferGameNativePortrait({
         gameIconExists: false,
         dumpHasTrainedArt: true,
-        gameIconMatchesBase: false,
+        gameIconShowsOtherArt: false,
       }),
     ).toBe(false);
   });

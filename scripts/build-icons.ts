@@ -94,36 +94,44 @@ const UPPERCASE_SUPPORT_CARD_IDS: ReadonlySet<string> = new Set(['30024', '30061
  * an entry here the resolver silently falls back to the base `chr_icon_<charaId>`
  * school-uniform portrait, so an alt outfit ships the wrong art.
  *
- * DERIVATION (re-run this when the dump or umas.json gains outfits): per charaId,
- * take the umaIds with no `trained_chr_icon_<charaId>_<umaId>_02.png` and the
- * trained asset ids that match no umaId; when both sets are size 1 the mapping is
- * forced by elimination. When a character has two of each, elimination is
- * AMBIGUOUS and the ids must be paired by LOOKING at the art — id ordering is NOT
- * a valid tiebreak (`100402`→`100430` but `100403`→`100410`). The four charas that
- * needed the visual pass: 1010 Taiki Shuttle, 1041 Sakura Bakushin O, 1048 Tosen
- * Jordan, plus the single-spare 1025 Manhattan Cafe / 1077 Narita Top Road (where
- * the `…02` outfit takes the art and the `…03` one has none, matching how
- * `102202`/`102203` was already resolved).
+ * ⚠ An existing `trained_chr_icon_<charaId>_<umaId>_02.png` does NOT prove that it
+ * is this uma's art. The asset ids share the umaId number space, so `106802` the
+ * ASSET is card 106803, while card 106802 (Kitasan Black, New Year) wears asset
+ * `106810`. Trusting the name match swapped the `…02`/`…03` outfits of 13
+ * characters until 2026-12-23.
+ *
+ * DERIVATION (re-run this when the dump or umas.json gains outfits):
+ *  1. Global umas: `race_dress_id` at the highest rarity in `card_rarity_data` of the
+ *     client's `master.mdb` (plain SQLite) IS the asset id. This is authoritative.
+ *  2. JP-ahead umas: take the character's remaining asset ids. One uma and one
+ *     asset left forces the pairing.
+ *  3. Otherwise pair them by LOOKING at the art, against a source keyed by card id
+ *     (umamusu.wiki `Game_Playable_Icon_<umaId>`). Id ordering is NOT a valid
+ *     tiebreak (`100402`→`100430` but `100403`→`100410`).
  *
  * Known to have NO trained art in the dump (base-portrait fallback is correct):
  * 102203 Fine Motion, 102503 Manhattan Cafe, 107703 Narita Top Road,
  * 111602 Gentildonna, 113401 Curren Bouquetd'or.
  */
 export const UMA_TRAINED_ICON_ID_OVERRIDES: Readonly<Record<string, string>> = {
-  '100103': '100130',
+  '100102': '100130',
+  '100103': '100102',
   '100202': '100230',
   '100303': '100343',
   '100402': '100430',
   '100403': '100410',
   '100502': '100520',
   '100503': '100550',
-  '100603': '100646',
-  '100703': '100730',
+  '100602': '100646',
+  '100603': '100602',
+  '100702': '100730',
+  '100703': '100702',
   '100802': '100846',
   '100902': '100946',
   '101002': '101023',
   '101003': '101013',
-  '101103': '101116',
+  '101102': '101116',
+  '101103': '101102',
   '101202': '101226',
   '101303': '101330',
   '101402': '101416',
@@ -134,7 +142,8 @@ export const UMA_TRAINED_ICON_ID_OVERRIDES: Readonly<Record<string, string>> = {
   '102002': '102020',
   '102102': '102143',
   '102202': '102226',
-  '102303': '102346',
+  '102302': '102346',
+  '102303': '102302',
   '102402': '102426',
   '102403': '102440',
   '102502': '102513',
@@ -142,18 +151,23 @@ export const UMA_TRAINED_ICON_ID_OVERRIDES: Readonly<Record<string, string>> = {
   '102702': '102713',
   '102802': '102840',
   '102902': '102913',
-  '103003': '103040',
-  '103103': '103113',
-  '103203': '103230',
+  '103002': '103040',
+  '103003': '103002',
+  '103102': '103113',
+  '103103': '103102',
+  '103202': '103230',
+  '103203': '103202',
   '103302': '103346',
   '103402': '103443',
-  '103503': '103516',
+  '103502': '103516',
+  '103503': '103502',
   '103602': '103640',
   '103702': '103713',
   '103703': '103730',
   '103802': '103826',
   '103902': '103943',
-  '104003': '104043',
+  '104002': '104043',
+  '104003': '104002',
   '104102': '104150',
   '104103': '104120',
   '104202': '104240',
@@ -165,7 +179,8 @@ export const UMA_TRAINED_ICON_ID_OVERRIDES: Readonly<Record<string, string>> = {
   '104802': '104823',
   '104803': '104840',
   '104902': '104946',
-  '105003': '105016',
+  '105002': '105016',
+  '105003': '105002',
   '105102': '105126',
   '105202': '105210',
   '105302': '105323',
@@ -182,8 +197,10 @@ export const UMA_TRAINED_ICON_ID_OVERRIDES: Readonly<Record<string, string>> = {
   '106302': '106310',
   '106402': '106446',
   '106502': '106520',
-  '106703': '106710',
-  '106803': '106810',
+  '106702': '106710',
+  '106703': '106702',
+  '106802': '106810',
+  '106803': '106802',
   '106902': '106920',
   '107102': '107120',
   '107202': '107250',
@@ -301,6 +318,26 @@ export function umaSourceFile(
   return { source: `chara/chr_icon_${charaId}.png`, fallback: true };
 }
 
+/**
+ * Every OTHER portrait the dump has for this character: the base chr_icon plus the
+ * trained `_02` icons that are not `source`. A game-native file matching one of
+ * these was saved under the wrong umaId.
+ */
+export function otherPortraitFiles(
+  charaId: string,
+  source: string,
+  charaFiles: readonly string[],
+): string[] {
+  return charaFiles
+    .filter(
+      (f) =>
+        f === `chr_icon_${charaId}.png` ||
+        (f.startsWith(`trained_chr_icon_${charaId}_`) && f.endsWith('_02.png')),
+    )
+    .map((f) => `chara/${f}`)
+    .filter((rel) => rel !== source);
+}
+
 /** Edge length of the greyscale sample used to compare two portraits. */
 const PORTRAIT_SAMPLE_EDGE = 16;
 
@@ -319,11 +356,12 @@ export function portraitDistance(a: readonly number[], b: readonly number[]): nu
 }
 
 /**
- * Distance below which a game-native portrait is judged to BE the base chr_icon.
+ * Distance below which a game-native portrait is judged to BE a given dump icon.
  * Measured against the real dump: the two known-bad game-native files (Taiki
  * Shuttle 101002, Mejiro Dober 105902 — whose client extraction hit the same
  * missing-asset-id fallback this module has) score 0 and 2, while all 17
- * originally-correct ones score 24-45. 8 sits in the middle of that gap.
+ * originally-correct ones score 24-45. 8 sits in the middle of that gap. Against
+ * the character's other outfits the same holds: same art 0-2, different art 12+.
  */
 export const BASE_PORTRAIT_MAX_DISTANCE = 8;
 
@@ -334,15 +372,17 @@ export const BASE_PORTRAIT_MAX_DISTANCE = 8;
  * The exception is a game-native file that is itself just the base chr_icon while
  * the dump holds the uma's REAL trained outfit art: preferring it there would
  * silently shadow `UMA_TRAINED_ICON_ID_OVERRIDES` and ship the school-uniform
- * portrait. Correct art beats correct proportions.
+ * portrait. The same goes for a file showing a DIFFERENT outfit: the client
+ * extraction saved asset `100102` under uma 100102, which is really 100103's art.
+ * Correct art beats correct proportions.
  */
 export function preferGameNativePortrait(opts: {
   gameIconExists: boolean;
   dumpHasTrainedArt: boolean;
-  gameIconMatchesBase: boolean;
+  gameIconShowsOtherArt: boolean;
 }): boolean {
   if (!opts.gameIconExists) return false;
-  return !(opts.dumpHasTrainedArt && opts.gameIconMatchesBase);
+  return !(opts.dumpHasTrainedArt && opts.gameIconShowsOtherArt);
 }
 
 // ---------------------------------------------------------------------------
@@ -403,6 +443,17 @@ async function portraitSample(sourceAbs: string): Promise<number[]> {
     .raw()
     .toBuffer();
   return [...raw];
+}
+
+/** Is `sourceAbs` the same artwork as any of `candidates`? */
+async function matchesAnyPortrait(sourceAbs: string, candidates: string[]): Promise<boolean> {
+  const sample = await portraitSample(sourceAbs);
+  for (const candidate of candidates) {
+    if (portraitDistance(sample, await portraitSample(candidate)) <= BASE_PORTRAIT_MAX_DISTANCE) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /** Remove + recreate an output kind dir so a rebuild can't leave stale icons behind. */
@@ -480,6 +531,7 @@ export async function buildIcons(opts: { dataVersion: string }): Promise<void> {
   const charaByUmaId = new Map(umas.map((u) => [u.umaId, u.charaId]));
   const serverByUmaId = new Map(umas.map((u) => [u.umaId, u.server]));
   const fallbackUmas: string[] = [];
+  const charaFiles = readdirSync(join(ICON_DUMP_DIR, 'chara'));
   mkdirSync(join(ICONS_STAGING_DIR, 'uma'), { recursive: true });
   for (const umaId of umaIds) {
     const charaId = charaByUmaId.get(umaId);
@@ -488,22 +540,22 @@ export async function buildIcons(opts: { dataVersion: string }): Promise<void> {
     }
     // Prefer the correctly-proportioned game-native portrait when vendored;
     // otherwise use the uma-tools dump (which stretches the icon — provenance §2.1).
-    // A game-native file that is itself only the base chr_icon does NOT win over
-    // real trained art in the dump (see `preferGameNativePortrait`).
+    // A game-native file that shows the base chr_icon or another outfit does NOT
+    // win over the right art in the dump (see `preferGameNativePortrait`).
     const gameIcon = join(UMA_ICON_GAME_DIR, `${umaId}.png`);
     const { source, fallback } = umaSourceFile(umaId, charaId, trainedExists);
     const gameIconExists = existsSync(gameIcon);
     const dumpHasTrainedArt = !fallback && existsSync(srcAbs(source));
-    const basePortrait = srcAbs(`chara/chr_icon_${charaId}.png`);
-    const gameIconMatchesBase =
+    const gameIconShowsOtherArt =
       gameIconExists &&
       dumpHasTrainedArt &&
-      existsSync(basePortrait) &&
-      portraitDistance(await portraitSample(gameIcon), await portraitSample(basePortrait)) <=
-        BASE_PORTRAIT_MAX_DISTANCE;
+      (await matchesAnyPortrait(
+        gameIcon,
+        otherPortraitFiles(charaId, source, charaFiles).map(srcAbs).filter(existsSync),
+      ));
 
     let src: string;
-    if (preferGameNativePortrait({ gameIconExists, dumpHasTrainedArt, gameIconMatchesBase })) {
+    if (preferGameNativePortrait({ gameIconExists, dumpHasTrainedArt, gameIconShowsOtherArt })) {
       src = gameIcon;
     } else {
       src = srcAbs(source);
