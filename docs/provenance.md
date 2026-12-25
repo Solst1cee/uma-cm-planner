@@ -84,7 +84,9 @@ Consequences for this repo:
 - **CI is unaffected** — `.github/workflows/ci.yml` runs only typecheck/test/build against the committed `public/data/`; it never runs `data:fetch`, so it never needs mirror credentials.
 - **Refresh rule:** the mirror is pinned, not tracked. Re-capture it (and its `MANIFEST.json`) in the same change that moves `UPSTREAM_COMMIT` or `TACHYONS_COMMIT`.
 
-**Forward options for genuinely fresh Global data** (the mirror preserves the *current* pin; it cannot produce newer content): (a) self-extract `master.mdb` — the headless decryption is already reverse-engineered (sqlite3mc + XOR, `umaextract.py`; §5); (b) another maintained Global mirror — `Martin-Milbradt/umalator` and `Andrew123Shi/Umalator` were both evaluated 2026-08-12 and neither is drop-in (different shapes, their own extraction scripts).
+**Resolved for umas, cards and skills on 2026-12-25:** they now come from the installed game (§3.6). The mirror still backs up the other pinned inputs.
+
+**Forward options for genuinely fresh Global data, as seen 2026-08-12** (the mirror preserves the *current* pin; it cannot produce newer content): (a) self-extract `master.mdb` — the headless decryption is already reverse-engineered (sqlite3mc + XOR, `umaextract.py`; §5); (b) another maintained Global mirror — `Martin-Milbradt/umalator` and `Andrew123Shi/Umalator` were both evaluated 2026-08-12 and neither is drop-in (different shapes, their own extraction scripts).
 
 ⚠️ **Stale-cache trap (hit 2026-08-12).** A worktree's `scripts/borrowed/` can be stale relative to `UPSTREAM_COMMIT` — `main`'s copy was from Jun 19 while the pin was v0.37.0, because the pin bump was done in a separate worktree. `pnpm data:build` reads the cache without validating it against the pin, so building without fetching first silently regenerates `public/data/` from **old-pin inputs stamped with the new `dataVersion`**. Always `pnpm data:fetch` before `pnpm data:build`.
 
@@ -127,6 +129,8 @@ Consequences for this repo:
 
 ## 3. Game datasets (skills / courses / umas / support cards)
 
+> **Since 2026-12-25 the Global umas, cards and skills come from the installed game (§3.6).** The table below still describes the pinned files, which supply everything else.
+
 **Decision confirmed: borrow, don't self-extract** (plan §3 "Data sources"). Best single source: **umalator-global's `src/modules/data/json/`** — two-layer model: master.mdb extract = "released on Global" cutover; `gametora/*.json` = full JP+Global catalog with per-server release dates.
 
 | Need | Source file (umalator-global unless noted) | Notes |
@@ -154,16 +158,16 @@ Consequences for this repo:
 ### 3.1 Scenario id map (resolved 2026-06-12)
 
 ⚠ **Two numbering systems exist — never mix them:**
-- **Game-internal** `single_mode_scenario.id` (master.mdb; use this for `CmPlan.scenario.id`): **id 3 does not exist** (data skips 2→4).
+- **Game-internal** `single_mode_scenario.id` (master.mdb; use this for `CmPlan.scenario.id`): ids 1–5 are authoritative from the Global game (2026-12-25). In June 2026 id 3 was missing only because Grand Live was not out yet.
 - **GameTora release-order numbering (GT#)** used by `sce_e` and `evo[].scenario_id` in gametora JSON: contiguous 1–13.
 
-| Internal id | GT# | Scenario | Global status (2026-06-12) |
+| Internal id | GT# | Scenario | Global status (2026-12-25) |
 |---|---|---|---|
 | 1 | 1 | URA Finale ("The Beginning: URA Finale") | ✅ launch 2025-06-26 |
 | 2 | 2 | Aoharu Hai ("Unity Cup: Shine On, Team Spirit!") | ✅ 2025-11-06 |
-| 4 | 3 | Make a New Track!! / Climax ("Trackblazer: Start of the Climax") | ✅ 2026-03-12 — **current Global default (latest)** |
-| 5* | 4 | Grand Live | ❌ (likely next; ~4-month cadence → ~Jul 2026, speculative) |
-| 6* | 5 | Grand Masters | ❌ |
+| 4 | 3 | Make a New Track!! / Climax ("Trackblazer: Start of the Climax") | ✅ 2026-03-12 |
+| 3 | 4 | Grand Live | ✅ 2026-07-22 |
+| 5 | 5 | Grand Masters | ✅ 2026-12-01 — latest |
 | 7* | 6 | Project L'Arc ("Reach for the stars" — the perl list's "RFTS") | ❌ |
 | 8* | 7 | U.A.F. Ready GO! | ❌ |
 | 9* | 8 | Great Food Festival | ❌ |
@@ -173,7 +177,7 @@ Consequences for this repo:
 | 13* | 12 | ごくらく♪ゆこま温泉郷 | ❌ |
 | 14* | 13 | Beyond Dreams (Breeders' Cup) | ❌ |
 
-\* Internal ids ≥5 inferred (GT#+1, single gap at 3) — verify against a JP master.mdb before hardcoding. Sources: Global master.mdb `single_mode_scenario` + `text_data` cats 119/237 (ids 1/2/4 authoritative); GameWith scenario timeline https://gamewith.jp/uma-musume/article/show/317671; skill-id anchors per scenario (evidence in `spikes/` agent output ae523ce1).
+\* Internal ids ≥7 were inferred as GT#+1 on the belief that id 3 is unused, which is wrong; they are probably equal to GT# — verify against a JP master.mdb before hardcoding. Sources: Global master.mdb `single_mode_scenario` + `text_data` cats 119/237 (ids 1/2/4 authoritative); GameWith scenario timeline https://gamewith.jp/uma-musume/article/show/317671; skill-id anchors per scenario (evidence in `spikes/` agent output ae523ce1).
 
 **`sce_e` semantics** (inferred from membership): skill obtainable from that scenario's training events; multi-valued lists occur (e.g. `[1,8]`). UAF (GT#7) has zero entries in the current snapshot — unexplained, treat UAF skills via overrides if ever needed.
 
@@ -206,11 +210,25 @@ The **availability epic** (PRs #25–#34, 2026-07-01→03) reverses the earlier 
 
 - **JP-ahead records** (`scripts/build-{cards,umas,skills}.ts` `buildJp*`): **317** JP cards, **170** JP umas, **1132** JP skills (962 + 170 `gene_version` inherited-unique twins) → `skills.json` 587 global + 1132 jp = **1719**. Skill dates derive **min-over-sources** from the granting cards/umas (`scripts/lib/jpSkillDate.ts`); undated → dropped. Uniques come free from the engine bundle (no `sim:build`). `gene_version` twins can collide across evolution stages → deduped first-wins (`claimedIds`).
 - **JP CM schedule** — `data-overrides/jp-schedule.json` (hand-curated, P5): JP CM start dates, **seeded from Moomoolator `jp-champions-meetings.json`** (cross-checked against GameTora), 2026-07-01. Public-fact dates; add rows as JP announces CMs. uma.guide was verified to expose *no* CM dates. The `banners`/`scenarios` arrays are schema-ready but unseeded.
+  - *2026-12-25:* `jpDate` is the day **Round 1** opened in JP (published strategy-guide schedules for 2023-06-13 and 2023-12-14 confirm it; sign-ups open 3–4 days earlier). CM19–25 come from `cm_presets.json`, whose dates equal the list for CM11–18; CM26 from the event notice (wiki.biligame.com, sign-ups 2023-08-14, Round 1 2023-08-18). It is compared with `dates.round1` of the Global CMs. Before that, the Global side held Round 1 days for CM10–16 and finals days for CM17–18, which skewed the pace. Test on 24 real Global banners from May to December 2026, each predicted 60+ days ahead: the median projection is 4 days late with Round 1 on both sides, and 8 days late against Global finals days.
 - **Foresight** — `src/core/foresight.ts` (pure, P6) + baked `public/data/foresight.json` = `{pace, gapDays, windowSteps, anchorJp, anchorGlobal, dataVersion}`. Method: **GameTora's "Foresight" — a rolling JP→Global pace** from the last shared confirmed CMs (`calibratePace` → `projectGlobalDate`; pace ≈ 1.327, gap ≈ 1441 d). `calibrateFromConfirmed` is the **single calibration join** for BOTH build-time record dating and `cmSynthesis` (one clock; confirmed CMs only). Self-validation: `calibratePace` over CM10–15 reproduces GameTora's published numbers exactly (cited in `src/core/foresight.test.ts`). foresight.json feeds only the header HorizonControl tooltip.
 - **Skill rebalances** (`#4`, PRs #31–#34; `src/core/rebalance.ts` pure): a skill's activation conditions/effect values change over time (JP first, Global ~a foresight-gap later, or already live while our frozen engine pin lags).
   - **AUTO feed** (`scripts/lib/rebalances.ts` `detectCandidates`): a **build-time GameTora JP-vs-Global condition diff** (`condition_groups` vs `loc.en.condition_groups`) surfaces **88** `uncuratedCandidate` "Δ?" badges — a review queue, never sim-eligible until curated.
   - **HAND feed** — `data-overrides/rebalances.json` (P5, curated version-sets). The **2026-07-01 Global patch (95 skills)** was datamined via the **masterdb patch-diff technique** (diffing upstream `jalbarrang/umalator-global` git-history extracts across the patch; patch `resource_version` 10006800). Each version ≥2 that changes a value cites its `sourceUrl` (the umalator-global commit, e.g. `github.com/jalbarrang/umalator-global/commit/0a79f4b7…`). Build-time guards (P5, fail-loud) reject `modifier` on multi-effect skills + malformed `conditions` (`scripts/lib/rebalances.ts`).
   - **Engine application** — `skillPatches` are applied **app-side** as a per-runner transform on the resolved skill inputs in `src/sim/wasmAdapter.ts` (`applySkillPatch`, before the level scaling), threaded to the wasm engine via `IRunnerState.skillPatches` — *not* an engine-source patch (the old `engine-patches/2026-07-03-skill-patches.patch` was superseded by this adapter path in the 2026-07-10 wasm re-platform; the only remaining engine patch is `engine-patches/2026-07-23-multifire-rust.patch`). Identity backstop: absent/empty/unrelated patches ⇒ byte-identical (verified in `src/sim/skillPatches.test.ts`).
+
+### 3.6 The installed Global game — umas, cards, skills (added 2026-12-25)
+
+`pnpm data:game` (`scripts/extract-game-data.ts`; how to run it: runbook §0) reads the Steam client's own `master.mdb`, which is plain SQLite. It works on a temporary copy and saves the result in `scripts/borrowed/game/` (gitignored). Records built from it carry `dataVersion: global-mdb-<yyyymmdd>`, the UTC day of the extraction.
+
+- **Port:** the skill queries follow umalator-global's `scripts/data-extract/extract-skills.ts` (GPL-3.0, commit `271be4dc`, retrieved 2026-12-25). On the June 2026 `master.mdb` the port reproduces that project's `skills.json` exactly (583 skills). Like upstream, it stores the scenario skills at 1.2 times the game's value.
+- **Checked against the July 2026 pin:** no value changed in the 683 skills it had, only two names. No difference in the 94 umas' aptitudes and growth, nor in the 231 cards' passives and hint pools.
+- **Release dates:** cards have their own `start_date`; an uma's is its first banner in `gacha_data`, or for free umas the date of its evolved skills; an evolved skill has its own date in `skill_upgrade_description`. Dates from 2090 on mean "held back".
+- **Uma skills:** `card_rarity_data` → `skill_set` for the unique, `available_skill_set` for starting and potential skills. Identical to the engine's copy for the 92 umas the engine has.
+- **Scenarios:** skill tag `80N` = scenario id N (§3.1). A scenario skill that an uma or card also supplies is not tagged.
+- **Unique-effect lines:** type 101 (a bond-gauge threshold) is worded from its numbers in the style of the hand-written lines. Other conditional types without a hand-written line use the game's own summary (`text_data` category 155), which leaves out the amounts.
+- **Champions Meetings:** `champions_schedule` (sign-ups, close), `champions_round_schedule` (round 1 and 3 openings), `champions_race_condition` → `race_course_set` / `race_condition`, name in `text_data` category 206. The courses match all nine CMs recorded by hand (CM10–18), and so do the conditions of the four that had them. CM19–23 were added from it on 2026-12-25.
+- **Engine gap (2026-12-25):** 31 skills have other values in the frozen engine: 23 released after the pin, for which the engine has Japan's values, and 8 that lack the 30 s repeat cooldown. `pnpm data:game` lists them.
 
 ---
 
@@ -328,7 +346,7 @@ Fetched via umalator-global's own pipeline (`scripts/master-data/fetch-master-db
 
 **Support-card BASE effects dataset (2026-07-01, M1.6):** `public/data/card_effects.json` (`{ cardId → CardBaseEffect[] }`, LB-aware) is generated by `scripts/build-card-effects.ts` (wired into `build-all.ts`). It joins the GameTora per-card effect matrix (`gametora/support-cards.json` `effects` = master.mdb `support_card_effect_table`, byte-identical per §3) with the effect-type enum (`gametora/support-effects.json`) — both existing borrowed inputs. Each effect row is `[type, init, lv5, … lv50]` (`-1` = carry the previous value); the value at each LB = the last non-(-1) column at or below that LB's max level (R lv20/25/30/35/40 · SR lv25/…/45 · SSR lv30/…/50 → column index `level/5 + 1`). `inactive` (legacy 20–24) types and all-zero effects are dropped. 536 GameTora catalog entries (superset of the 222 Global cards; the UI only reads pool cards). This is the *complete* always-on effect set the game's card page shows (the euophrys scorer row only exposed ~7).
 
-**Support-card Unique Effect dataset (2026-07-01, M1.6):** `public/data/card_unique_effects.json` (`{ cardId → CardEffect[] }`) is generated by `scripts/build-card-unique-effects.ts` (also wired into `build-all.ts`). It joins the master.mdb `support_card_unique_effect` table (`db/extract/unique_effects.json`, registered `localOnly` in `fetch-borrowed.ts` as `support-card-unique-effects.json`) with the effect-type enum in `gametora/support-effects.json` (ids 1–41, `name_en`/`desc_en`/`symbol` — official Cygames `text_data` strings, *not* GameTora page content; bundleable like every other baked string). 141 cards; two effect slots per card (`type_0/1`, `type=0` = empty). **Compound/conditional effects (`type ≥ 101`, 21 cards)** have no `text_data` string — their display lines are hand-written in **`data-overrides/unique_effect_text_overrides.json`** (`cardId → string[]`, applied by the build; wording is our own, effects/values verified vs GameTora + Game8 2026-07-01). Cards absent from the override fall back to a generic "Special conditional effect (see in-game)" line (none currently). Decoded conventions: condition `value_0` = bond-gauge threshold (80 = "≥ 80", 100 = "full"); template 101 = `when [bond]: sub-effect(s)`; 102 = bond + off-specialty facility; 103 = deck card-type diversity; 104–110 = bespoke fans/energy/total-bond/facility-scaled bonuses. Sub-effect enum incl. type 2 = Mood Effect. Same v10006400 snapshot as the other `db/extract` files → newer cards need a fresh extract (the standing pin-lag caveat).
+**Support-card Unique Effect dataset (2026-07-01, M1.6):** `public/data/card_unique_effects.json` (`{ cardId → CardEffect[] }`) is generated by `scripts/build-card-unique-effects.ts` (also wired into `build-all.ts`). It joins the master.mdb `support_card_unique_effect` table (`db/extract/unique_effects.json`, registered `localOnly` in `fetch-borrowed.ts` as `support-card-unique-effects.json`) with the effect-type enum in `gametora/support-effects.json` (ids 1–41, `name_en`/`desc_en`/`symbol` — official Cygames `text_data` strings, *not* GameTora page content; bundleable like every other baked string). 141 cards; two effect slots per card (`type_0/1`, `type=0` = empty). **Compound/conditional effects (`type ≥ 101`, 21 cards)** have no `text_data` string — their display lines are hand-written in **`data-overrides/unique_effect_text_overrides.json`** (`cardId → string[]`, applied by the build; wording is our own, effects/values verified vs GameTora + Game8 2026-07-01). Cards absent from the override fall back to a generic "Special conditional effect (see in-game)" line (none currently). Decoded conventions: condition `value_0` = bond-gauge threshold (80 = "≥ 80", 100 = "full"); template 101 = `when [bond]: sub-effect(s)`; 102 = bond + off-specialty facility; 103 = deck card-type diversity; 104–110 = bespoke fans/energy/total-bond/facility-scaled bonuses. Sub-effect enum incl. type 2 = Mood Effect. *Since 2026-12-25 the rows come from the installed game (§3.6), which also words the newer conditional effects; the hand-written lines still win.*
 
 ---
 
@@ -402,4 +420,4 @@ The M1.7 coverage matrix's **Event** column needs a `{ umaId: eventObtainableSki
 
 - **Readable skill descriptions:** `scripts/build-skill-details.ts` → `public/data/skill_details.json` = `{ skillId: { effect, condition, durationMs } }` from daftuyda `skills_all.json` (`desc_en` + `condition_groups[0]`). The M1.7 skill-detail popup consumes only `effect` (the readable summary) — its Condition/Effect/Duration/Cooldown come from the **engine bundle** (`loadSkillTechnicalDetail`), so this file is description-only. **Path B** (daftuyda = GameTora/GameWith), localOnly input, 🔴 swap before public. 1462/1719 skills described.
 - **Icon categories (NOT GameTora):** `scripts/build-skill-categories.ts` → `public/data/skill_categories.json` = `{ skillId: { category, group } }` from **master.mdb** `skill_data` (`skill_category` → the 5 sort buckets via `src/core/skillCategory.ts` `classifySkill`; `group_id` clusters a skill's gold/white/○◎ family). master.mdb-only (§6b) — **no GameTora, no swap gate**; but re-bake alongside `skill_details.json` after any `skills.json` change.
-- Both are standalone bakes (NOT in `pnpm data:build`); run `pnpm tsx scripts/build-skill-categories.ts` + `build-skill-details.ts`.
+- Both are part of `pnpm data:build` since 2026-12-25. Skills in the Global game take their description, condition, duration and `group` from the game itself (§3.6), so path B now covers only the JP-ahead descriptions.

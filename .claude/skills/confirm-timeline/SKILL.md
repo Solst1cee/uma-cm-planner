@@ -14,12 +14,16 @@ and `courseId` resolution live in **`docs/data-refresh-runbook.md` §2** — rea
 first; this skill is the decision layer on top (what to extract, patch-vs-insert,
 which rebuild command, what a confirmation re-anchors).
 
+**First check the installed game:** `pnpm data:game` prints a complete entry for every CM
+the game already knows (runbook §0). Use the steps below for anything announced earlier.
+
 ## Step 1 — Extract from the announcement
 
 | Field | From the announcement | Rule |
 |---|---|---|
-| `dates.start` | **Preliminary rounds** start | NOT the entry/registration period open |
-| `dates.finals` | Finals day | drives sorting, `currentCm`, availability gating |
+| `dates.start` | Sign-ups (entry period) open | shown as "Signup" |
+| `dates.round1` | **Round 1** opens | sets the prediction clock and availability gating; the same day `jp-schedule.json` records for JP |
+| `dates.finals` | The final round opens | drives sorting; NOT Round 1 |
 | `dates.end` | Reward-close/end date | only if explicitly announced — **never fabricate** (P3) |
 | `cm.conditions` | Season / Weather / Ground | map to enums: ground `firm\|good\|soft\|heavy`, weather `sunny\|cloudy\|rainy\|snowy`, season `spring\|summer\|fall\|winter` (`src/core/raceConditions.ts`) |
 | `source.url` | The news permalink | `kind: "official_news"` |
@@ -48,6 +52,10 @@ Search `data-overrides/timeline_overrides.json` for the event (by `cmNumber` or 
 
 ## Step 3 — Banners: confirm the record's release date
 
+**If the banner is already in the installed game, use `pnpm data:game` instead**
+(`docs/data-refresh-runbook.md` §0): it takes the release dates of umas, cards and
+their skills from the game. Patch by hand only for a banner announced further ahead.
+
 JP-ahead cards/umas in the data carry a foresight-*projected* `releaseDate` +
 `releaseDatePredicted: true`. A banner announcement is the real date — patch the
 record so the availability gate flips from predicted to confirmed:
@@ -65,10 +73,8 @@ record so the availability gate flips from predicted to confirmed:
   standard `_target` + `records` shape needs no code change. The build fails loudly
   if the id doesn't exist — that means the record isn't generated; check
   `upcoming_cards.json` / `skill_additions.json` and edit the hand-added record there instead.
-- **Test invariant flip:** `scripts/outputs.test.ts` pins
-  `jpCards.every(c => c.releaseDatePredicted === true)` (and the same for umas). The
-  first confirmation breaks it — update that assertion to exempt the confirmed ids
-  (keep the invariant "predicted unless confirmed via a release override").
+- **Clean-up:** once the game data has the record as released, `pnpm data:build` fails
+  with "Already out on Global, so delete their release dates". Delete the entry then.
 - **Skill dates do NOT re-derive from overridden card/uma dates**: `build-all.ts`
   builds the skill date maps from the generated records *before* the override loop.
   If the confirmed card/uma grants `server:'jp'` skills, also confirm those skills'
@@ -93,8 +99,7 @@ stays `"unconfirmed"`** — only real announcements flip status.
 
 ## Step 5 — Verify
 
-1. `git status --porcelain` — dirty files must be only `data-overrides/*` + `public/data/*`
-   (+ `scripts/outputs.test.ts` when a first-confirmation flips its invariant, above).
+1. `git status --porcelain` — dirty files must be only `data-overrides/*` + `public/data/*`.
 2. Read the flipped entry back from `public/data/timeline.json` (status/tier/dates/source).
 3. After a CM confirmation: predicted CMs re-anchored (window slides to the next
    `horizon` beyond the new confirmed CM; predictions carry no `courseId`), and JP
@@ -143,7 +148,7 @@ the confirmation step, mirroring the CM-confirmation flow above.
 | Mistake | Reality |
 |---|---|
 | Editing `public/data/*.json` by hand | Generated (P5). Edit `data-overrides/`, rebuild. |
-| `dates.start` = entry-period open | `start` = prelim start; it anchors availability (`asOfISO`). |
+| Round 1 day in `start` or `finals` | It has its own field, `round1`. Mixing them skewed every projected date until 2026-12-25. |
 | Inventing `dates.end` / a year | P3: only announced dates enter the data. Ask if ambiguous. |
 | `timeline:rebuild` after a status flip | Record dates stay on the old clock — full `pnpm data:build`. |
 | Confirming by editing `jp-schedule.json` | That file is JP history (calibration input), never Global confirmations. |

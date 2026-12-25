@@ -5,7 +5,8 @@ import { availabilityTier, visibleAtHorizon, type AvailabilityTier, type Plannin
 import type { Server, TimelineEntry } from '@/core/types';
 
 const todayISO = () => new Date().toISOString().slice(0, 10);
-const cmDate = (e: TimelineEntry) => e.dates.start ?? e.dates.finals ?? '';
+/** What a CM can use is what is out when its races begin. */
+const cmDate = (e: TimelineEntry) => e.dates.round1 ?? e.dates.start ?? e.dates.finals ?? '';
 
 export function useAvailability() {
   const { plan, horizon, setHorizon } = useActivePlan();

@@ -1,11 +1,81 @@
 # Data + Timeline Refresh Runbook
 
-How to keep the game data and CM timeline from rotting. Run any of the three
-procedures below when the trigger applies. All commands run from the repo root.
+How to keep the game data and CM timeline from rotting. Run the procedure whose
+trigger applies. All commands run from the repo root.
+
+---
+
+## 0. Refresh Global umas, cards and skills from the installed game
+
+**Trigger:** a Global game update, or a new banner that the app doesn't show yet.
+Do this on a computer with the Global Steam client. Start the game once first, so
+that it downloads its newest data; it may stay open while you run the commands.
+
+```sh
+pnpm data:fetch                                     # first time, or if scripts/borrowed/ may be old
+git checkout -- scripts/borrowed/.gitignore         # the fetch rewrites this tracked file
+pnpm data:game                                      # read the game, print what changed
+pnpm data:build                                     # rebuild public/data/
+pnpm typecheck && pnpm test && pnpm build
+```
+
+`pnpm data:game` copies the game's `master.mdb` (plain SQLite, in
+`%USERPROFILE%\AppData\LocalLow\Cygames\Umamusume\master\`) to a temporary folder,
+reads only the copy, and saves what the build needs in `scripts/borrowed/game/`
+(gitignored). To read another Global `master.mdb`, pass its path. It refuses a file
+that lacks records already marked Global here: that is an old copy or another region's.
+
+**What comes from the game**, for every uma, card and skill in it:
+
+| Data | Used for |
+|---|---|
+| Release dates | `server` and `releaseDate` (below) |
+| Uma names, titles, aptitudes, growth | `umas.json` |
+| Each uma's unique, starting and potential skills | `uma_skills.json` |
+| Card names, types, passives, hint pools, unique effects | `support_cards.json`, `card_effects.json`, `card_unique_effects.json` |
+| Skill names, costs, icons, families, conditions, scenarios, descriptions | `skills.json`, `skill_categories.json`, `skill_details.json` |
+
+**Release rule.** An item dated on or before the day you ran `data:game` becomes
+`server:'global'`. A later date keeps it `server:'jp'` with that announced date, so
+the app hides it until the day and then shows it without another refresh (the SP
+optimizer is the exception: it counts only `global` skills, so it needs the next
+refresh). Items the game holds back (dated 2099) stay `jp` with no date. A skill is
+out when its first source is: an uma, a card, or for an evolved skill both the uma
+and the evolution.
+
+**Champions Meetings.** The report also prints a ready-made entry for every CM newer
+than the latest one on the timeline, and names any recorded CM that differs from the
+game. Paste the entries into `data-overrides/timeline_overrides.json`, add the JP date
+of the third CM after the newest to `data-overrides/jp-schedule.json` (§2b), then run
+`pnpm data:build`.
+
+**What the game file does not have**, and the report lists what is missing:
+
+| Missing | Where it comes from | What to do |
+|---|---|---|
+| Card event skills | GameTora snapshot + Tachyons-lab (provenance §4) | Add them in `card_source_overrides.json` |
+| Uma career events | `uma_events.json` (provenance §10) | Rebake by hand |
+| Japanese names, JP-ahead records | GameTora snapshot, frozen at the July 2026 pin | Nothing newer is available |
+| Icons | the local uma-tools dump (provenance §2.1) | `pnpm tsx scripts/build-icons.ts` where the dump is |
+| Card full art | extracted from the client (provenance §2.1) | Extract and add it to `public/data/card-art/` |
+
+**If a step complains:**
+
+- *"skills the sim engine has other values for"* in the report: the engine has its own
+  frozen skill data, so these simulate slightly off. If a Global patch changed them,
+  record it (§4); `scripts/rebalance-datamine/` can diff the two files directly.
+- *"Already out on Global, so delete their release dates from data-overrides/"*: a
+  hand-entered date that the game has caught up with. Delete it and rebuild.
+- `skillSort.test.ts` names an icon: place it (`docs/skill-icon-sort-workflow.md`).
 
 ---
 
 ## 1. Pin bump (new umalator-global release)
+
+> **On hold since 2026-08-12:** the upstream repository was rewritten and no longer
+> publishes game data (provenance §1.3). Use §0 for Global umas, cards and skills.
+> The pinned files still supply courses, CM presets, the GameTora snapshot and the
+> skill values the engine was built with.
 
 **Trigger:** a new `jalbarrang/umalator-global` tag appears, or the upstream
 skills/cards dataset has updated content you want to pull.
@@ -83,15 +153,10 @@ pnpm data:build
 The same logic applies to `skill_additions.json` for upcoming-skill inserts
 (error text: `already emitted by the generator — delete this addition`).
 
-**Step 4 — update `scripts/outputs.test.ts` counts.**
+**Step 4 — update `scripts/outputs.test.ts`.**
 
-The test file hard-codes the expected record counts and the pinned `dataVersion`
-string (`global-<first8>`). After a pin bump both will be wrong. Update them:
-
-- `skills.json` → count assertion + `global-<new8>` literal
-- `support_cards.json` → count assertion + `global-<new8>` literal
-- `umas.json` → count assertion + `global-<new8>` literal
-- `cm_presets.json` → count assertion + `global-<new8>` literal (if preset count changed)
+Set its `PINNED` constant to `global-<new8>`, and the `cm_presets.json` count if it
+changed. The uma, card and skill counts are minimums, so a refresh doesn't break them.
 
 Grep for all occurrences of the old `global-<old8>` fragment:
 
@@ -148,6 +213,9 @@ emitted valid JSON consumed by the app.
 **Trigger:** Umamusume Global official news announces a Champions Meeting with
 a confirmed date, track, and finals date.
 
+**If the CM is already in the installed game, `pnpm data:game` prints the whole entry**
+(§0). Write one by hand only for a CM announced further ahead.
+
 ### 2a — resolve the `courseId`
 
 Open `scripts/borrowed/course_data.json` (available after `pnpm data:fetch`).
@@ -179,9 +247,10 @@ patched. For a new CM, insert a full entry:
   "type": "cm",
   "title": "Leo Cup",
   "dates": {
-    "start": "2026-07-12",       // prelim start date from news
-    "finals": "2026-07-16",      // finals date (drives currentCm + sorting)
-    "end": "2026-07-22"          // end / reward-close date
+    "start": "2026-07-12",       // sign-ups open
+    "round1": "2026-07-15",      // Round 1 opens (sets the prediction clock and what the CM can use)
+    "finals": "2026-07-19",      // the final round opens (drives sorting)
+    "end": "2026-07-21"          // the event closes (drives currentCm)
   },
   "cm": {
     "cmNumber": 16,
@@ -203,6 +272,13 @@ patched. For a new CM, insert a full entry:
   "dataVersion": "global-271be4dc"             // current DATA_VERSION
 }
 ```
+
+> **Dates are UTC days**, and rounds open at 22:00 UTC. The usual pattern is sign-ups,
+> Round 1 three or four days later, the finals four days after that, and the close two
+> days after the finals. Predictions compare `round1` with `jpDate` in
+> `data-overrides/jp-schedule.json`, which is JP's Round 1 day, so never put a sign-up
+> or finals day in either. Keep `jp-schedule.json` three CMs ahead of the latest
+> confirmed one: the next three are predicted from it.
 
 > **`cm.conditions` values** (from [`src/core/raceConditions.ts`](../src/core/raceConditions.ts)):
 > `ground` ∈ `firm | good | soft | heavy`, `weather` ∈ `sunny | cloudy | rainy | snowy`,
@@ -443,8 +519,8 @@ shipped it yet).
 
 | Task | File(s) to edit | Command |
 |---|---|---|
-| Pin bump | `scripts/fetch-borrowed.ts` | `pnpm data:fetch && pnpm data:build` |
-| Update test counts | `scripts/outputs.test.ts` | — |
+| Refresh Global umas, cards and skills | — | `pnpm data:game && pnpm data:build` |
+| Pin bump (on hold) | `scripts/fetch-borrowed.ts` | `pnpm data:fetch && pnpm data:build` |
 | Add confirmed CM | `data-overrides/timeline_overrides.json` | `pnpm data:build` |
 | Add upcoming skill | `data-overrides/skill_additions.json` | `pnpm data:build` |
 | Add upcoming card | `data-overrides/upcoming_cards.json` | `pnpm data:build` |

@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-curated JP schedule (public-fact dates). Global CM N mirrors JP CM N. jpDate = JP start date. Seeded from Moomoolator jp-champions-meetings.json (cross-check GameTora). Add rows when JP announces new CMs. banners/scenarios: schema ready, seeded when consumed (foresight slice #2/#3).",
+  "_comment": "Hand-curated JP schedule (public-fact dates). Global CM N mirrors JP CM N. jpDate = the day Round 1 opened in JP (sign-ups open 3-4 days earlier); it is compared with dates.round1 of the Global CMs. CM10-18 seeded from Moomoolator jp-champions-meetings.json (cross-check GameTora); CM19-25 from public/data/cm_presets.json, which has the same dates for CM11-18; CM26 from the event notice (sign-ups 2023-08-14, Round 1 2023-08-18), via wiki.biligame.com, 2026-12-25. Add rows when JP announces new CMs. banners/scenarios: schema ready, seeded when consumed (foresight slice #2/#3).",
   "cms": [
     { "cmNumber": 10, "cupName": "Aquarius Cup", "jpDate": "2022-02-18" },
     { "cmNumber": 11, "cupName": "Pisces Cup", "jpDate": "2022-03-22" },
@@ -9,7 +9,15 @@
     { "cmNumber": 15, "cupName": "Cancer Cup", "jpDate": "2022-07-14" },
     { "cmNumber": 16, "cupName": "Leo Cup", "jpDate": "2022-08-13" },
     { "cmNumber": 17, "cupName": "Virgo Cup", "jpDate": "2022-09-15" },
-    { "cmNumber": 18, "cupName": "Libra Cup", "jpDate": "2022-10-14" }
+    { "cmNumber": 18, "cupName": "Libra Cup", "jpDate": "2022-10-14" },
+    { "cmNumber": 19, "cupName": "Scorpio Cup", "jpDate": "2022-11-13" },
+    { "cmNumber": 20, "cupName": "Sagittarius Cup", "jpDate": "2022-12-15" },
+    { "cmNumber": 21, "cupName": "Capricorn Cup", "jpDate": "2023-01-14" },
+    { "cmNumber": 22, "cupName": "Aquarius Cup", "jpDate": "2023-02-17" },
+    { "cmNumber": 23, "cupName": "Pisces Cup", "jpDate": "2023-03-14" },
+    { "cmNumber": 24, "cupName": "Aries Cup", "jpDate": "2023-04-13" },
+    { "cmNumber": 25, "cupName": "MILE", "jpDate": "2023-06-13" },
+    { "cmNumber": 26, "cupName": "DIRT", "jpDate": "2023-08-18" }
   ],
   "banners": [],
   "scenarios": []

@@ -16,6 +16,10 @@ export interface MasterSkillEffect {
 export interface MasterSkillAlternative {
   precondition: string;
   condition: string;
+  /** 1e-4 s. */
+  baseDuration?: number;
+  /** 1e-4 s. */
+  cooldownTime?: number;
   effects: MasterSkillEffect[];
 }
 
@@ -211,16 +215,6 @@ export interface TachyonsCard {
 
 /** data.json is an object keyed by array index ("0".."216"), NOT by card id. */
 export type TachyonsDataJson = Record<string, TachyonsCard>;
-
-/** umas.json (Global cutover) — charaId → character; outfit titles are official EN (master.mdb text_data). */
-export interface UmalatorUma {
-  /** [jp, en] — the jp slot is empty in the Global cutover extract. */
-  name: [string, string];
-  /** umaId ("100101", = master.mdb card_data id) → official EN outfit title incl. brackets. */
-  outfits: Record<string, string>;
-}
-
-export type UmalatorUmasJson = Record<string, UmalatorUma>;
 
 // --- umalator race presets --------------------------------------------------
 

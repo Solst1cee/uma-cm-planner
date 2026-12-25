@@ -43,6 +43,16 @@ export function currentCm(cmEntries: TimelineEntry[], nowISO: string): TimelineE
   return active ?? sorted[sorted.length - 1] ?? null;
 }
 
+/**
+ * The CM a new plan starts from: the current one, or, while that is only predicted
+ * (its track is not known yet), the latest CM with a known track.
+ */
+export function defaultPlanCm(current: TimelineEntry | null | undefined, entries: readonly TimelineEntry[]): TimelineEntry | null {
+  const hasTrack = (e: TimelineEntry): boolean => e.type === 'cm' && e.cm?.courseId !== undefined && e.cm.cmNumber !== undefined;
+  if (current && hasTrack(current)) return current;
+  return sortTimeline(entries.filter(hasTrack)).at(-1) ?? null;
+}
+
 /** M3→M4: cm entries with a cmNumber → CmScheduleRow (shared-data-model §6). */
 export function projectCmSchedule(entries: TimelineEntry[]): CmScheduleRow[] {
   const rows: CmScheduleRow[] = [];
@@ -84,6 +94,11 @@ export const GLOBAL_LAUNCH = '2025-06-26';
 /** Predict a Global date from a JP date using the baked pace + launch anchors (tier 'prediction'). */
 export function predictGlobalDateDefault(jpISO: string): string {
   return predictGlobalDate(jpISO, JP_GLOBAL_PACE, JP_LAUNCH, GLOBAL_LAUNCH);
+}
+
+/** Add whole days to an ISO date. Pure. */
+export function addDays(iso: string, days: number): string {
+  return new Date(Date.parse(iso) + days * 86_400_000).toISOString().slice(0, 10);
 }
 
 /**

@@ -68,6 +68,13 @@ afterEach(() => {
 });
 
 describe('useAvailability', () => {
+  it('counts what is out by Round 1, not only by sign-ups', () => {
+    mockTimeline = [{ ...CM17, dates: { start: '2026-08-05', round1: '2026-08-08', finals: '2026-08-12' } }];
+    mockHorizon = { kind: 'cm', cmNumber: 17 };
+    const { result } = renderHook(() => useAvailability());
+    expect(result.current.cutoffISO).toBe('2026-08-08');
+  });
+
   it('current horizon: visible only when server is global', () => {
     const { result } = renderHook(() => useAvailability());
     expect(result.current.visible({ server: 'jp', releaseDate: '2026-08-01' })).toBe(false);

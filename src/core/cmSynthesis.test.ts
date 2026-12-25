@@ -118,6 +118,13 @@ describe('synthesizeUpcomingCms — foresight pace projection', () => {
     expect(out[0]!.tier).toBe('prediction');
   });
 
+  it('projects JP Round 1 days to Global Round 1 days, with the finals as long after as last time', () => {
+    const withRounds = merged.map((e) => ({ ...e, dates: { start: '2026-05-31', round1: e.dates.finals!, finals: e.id === 'cm15' ? '2026-06-28' : '2026-06-07' } }));
+    const [leo] = synthesizeUpcomingCms(withRounds, tracks, { dataVersion: 'x', horizon: 1, jpCms });
+    // Round 1 to Round 1 is 20 days (pace 1.5), whatever the finals say.
+    expect(leo!.dates).toEqual({ round1: '2026-07-14', finals: '2026-07-18' });
+  });
+
   it('falls back to +1-month cadence when jpCms is absent (no regression)', () => {
     const out = synthesizeUpcomingCms(merged, tracks, { dataVersion: 'x', horizon: 1 });
     expect(out[0]!.dates.finals).toBe('2026-07-24'); // addMonths(2026-06-24, 1)

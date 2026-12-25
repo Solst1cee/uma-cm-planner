@@ -13,6 +13,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "data:fetch": "tsx scripts/fetch-borrowed.ts",
+    "data:game": "tsx scripts/extract-game-data.ts",
     "data:build": "tsx scripts/build-all.ts",
     "specs:html": "node scripts/render-specs.mjs",
     "sim:build": "node scripts/build-wasm.mjs && node scripts/build-sim.mjs",

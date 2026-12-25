@@ -1,4 +1,6 @@
-import type { RebalanceInfo, SkillRarity, SkillRecord } from '@/core/types';
+import type { RebalanceInfo, SkillRarity, SkillRecord, UmaSkills } from '@/core/types';
+import { BASE_URL } from '@/features/data/gameData';
+import { fetchJsonCached } from '@/features/inheritance/dataCache';
 
 export interface SkillSummary {
   skillId: string;
@@ -58,7 +60,6 @@ interface RuntimeSkillsService {
 }
 
 let skillCollectionPromise: Promise<Record<string, RawSkill>> | null = null;
-let uniqueByUmaPromise: Promise<Map<string, SkillSummary>> | null = null;
 
 export function skillRecordToSummary(skill: SkillRecord): SkillSummary {
   return {
@@ -166,50 +167,27 @@ export async function loadSkillEffectValues(): Promise<Map<string, number>> {
   return effectValuesPromise;
 }
 
+/** Each uma's own skills, from the game. The engine's copy stops at its own pin date. */
+function loadUmaSkills(): Promise<Record<string, UmaSkills>> {
+  return fetchJsonCached<Record<string, UmaSkills>>(`${BASE_URL}data/uma_skills.json`);
+}
+
+/** Uma outfit id → its unique skill. */
 export async function loadUniqueSkillByUmaId(): Promise<Map<string, SkillSummary>> {
-  if (uniqueByUmaPromise === null) {
-    uniqueByUmaPromise = loadSkillCollection().then((skills) => {
-      const byUma = new Map<string, SkillSummary>();
-      for (const raw of Object.values(skills)) {
-        if (rarityFromRaw(raw) !== 'unique') continue;
-        for (const source of raw.sources ?? []) {
-          if (source.outfitId === undefined) continue;
-          byUma.set(String(source.outfitId), rawToSummary(raw));
-        }
-      }
-      return byUma;
-    });
+  const [umaSkills, skills] = await Promise.all([loadUmaSkills(), loadSkillCollection()]);
+  const byUma = new Map<string, SkillSummary>();
+  for (const [umaId, { unique }] of Object.entries(umaSkills)) {
+    const raw = skills[unique];
+    if (raw) byUma.set(umaId, rawToSummary(raw));
   }
-  return uniqueByUmaPromise;
+  return byUma;
 }
 
-let innateByUmaPromise: Promise<Map<string, Map<string, number>>> | null = null;
-/**
- * Uma outfit id → every skill id the outfit carries innately (the skill's
- * `sources[].outfitId` associations in the engine's skill collection — the same
- * data that powers loadUniqueSkillByUmaId, extended to all rarities). Callers
- * filter to the rarities they want (M1.7's Innate column keeps white + gold and
- * drops unique / inherited_unique via the app's own SkillRecord rarity).
- */
-/** Uma → (skillId → potential level that unlocks it). Skill ids = the map keys.
- *  `needRank` 0 in the bundle means the skill is in the base kit — normalized
- *  to level 1 here (in-game potential runs 1–5). */
+/** Uma outfit id → its starting and potential skills (skillId → potential level that
+ *  unlocks it, 1–5). The unique skill is not among them. */
 export async function loadInnateSkillsByUmaId(): Promise<Map<string, Map<string, number>>> {
-  if (innateByUmaPromise === null) {
-    innateByUmaPromise = loadSkillCollection().then((skills) => {
-      const byUma = new Map<string, Map<string, number>>();
-      for (const raw of Object.values(skills)) {
-        for (const source of raw.sources ?? []) {
-          if (source.outfitId === undefined) continue;
-          const key = String(source.outfitId);
-          let ranks = byUma.get(key);
-          if (!ranks) { ranks = new Map<string, number>(); byUma.set(key, ranks); }
-          ranks.set(String(raw.id), Math.max(source.needRank ?? 0, 1));
-        }
-      }
-      return byUma;
-    });
-  }
-  return innateByUmaPromise;
+  const umaSkills = await loadUmaSkills();
+  return new Map(
+    Object.entries(umaSkills).map(([umaId, { innate }]) => [umaId, new Map(Object.entries(innate))]),
+  );
 }
-

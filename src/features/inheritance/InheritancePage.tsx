@@ -211,9 +211,8 @@ export function InheritancePage({ deps }: { deps?: Deps } = {}) {
     void load<Record<string, BakedSkillDetail>>('skill_details.json', setSkillDetails);
     return () => { cancelled = true; };
   }, []);
-  // Uma → its innate skill kit (skillId → unlocking potential level, from the
-  // engine's skill collection `sources[].needRank`). The coverage matrix's
-  // Innate column keeps only the non-unique (white + gold) ones.
+  // Uma → its innate skill kit (skillId → unlocking potential level). The coverage
+  // matrix's Innate column keeps only the white + gold ones.
   const [innateByUmaId, setInnateByUmaId] = useState<Map<string, Map<string, number>> | null>(null);
   // Uma (outfit) → its unique skill, for the inherited-unique name-icon portrait.
   const [uniqueByUmaId, setUniqueByUmaId] = useState<Map<string, SkillSummary> | null>(null);

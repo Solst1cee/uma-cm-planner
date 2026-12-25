@@ -1,21 +1,26 @@
 /**
  * M1.7 skill-detail popup — per-skill effect / condition / duration.
  *
- * Reads daftuyda/UmaTools `skills_all.json` (id-keyed by our skill id):
- *   effect      = desc_en (readable summary)
- *   condition   = condition_groups[0].condition (activation DSL)
- *   durationMs  = condition_groups[0].base_time (base duration; ÷10000 = seconds)
- * → emits public/data/skill_details.json = { skillId: { effect, condition, durationMs } }.
+ * Emits public/data/skill_details.json = { skillId: { effect, condition, durationMs } }:
+ *   effect      = readable summary
+ *   condition   = activation DSL of the first alternative
+ *   durationMs  = base duration of the first alternative (÷10000 = seconds)
  *
- * ⚠️ PROVENANCE PATH B (docs/provenance.md §10): GameTora/GameWith-derived,
- * owner-authorised for the private build only; input stays localOnly
- * (scripts/borrowed/daftuyda/, gitignored) and this file MUST be swapped before
- * any public release. Not in `pnpm data:build` — run
- * `pnpm tsx scripts/build-skill-details.ts`.
+ * Skills in the Global game take all three from the game (`pnpm data:game`). JP-ahead
+ * skills take them from daftuyda/UmaTools `skills_all.json` when that input is present,
+ * and otherwise keep the rows already in the emitted file.
+ *
+ * ⚠️ PROVENANCE PATH B for the JP-ahead rows (docs/provenance.md §10):
+ * GameTora/GameWith-derived, owner-authorised for the private build only; the input
+ * stays localOnly (scripts/borrowed/daftuyda/, gitignored) and those rows MUST be
+ * swapped before any public release.
+ *
+ * Part of `pnpm data:build`.
  */
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { OVERRIDES_DIR, PUBLIC_DATA_DIR, readBorrowedJson, readJson, writeJsonDeterministic } from './lib/io';
+import type { GameSkill } from './lib/game-data';
+import { BORROWED_DIR, OVERRIDES_DIR, PUBLIC_DATA_DIR, readJson, writeJsonDeterministic } from './lib/io';
 
 interface DaftuydaConditionGroup { base_time?: number | null; condition?: string | null }
 interface DaftuydaSkill { id: number; desc_en?: string | null; condition_groups?: DaftuydaConditionGroup[] | null }
@@ -43,6 +48,15 @@ export function buildSkillDetails(daftuyda: DaftuydaSkill[], ourIds: Set<string>
   return out;
 }
 
+export function gameSkillDetail(skill: GameSkill): SkillDetail {
+  const first = skill.alternatives[0];
+  return {
+    ...(skill.description ? { effect: skill.description } : {}),
+    ...(first?.condition ? { condition: first.condition } : {}),
+    ...(first?.baseDuration && first.baseDuration > 0 ? { durationMs: first.baseDuration } : {}),
+  };
+}
+
 /** Hand-patch overrides (P5) — per-skill record replacement, applied LAST. */
 export interface SkillDetailsOverrides {
   /** skillId → full SkillDetail replacement (overrides win). */
@@ -61,17 +75,21 @@ export function applySkillDetailsOverrides(
   return out;
 }
 
-function main(): void {
-  const daftuyda = readBorrowedJson<DaftuydaSkill[]>('daftuyda/skills_all.json');
-  const skills = readJson<Array<{ skillId: string }>>(join(PUBLIC_DATA_DIR, 'skills.json'));
-  const ourIds = new Set(skills.map((s) => s.skillId));
+export function generateSkillDetails(skillIds: string[], game: Record<string, GameSkill>): void {
+  const outPath = join(PUBLIC_DATA_DIR, 'skill_details.json');
+  const daftuydaPath = join(BORROWED_DIR, 'daftuyda', 'skills_all.json');
+  const jpAhead = existsSync(daftuydaPath)
+    ? buildSkillDetails(readJson<DaftuydaSkill[]>(daftuydaPath), new Set(skillIds))
+    : readJson<Record<string, SkillDetail>>(outPath);
+  const base: Record<string, SkillDetail> = {};
+  for (const id of skillIds) {
+    const detail = game[id] ? gameSkillDetail(game[id]) : jpAhead[id];
+    if (detail) base[id] = detail;
+  }
   // P5: merge the hand-patch overrides LAST (data-overrides/skill_details_overrides.json).
   const ovPath = join(OVERRIDES_DIR, 'skill_details_overrides.json');
   const ov = existsSync(ovPath) ? readJson<SkillDetailsOverrides>(ovPath) : {};
-  const out = applySkillDetailsOverrides(buildSkillDetails(daftuyda, ourIds), ov);
-  writeJsonDeterministic(join(PUBLIC_DATA_DIR, 'skill_details.json'), out);
-  console.log(`skill_details.json: ${Object.keys(out).length}/${ourIds.size} skills detailed`);
+  const out = applySkillDetailsOverrides(base, ov);
+  writeJsonDeterministic(outPath, out);
+  console.log(`skill_details.json: ${Object.keys(out).length}/${skillIds.length} skills detailed`);
 }
-
-const entry = process.argv[1] ?? '';
-if (entry.endsWith('build-skill-details.ts')) main();

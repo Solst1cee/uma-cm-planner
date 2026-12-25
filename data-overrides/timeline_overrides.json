@@ -5,11 +5,28 @@
       "id": "cm10-aquarius-cup",
       "type": "cm",
       "title": "Aquarius Cup",
-      "dates": { "start": "2026-03-02", "finals": "2026-03-06", "end": "2026-03-12" },
-      "cm": { "cmNumber": 10, "courseId": "10611", "trackSummary": "Tokyo dirt 1600m (mile)" },
+      "dates": {
+        "start": "2026-03-02",
+        "round1": "2026-03-06",
+        "finals": "2026-03-10",
+        "end": "2026-03-12"
+      },
+      "cm": {
+        "cmNumber": 10,
+        "courseId": "10611",
+        "trackSummary": "Tokyo dirt 1600m (mile)",
+        "conditions": {
+          "ground": "firm",
+          "weather": "sunny",
+          "season": "winter"
+        }
+      },
       "tier": "official",
       "status": "confirmed",
-      "source": { "kind": "official_news", "url": "https://umamusume.com/news/612/" },
+      "source": {
+        "kind": "official_news",
+        "url": "https://umamusume.com/news/612/"
+      },
       "server": "global",
       "dataVersion": "global-484539f5"
     },
@@ -17,11 +34,28 @@
       "id": "cm11-pisces-cup",
       "type": "cm",
       "title": "Pisces Cup",
-      "dates": { "start": "2026-03-26", "finals": "2026-03-30", "end": "2026-04-05" },
-      "cm": { "cmNumber": 11, "courseId": "10914", "trackSummary": "Hanshin turf 3200m (long)" },
+      "dates": {
+        "start": "2026-03-26",
+        "round1": "2026-03-30",
+        "finals": "2026-04-03",
+        "end": "2026-04-05"
+      },
+      "cm": {
+        "cmNumber": 11,
+        "courseId": "10914",
+        "trackSummary": "Hanshin turf 3200m (long)",
+        "conditions": {
+          "ground": "heavy",
+          "weather": "rainy",
+          "season": "spring"
+        }
+      },
       "tier": "official",
       "status": "confirmed",
-      "source": { "kind": "official_news", "url": "https://umamusume.com/news/642/" },
+      "source": {
+        "kind": "official_news",
+        "url": "https://umamusume.com/news/642/"
+      },
       "server": "global",
       "dataVersion": "global-484539f5"
     },
@@ -29,11 +63,28 @@
       "id": "cm12-aries-cup",
       "type": "cm",
       "title": "Aries Cup",
-      "dates": { "start": "2026-04-20", "finals": "2026-04-23", "end": "2026-04-29" },
-      "cm": { "cmNumber": 12, "courseId": "10504", "trackSummary": "Nakayama turf 2000m (medium)" },
+      "dates": {
+        "start": "2026-04-20",
+        "round1": "2026-04-23",
+        "finals": "2026-04-27",
+        "end": "2026-04-29"
+      },
+      "cm": {
+        "cmNumber": 12,
+        "courseId": "10504",
+        "trackSummary": "Nakayama turf 2000m (medium)",
+        "conditions": {
+          "ground": "firm",
+          "weather": "sunny",
+          "season": "spring"
+        }
+      },
       "tier": "official",
       "status": "confirmed",
-      "source": { "kind": "official_news", "url": "https://umamusume.com/news/700/" },
+      "source": {
+        "kind": "official_news",
+        "url": "https://umamusume.com/news/700/"
+      },
       "server": "global",
       "dataVersion": "global-484539f5"
     },
@@ -41,11 +92,28 @@
       "id": "cm13-taurus-cup",
       "type": "cm",
       "title": "Taurus Cup",
-      "dates": { "start": "2026-05-10", "finals": "2026-05-14", "end": "2026-05-20" },
-      "cm": { "cmNumber": 13, "courseId": "10606", "trackSummary": "Tokyo turf 2400m (medium)" },
+      "dates": {
+        "start": "2026-05-10",
+        "round1": "2026-05-14",
+        "finals": "2026-05-18",
+        "end": "2026-05-20"
+      },
+      "cm": {
+        "cmNumber": 13,
+        "courseId": "10606",
+        "trackSummary": "Tokyo turf 2400m (medium)",
+        "conditions": {
+          "ground": "firm",
+          "weather": "sunny",
+          "season": "spring"
+        }
+      },
       "tier": "official",
       "status": "confirmed",
-      "source": { "kind": "official_news", "url": "https://umamusume.com/news/771/" },
+      "source": {
+        "kind": "official_news",
+        "url": "https://umamusume.com/news/771/"
+      },
       "server": "global",
       "dataVersion": "global-484539f5"
     },
@@ -53,11 +121,28 @@
       "id": "cm14-gemini-cup",
       "type": "cm",
       "title": "Gemini Cup",
-      "dates": { "start": "2026-05-31", "finals": "2026-06-04", "end": "2026-06-10" },
-      "cm": { "cmNumber": 14, "courseId": "10602", "trackSummary": "Tokyo turf 1600m (mile)" },
+      "dates": {
+        "start": "2026-05-31",
+        "round1": "2026-06-04",
+        "finals": "2026-06-08",
+        "end": "2026-06-10"
+      },
+      "cm": {
+        "cmNumber": 14,
+        "courseId": "10602",
+        "trackSummary": "Tokyo turf 1600m (mile)",
+        "conditions": {
+          "ground": "firm",
+          "weather": "sunny",
+          "season": "spring"
+        }
+      },
       "tier": "official",
       "status": "confirmed",
-      "source": { "kind": "official_news", "url": "https://umamusume.com/news/790/" },
+      "source": {
+        "kind": "official_news",
+        "url": "https://umamusume.com/news/790/"
+      },
       "server": "global",
       "dataVersion": "global-484539f5"
     },
@@ -65,11 +150,28 @@
       "id": "cm15-cancer-cup",
       "type": "cm",
       "title": "Cancer Cup",
-      "dates": { "start": "2026-06-21", "finals": "2026-06-24", "end": "2026-06-30" },
-      "cm": { "cmNumber": 15, "courseId": "10906", "trackSummary": "Hanshin turf 2200m (inner, right · good/summer/cloudy)", "conditions": { "ground": "good", "weather": "cloudy", "season": "summer" } },
+      "dates": {
+        "start": "2026-06-21",
+        "round1": "2026-06-24",
+        "finals": "2026-06-28",
+        "end": "2026-06-30"
+      },
+      "cm": {
+        "cmNumber": 15,
+        "courseId": "10906",
+        "trackSummary": "Hanshin turf 2200m (inner, right · good/summer/cloudy)",
+        "conditions": {
+          "ground": "good",
+          "weather": "cloudy",
+          "season": "summer"
+        }
+      },
       "tier": "official",
       "status": "confirmed",
-      "source": { "kind": "official_news", "url": "https://umamusume.com/news/829/" },
+      "source": {
+        "kind": "official_news",
+        "url": "https://umamusume.com/news/829/"
+      },
       "server": "global",
       "dataVersion": "global-484539f5"
     },
@@ -77,34 +179,233 @@
       "id": "cm16-leo-cup",
       "type": "cm",
       "title": "Leo Cup",
-      "dates": { "start": "2026-07-12", "finals": "2026-07-15", "end": "2026-07-21" },
-      "cm": { "cmNumber": 16, "courseId": "10501", "trackSummary": "Nakayama turf 1200m (sprint)",
-              "conditions": { "ground": "firm", "weather": "sunny", "season": "summer" } },
-      "tier": "official", "status": "confirmed",
-      "source": { "kind": "manual", "url": "https://game8.co/games/Umamusume-Pretty-Derby/archives/541155" },
-      "server": "global", "dataVersion": "global-271be4dc"
+      "dates": {
+        "start": "2026-07-12",
+        "round1": "2026-07-15",
+        "finals": "2026-07-19",
+        "end": "2026-07-21"
+      },
+      "cm": {
+        "cmNumber": 16,
+        "courseId": "10501",
+        "trackSummary": "Nakayama turf 1200m (sprint)",
+        "conditions": {
+          "ground": "firm",
+          "weather": "sunny",
+          "season": "summer"
+        }
+      },
+      "tier": "official",
+      "status": "confirmed",
+      "source": {
+        "kind": "manual",
+        "url": "https://game8.co/games/Umamusume-Pretty-Derby/archives/541155"
+      },
+      "server": "global",
+      "dataVersion": "global-271be4dc"
     },
     {
       "id": "cm17-virgo-cup",
       "type": "cm",
       "title": "Virgo Cup",
-      "dates": { "start": "2026-08-08", "finals": "2026-08-12", "end": "2026-08-18" },
-      "cm": { "cmNumber": 17, "courseId": "11103", "trackSummary": "Oi dirt 2000m (medium, right · good/fall/sunny)",
-              "conditions": { "ground": "good", "weather": "sunny", "season": "fall" } },
-      "tier": "official", "status": "confirmed",
-      "source": { "kind": "manual", "url": "https://game8.co/games/Umamusume-Pretty-Derby/archives/610685" },
-      "server": "global", "dataVersion": "global-271be4dc"
+      "dates": {
+        "start": "2026-08-05",
+        "round1": "2026-08-08",
+        "finals": "2026-08-12",
+        "end": "2026-08-14"
+      },
+      "cm": {
+        "cmNumber": 17,
+        "courseId": "11103",
+        "trackSummary": "Oi dirt 2000m (medium, right · good/fall/sunny)",
+        "conditions": {
+          "ground": "good",
+          "weather": "sunny",
+          "season": "fall"
+        }
+      },
+      "tier": "official",
+      "status": "confirmed",
+      "source": {
+        "kind": "manual",
+        "url": "https://game8.co/games/Umamusume-Pretty-Derby/archives/610685"
+      },
+      "server": "global",
+      "dataVersion": "global-271be4dc"
     },
     {
       "id": "cm18-libra-cup",
       "type": "cm",
       "title": "Libra Cup",
-      "dates": { "start": "2026-08-28", "finals": "2026-09-01", "end": "2026-09-07" },
-      "cm": { "cmNumber": 18, "courseId": "10903", "trackSummary": "Hanshin turf 1600m (mile, outer, right · firm/fall/cloudy)",
-              "conditions": { "ground": "firm", "weather": "cloudy", "season": "fall" } },
-      "tier": "official", "status": "confirmed",
-      "source": { "kind": "manual", "url": "https://game8.co/games/Umamusume-Pretty-Derby/archives/613634" },
-      "server": "global", "dataVersion": "global-271be4dc"
+      "dates": {
+        "start": "2026-08-25",
+        "round1": "2026-08-28",
+        "finals": "2026-09-01",
+        "end": "2026-09-03"
+      },
+      "cm": {
+        "cmNumber": 18,
+        "courseId": "10903",
+        "trackSummary": "Hanshin turf 1600m (mile, outer, right · firm/fall/cloudy)",
+        "conditions": {
+          "ground": "firm",
+          "weather": "cloudy",
+          "season": "fall"
+        }
+      },
+      "tier": "official",
+      "status": "confirmed",
+      "source": {
+        "kind": "manual",
+        "url": "https://game8.co/games/Umamusume-Pretty-Derby/archives/613634"
+      },
+      "server": "global",
+      "dataVersion": "global-271be4dc"
+    },
+    {
+      "id": "cm19-scorpio-cup",
+      "type": "cm",
+      "title": "Scorpio Cup",
+      "dates": {
+        "start": "2026-09-15",
+        "round1": "2026-09-19",
+        "finals": "2026-09-23",
+        "end": "2026-09-25"
+      },
+      "cm": {
+        "cmNumber": 19,
+        "courseId": "10808",
+        "trackSummary": "Kyoto turf 2200m (medium, outer, right · firm/fall/sunny)",
+        "conditions": {
+          "ground": "firm",
+          "weather": "sunny",
+          "season": "fall"
+        }
+      },
+      "tier": "official",
+      "status": "confirmed",
+      "source": {
+        "kind": "game",
+        "url": ""
+      },
+      "server": "global",
+      "dataVersion": "global-mdb-20261225"
+    },
+    {
+      "id": "cm20-sagittarius-cup",
+      "type": "cm",
+      "title": "Sagittarius Cup",
+      "dates": {
+        "start": "2026-10-07",
+        "round1": "2026-10-10",
+        "finals": "2026-10-14",
+        "end": "2026-10-16"
+      },
+      "cm": {
+        "cmNumber": 20,
+        "courseId": "10506",
+        "trackSummary": "Nakayama turf 2500m (long, inner, right · good/winter/cloudy)",
+        "conditions": {
+          "ground": "good",
+          "weather": "cloudy",
+          "season": "winter"
+        }
+      },
+      "tier": "official",
+      "status": "confirmed",
+      "source": {
+        "kind": "game",
+        "url": ""
+      },
+      "server": "global",
+      "dataVersion": "global-mdb-20261225"
+    },
+    {
+      "id": "cm21-capricorn-cup",
+      "type": "cm",
+      "title": "Capricorn Cup",
+      "dates": {
+        "start": "2026-10-27",
+        "round1": "2026-10-31",
+        "finals": "2026-11-04",
+        "end": "2026-11-06"
+      },
+      "cm": {
+        "cmNumber": 21,
+        "courseId": "10701",
+        "trackSummary": "Chukyo turf 1200m (sprint, left · firm/winter/sunny)",
+        "conditions": {
+          "ground": "firm",
+          "weather": "sunny",
+          "season": "winter"
+        }
+      },
+      "tier": "official",
+      "status": "confirmed",
+      "source": {
+        "kind": "game",
+        "url": ""
+      },
+      "server": "global",
+      "dataVersion": "global-mdb-20261225"
+    },
+    {
+      "id": "cm22-aquarius-cup",
+      "type": "cm",
+      "title": "Aquarius Cup",
+      "dates": {
+        "start": "2026-11-17",
+        "round1": "2026-11-21",
+        "finals": "2026-11-25",
+        "end": "2026-11-27"
+      },
+      "cm": {
+        "cmNumber": 22,
+        "courseId": "10611",
+        "trackSummary": "Tokyo dirt 1600m (mile, left · soft/winter/snowy)",
+        "conditions": {
+          "ground": "soft",
+          "weather": "snowy",
+          "season": "winter"
+        }
+      },
+      "tier": "official",
+      "status": "confirmed",
+      "source": {
+        "kind": "game",
+        "url": ""
+      },
+      "server": "global",
+      "dataVersion": "global-mdb-20261225"
+    },
+    {
+      "id": "cm23-pisces-cup",
+      "type": "cm",
+      "title": "Pisces Cup",
+      "dates": {
+        "start": "2026-12-14",
+        "round1": "2026-12-18",
+        "finals": "2026-12-22",
+        "end": "2026-12-24"
+      },
+      "cm": {
+        "cmNumber": 23,
+        "courseId": "10504",
+        "trackSummary": "Nakayama turf 2000m (medium, inner, right · firm/spring/sunny)",
+        "conditions": {
+          "ground": "firm",
+          "weather": "sunny",
+          "season": "spring"
+        }
+      },
+      "tier": "official",
+      "status": "confirmed",
+      "source": {
+        "kind": "game",
+        "url": ""
+      },
+      "server": "global",
+      "dataVersion": "global-mdb-20261225"
     }
   ]
 }

@@ -88,9 +88,9 @@ export interface BorrowedFile {
 }
 
 export const BORROWED_FILES: ReadonlyArray<BorrowedFile> = [
+  // The Global skill values the sim engine was built with. The build does not read it:
+  // it is the `--pin` side of scripts/rebalance-datamine/.
   { upstream: 'src/modules/data/json/skills.json', local: 'skills.json' },
-  { upstream: 'src/modules/data/json/support-cards.json', local: 'support-cards.json' },
-  { upstream: 'src/modules/data/json/umas.json', local: 'umas.json' },
   { upstream: 'src/modules/data/json/course_data.json', local: 'course_data.json' },
   { upstream: 'src/modules/data/json/gametora/skills.json', local: 'gametora/skills.json' },
   {
@@ -113,14 +113,6 @@ export const BORROWED_FILES: ReadonlyArray<BorrowedFile> = [
   {
     upstream: 'db/extract/relation_member.json',
     local: 'relation_member.json',
-    localOnly: true,
-  },
-  // Support-card unique-effect table (master.mdb support_card_unique_effect),
-  // extracted in Phase 0; local-only like the relation tables. Joined with the
-  // effect-type enum (gametora/support-effects.json) in build-card-unique-effects.
-  {
-    upstream: 'db/extract/unique_effects.json',
-    local: 'support-card-unique-effects.json',
     localOnly: true,
   },
   {

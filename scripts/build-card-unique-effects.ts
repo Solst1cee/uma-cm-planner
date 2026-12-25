@@ -2,22 +2,18 @@
  * public/data/card_unique_effects.json — per-support-card "Unique Effect" block,
  * shaped as { [cardId]: CardEffect[] } (CardUniqueEffects).
  *
- * Sources (provenance §6b):
- * - the numbers come from master.mdb `support_card_unique_effect`
- *   (scripts/borrowed/support-card-unique-effects.json — one row per card, two
- *   effect slots `_0`/`_1`, `type_N=0` = empty);
- * - the id→English label + value formatting come from the effect-type enum
- *   derived from master.mdb `text_data`
- *   (scripts/borrowed/gametora/support-effects.json).
- * Both are Cygames game data (bundleable, same posture as our other baked
- * strings — NOT GameTora page content).
- *
- * Effects with `type >= 101` are compound/conditional and have no text_data
- * string; they're emitted with a generic label + the raw sub-values in
- * `conditional` (refine later via a data-override template file).
+ * Sources (provenance §6b), all from the game (`pnpm data:game`) except the enum:
+ * - the numbers: `support_card_unique_effect` (one row per card, two effect
+ *   slots `_0`/`_1`, `type_N=0` = empty);
+ * - the id→English label + value formatting: the effect-type enum derived from
+ *   master.mdb `text_data` (scripts/borrowed/gametora/support-effects.json);
+ * - effects with `type >= 101` are conditional: their lines come from
+ *   data-overrides/unique_effect_text_overrides.json, else from the numbers
+ *   (type 101, a bond-gauge threshold), else from the game's own summary.
  */
 import type { CardEffect, CardUniqueEffects } from '@/core/types';
 import { existsSync } from 'node:fs';
+import { readGameData, type GameCard } from './lib/game-data';
 import { readBorrowedJson, readJson, writeJsonDeterministic, OVERRIDES_DIR, PUBLIC_DATA_DIR } from './lib/io';
 import { join } from 'node:path';
 
@@ -29,6 +25,8 @@ export interface UniqueEffectRow {
   value_0_1: number; value_0_2: number; value_0_3: number; value_0_4: number;
   type_1: number; value_1: number;
   value_1_1: number; value_1_2: number; value_1_3: number; value_1_4: number;
+  /** The game's one-line summary, e.g. "Power Bonus (Friendship 80+)"; it leaves out the values. */
+  text?: string;
 }
 
 /** An entry of the effect-type enum (support-effects.json). */
@@ -42,12 +40,29 @@ export interface EffectType {
 const asSymbol = (s: string): CardEffect['symbol'] =>
   s === 'percent' ? 'percent' : s === 'level' ? 'level' : 'none';
 
+/** A finished sentence: `conditional: []` makes the UI show descEn as is, with no "(N)". */
+function conditionalLine(type: number, line: string): CardEffect {
+  return { type, nameEn: 'Unique Effect', descEn: line, value: 0, symbol: 'none', conditional: [] };
+}
+
+/** Type 101: bonuses that apply from a bond-gauge threshold. `sub` = [type, value, type, value]. */
+function bondEffectText(threshold: number, sub: number[], byType: ReadonlyMap<number, EffectType>): string | undefined {
+  const bonuses: string[] = [];
+  for (const i of [0, 2]) {
+    if (!sub[i]) continue;
+    const effect = byType.get(sub[i]);
+    if (effect === undefined) return undefined;
+    bonuses.push(`${effect.name_en} +${sub[i + 1]}${effect.symbol === 'percent' ? '%' : ''}`);
+  }
+  const when = threshold >= 100 ? 'full' : `${threshold} or higher`;
+  return `When bond gauge is ${when}: ${bonuses.join(', ')}`;
+}
+
 /**
  * Join the unique-effect rows with the type enum → cardId → CardEffect[].
  * `overrides` (data-overrides/unique_effect_text_overrides.json) supplies the
- * hand-written English lines for the compound/conditional (type >= 101) effects
- * that have no text_data string — one string per displayed line; when present
- * they replace the generic fallback for that card.
+ * hand-written English lines for the compound/conditional (type >= 101) effects,
+ * one string per displayed line; when present they win for that card.
  */
 export function buildCardUniqueEffects(
   rows: UniqueEffectRow[],
@@ -70,14 +85,19 @@ export function buildCardUniqueEffects(
       if (slot.type >= 101) {
         // Compound/conditional — handled at the card level from `override` below.
         if (override && override.length > 0) continue;
-        effects.push({
-          type: slot.type,
-          nameEn: 'Conditional effect',
-          descEn: 'Special conditional effect (see in-game)',
-          value: slot.value,
-          symbol: 'none',
-          conditional: slot.sub,
-        });
+        const text = (slot.type === 101 ? bondEffectText(slot.value, slot.sub, byType) : undefined) ?? row.text;
+        effects.push(
+          text === undefined
+            ? {
+                type: slot.type,
+                nameEn: 'Conditional effect',
+                descEn: 'Special conditional effect (see in-game)',
+                value: slot.value,
+                symbol: 'none',
+                conditional: slot.sub,
+              }
+            : conditionalLine(slot.type, text),
+        );
         continue;
       }
       const e = byType.get(slot.type);
@@ -90,21 +110,15 @@ export function buildCardUniqueEffects(
         symbol: asSymbol(e.symbol),
       });
     }
-    // Hand-written lines for the conditional effect (value is baked into the
-    // text; `conditional: []` makes the UI render descEn verbatim, no "(N)").
-    if (override && override.length > 0) {
-      for (const line of override) {
-        effects.push({ type: row.type_0, nameEn: 'Unique Effect', descEn: line, value: 0, symbol: 'none', conditional: [] });
-      }
-    }
+    for (const line of override ?? []) effects.push(conditionalLine(row.type_0, line));
     if (effects.length > 0) out[cardId] = effects;
   }
   return out;
 }
 
-/** Read the borrowed sources + overrides, build, and write the dataset. */
-export function generateCardUniqueEffects(): CardUniqueEffects {
-  const rows = readBorrowedJson<UniqueEffectRow[]>('support-card-unique-effects.json');
+/** Read the enum + overrides, build, and write the dataset. */
+export function generateCardUniqueEffects(cards: GameCard[]): CardUniqueEffects {
+  const rows = cards.flatMap((c) => c.uniqueEffect ?? []);
   const effectTypes = readBorrowedJson<EffectType[]>('gametora/support-effects.json');
   const overridePath = join(OVERRIDES_DIR, 'unique_effect_text_overrides.json');
   const overrides = existsSync(overridePath) ? readJson<Record<string, string[]>>(overridePath) : {};
@@ -115,6 +129,6 @@ export function generateCardUniqueEffects(): CardUniqueEffects {
 
 // Standalone runner: `tsx scripts/build-card-unique-effects.ts`
 if (process.argv[1] && process.argv[1].replace(/\\/g, '/').endsWith('build-card-unique-effects.ts')) {
-  const data = generateCardUniqueEffects();
+  const data = generateCardUniqueEffects(readGameData().cards);
   console.log(`card_unique_effects.json → ${Object.keys(data).length} cards`);
 }

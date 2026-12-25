@@ -511,6 +511,22 @@
       "symbol": "none"
     }
   ],
+  "20033": [
+    {
+      "type": 3,
+      "nameEn": "Speed Bonus",
+      "descEn": "Increases Speed gain when training together",
+      "value": 1,
+      "symbol": "none"
+    },
+    {
+      "type": 19,
+      "nameEn": "Specialty Priority",
+      "descEn": "Increases the frequency at which the character participates in their preferred training type",
+      "value": 20,
+      "symbol": "none"
+    }
+  ],
   "20034": [
     {
       "type": 2,
@@ -733,6 +749,198 @@
       "descEn": "Increases stat gain from races",
       "value": 5,
       "symbol": "percent"
+    }
+  ],
+  "20049": [
+    {
+      "type": 3,
+      "nameEn": "Speed Bonus",
+      "descEn": "Increases Speed gain when training together",
+      "value": 1,
+      "symbol": "none"
+    },
+    {
+      "type": 13,
+      "nameEn": "Initial Wit",
+      "descEn": "Increases initial Wit when beginning a Career playthrough",
+      "value": 20,
+      "symbol": "none"
+    }
+  ],
+  "20050": [
+    {
+      "type": 8,
+      "nameEn": "Training Effectiveness",
+      "descEn": "Increases the effectiveness of training performed together",
+      "value": 5,
+      "symbol": "percent"
+    },
+    {
+      "type": 15,
+      "nameEn": "Race Bonus",
+      "descEn": "Increases stat gain from races",
+      "value": 5,
+      "symbol": "percent"
+    }
+  ],
+  "20051": [
+    {
+      "type": 1,
+      "nameEn": "Friendship Bonus",
+      "descEn": "Increases the effectiveness of Friendship Training",
+      "value": 10,
+      "symbol": "percent"
+    },
+    {
+      "type": 30,
+      "nameEn": "Skill Point Bonus",
+      "descEn": "Increases skill point gain when training together",
+      "value": 1,
+      "symbol": "none"
+    }
+  ],
+  "20052": [
+    {
+      "type": 6,
+      "nameEn": "Guts Bonus",
+      "descEn": "Increases Guts gain when training together",
+      "value": 1,
+      "symbol": "none"
+    },
+    {
+      "type": 8,
+      "nameEn": "Training Effectiveness",
+      "descEn": "Increases the effectiveness of training performed together",
+      "value": 5,
+      "symbol": "percent"
+    }
+  ],
+  "20053": [
+    {
+      "type": 1,
+      "nameEn": "Friendship Bonus",
+      "descEn": "Increases the effectiveness of Friendship Training",
+      "value": 10,
+      "symbol": "percent"
+    },
+    {
+      "type": 15,
+      "nameEn": "Race Bonus",
+      "descEn": "Increases stat gain from races",
+      "value": 5,
+      "symbol": "percent"
+    }
+  ],
+  "20054": [
+    {
+      "type": 1,
+      "nameEn": "Friendship Bonus",
+      "descEn": "Increases the effectiveness of Friendship Training",
+      "value": 10,
+      "symbol": "percent"
+    },
+    {
+      "type": 4,
+      "nameEn": "Stamina Bonus",
+      "descEn": "Increases Stamina gain when training together",
+      "value": 1,
+      "symbol": "none"
+    }
+  ],
+  "20055": [
+    {
+      "type": 1,
+      "nameEn": "Friendship Bonus",
+      "descEn": "Increases the effectiveness of Friendship Training",
+      "value": 10,
+      "symbol": "percent"
+    },
+    {
+      "type": 3,
+      "nameEn": "Speed Bonus",
+      "descEn": "Increases Speed gain when training together",
+      "value": 1,
+      "symbol": "none"
+    }
+  ],
+  "20056": [
+    {
+      "type": 1,
+      "nameEn": "Friendship Bonus",
+      "descEn": "Increases the effectiveness of Friendship Training",
+      "value": 10,
+      "symbol": "percent"
+    },
+    {
+      "type": 30,
+      "nameEn": "Skill Point Bonus",
+      "descEn": "Increases skill point gain when training together",
+      "value": 1,
+      "symbol": "none"
+    }
+  ],
+  "20057": [
+    {
+      "type": 8,
+      "nameEn": "Training Effectiveness",
+      "descEn": "Increases the effectiveness of training performed together",
+      "value": 5,
+      "symbol": "percent"
+    },
+    {
+      "type": 15,
+      "nameEn": "Race Bonus",
+      "descEn": "Increases stat gain from races",
+      "value": 5,
+      "symbol": "percent"
+    }
+  ],
+  "20058": [
+    {
+      "type": 1,
+      "nameEn": "Friendship Bonus",
+      "descEn": "Increases the effectiveness of Friendship Training",
+      "value": 10,
+      "symbol": "percent"
+    },
+    {
+      "type": 4,
+      "nameEn": "Stamina Bonus",
+      "descEn": "Increases Stamina gain when training together",
+      "value": 1,
+      "symbol": "none"
+    }
+  ],
+  "20059": [
+    {
+      "type": 5,
+      "nameEn": "Power Bonus",
+      "descEn": "Increases Power gain when training together",
+      "value": 1,
+      "symbol": "none"
+    },
+    {
+      "type": 14,
+      "nameEn": "Initial Friendship Gauge",
+      "descEn": "Increases initial Friendship Gauge when beginning a Career playthrough",
+      "value": 15,
+      "symbol": "none"
+    }
+  ],
+  "20060": [
+    {
+      "type": 8,
+      "nameEn": "Training Effectiveness",
+      "descEn": "Increases the effectiveness of training performed together",
+      "value": 5,
+      "symbol": "percent"
+    },
+    {
+      "type": 30,
+      "nameEn": "Skill Point Bonus",
+      "descEn": "Increases skill point gain when training together",
+      "value": 1,
+      "symbol": "none"
     }
   ],
   "30001": [
@@ -1471,6 +1679,16 @@
       "symbol": "none"
     }
   ],
+  "30052": [
+    {
+      "type": 113,
+      "nameEn": "Unique Effect",
+      "descEn": "Training Energy Cost Reduction when Friendship Training occurs",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
   "30053": [
     {
       "type": 101,
@@ -1687,6 +1905,16 @@
       "descEn": "Increases initial Speed when beginning a Career playthrough",
       "value": 20,
       "symbol": "none"
+    }
+  ],
+  "30067": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Skill Point Bonus +2",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
     }
   ],
   "30068": [
@@ -2092,6 +2320,16 @@
       "conditional": []
     }
   ],
+  "30101": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is full: Friendship Bonus +20%",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
   "30102": [
     {
       "type": 110,
@@ -2117,6 +2355,400 @@
       "type": 101,
       "nameEn": "Unique Effect",
       "descEn": "When bond gauge is 80 or higher: Training Effectiveness +10%",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30105": [
+    {
+      "type": 5,
+      "nameEn": "Power Bonus",
+      "descEn": "Increases Power gain when training together",
+      "value": 1,
+      "symbol": "none"
+    },
+    {
+      "type": 14,
+      "nameEn": "Initial Friendship Gauge",
+      "descEn": "Increases initial Friendship Gauge when beginning a Career playthrough",
+      "value": 15,
+      "symbol": "none"
+    }
+  ],
+  "30106": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Power Bonus +1, Skill Point Bonus +1",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30107": [
+    {
+      "type": 111,
+      "nameEn": "Unique Effect",
+      "descEn": "Training Effectiveness based on Training Level",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30108": [
+    {
+      "type": 112,
+      "nameEn": "Unique Effect",
+      "descEn": "Failure rate may be reduced to 0% when training occurs",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30109": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Training Effectiveness +10%",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30110": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Stamina Bonus +2",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30111": [
+    {
+      "type": 109,
+      "nameEn": "Unique Effect",
+      "descEn": "Training Effectiveness based on total Friendship of cards in deck",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30112": [
+    {
+      "type": 106,
+      "nameEn": "Unique Effect",
+      "descEn": "Friendship Training with this card gives Friendship Bonus (up to 5 stacks)",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30113": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Training Effectiveness +10%",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30114": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Power Bonus +2",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30115": [
+    {
+      "type": 114,
+      "nameEn": "Unique Effect",
+      "descEn": "Training Effectiveness based on how high Energy is",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30116": [
+    {
+      "type": 105,
+      "nameEn": "Unique Effect",
+      "descEn": "Initial Stats are increased based on the types of cards in the deck",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30117": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Training Effectiveness +10%",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30118": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Guts Bonus +2",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30119": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Power Bonus +2",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30120": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is full: Guts Bonus +3",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30121": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Training Effectiveness +10%",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30122": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Power Bonus +1, Skill Point Bonus +1",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30123": [
+    {
+      "type": 111,
+      "nameEn": "Unique Effect",
+      "descEn": "Training Effectiveness based on Training Level",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30124": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Speed Bonus +1, Skill Point Bonus +1",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30125": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Stamina Bonus +2",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30126": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Skill Point Bonus +2",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30127": [
+    {
+      "type": 113,
+      "nameEn": "Unique Effect",
+      "descEn": "Mood Effect up when Friendship Training occurs",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30128": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Specialty Priority +40",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30129": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Training Effectiveness +10%",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30130": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Power Bonus +2",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30131": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is full: Training Effectiveness +15%",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30132": [
+    {
+      "type": 108,
+      "nameEn": "Unique Effect",
+      "descEn": "Training Effectiveness based on max Energy",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30133": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Wit Bonus +2",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30134": [
+    {
+      "type": 116,
+      "nameEn": "Unique Effect",
+      "descEn": "Training Effectiveness increases based on the number of acquired skills that increase speed (up to 5)",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30135": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Speed Bonus +2",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30136": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Guts Bonus +2",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30137": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is full: Friendship Bonus +10%, Mood Effect +15%",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    },
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is full: Skill Point Bonus +1",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30138": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is full: Power Bonus +3",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30139": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is full: Stamina Bonus +3",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30140": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Training Effectiveness +10%",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30145": [
+    {
+      "type": 101,
+      "nameEn": "Unique Effect",
+      "descEn": "When bond gauge is 80 or higher: Power Bonus +2",
+      "value": 0,
+      "symbol": "none",
+      "conditional": []
+    }
+  ],
+  "30146": [
+    {
+      "type": 115,
+      "nameEn": "Unique Effect",
+      "descEn": "Initial Friendship Gauge up for selected Support Cards",
       "value": 0,
       "symbol": "none",
       "conditional": []
