@@ -36,6 +36,17 @@ describe('TimelineDetailPanel', () => {
     expect(within(panel).getByText(/Feeds Skill Planner/)).toHaveTextContent('CM15');
   });
 
+  it('shows every date of a CM read from the installed game, and says where it came from', () => {
+    render(
+      <TimelineDetailPanel
+        entry={{ ...cm, dates: { start: '2026-12-14', round1: '2026-12-18', finals: '2026-12-22', end: '2026-12-24' }, source: { kind: 'game', url: '' } }}
+      />,
+    );
+    const shown = ['Signup', 'Round 1', 'Finals', 'Ends'].map((label) => screen.getByText(label).nextElementSibling?.textContent);
+    expect(shown).toEqual(['2026-12-14', '2026-12-18', '2026-12-22', '2026-12-24']);
+    expect(screen.getByText('Source: the installed game')).toBeInTheDocument();
+  });
+
   it('shows the hand-confirm hint for an unconfirmed entry', () => {
     render(
       <TimelineDetailPanel

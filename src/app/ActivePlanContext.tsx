@@ -17,6 +17,7 @@ import type { PlanningHorizon } from '@/core/availability';
 import { copyPlanInto } from '@/core/cmPlanCopy';
 import { isPlanContentSaved, nextPlanNumberForContent } from '@/core/planIdentity';
 import { generatePlanName, uniquePlanName } from '@/core/planName';
+import { defaultPlanCm } from '@/core/timeline';
 import { deletePlan, getPlan, getSetting, listPlans, savePlan, setSetting } from '@/db';
 import { shouldDuplicateForSlot } from '@/features/cm-planner/slotLoad';
 import { useGameData } from '@/features/data/gameData';
@@ -156,7 +157,7 @@ interface ActivePlanValue {
 const ActivePlanContext = createContext<ActivePlanValue | null>(null);
 
 export function ActivePlanProvider({ children }: { children: ReactNode }) {
-  const { status, currentCm } = useGameData();
+  const { status, currentCm, timeline } = useGameData();
   const [plan, setPlanState] = useState<CmPlan | null>(null);
   const [savedPlans, setSavedPlans] = useState<CmPlan[]>([]);
   const [autoSave, setAutoSaveState] = useState(false);
@@ -175,14 +176,14 @@ export function ActivePlanProvider({ children }: { children: ReactNode }) {
   // focused slot selector
   const [focused, setFocused] = useState<'uma1' | 'uma2'>('uma1');
 
-  // Latest current CM (from the timeline) for the async default-creation paths.
+  // The CM a new plan starts from, for the async default-creation paths.
   const currentCmRef = useRef<TimelineEntry | null>(null);
-  currentCmRef.current = currentCm ?? null;
+  currentCmRef.current = defaultPlanCm(currentCm, timeline ?? []);
   // Resolve the current CM's cmRef (geometry from the course catalog, loaded on
   // demand). Returns undefined until they're available → makeDefaultPlan falls back.
   const resolveDefaultCmRef = useCallback(async (): Promise<CmRefV2 | undefined> => {
     const entry = currentCmRef.current;
-    // No track-known current CM → keep the CM15 fallback, and skip the (heavy)
+    // No track-known CM → keep the CM15 fallback, and skip the (heavy)
     // catalog load entirely. Geometry needs the catalog; conditions derive later.
     if (!entry?.cm?.courseId || entry.cm.cmNumber === undefined) return undefined;
     const catalog = await import('@/sim/courseCatalog').then((m) => m.courseCatalog()).catch(() => []);

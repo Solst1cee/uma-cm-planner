@@ -4,7 +4,7 @@
     "charaId": "1001",
     "nameEn": "Special Week",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 20,
@@ -37,7 +37,7 @@
     "charaId": "1001",
     "nameEn": "Special Week",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 10,
@@ -70,7 +70,7 @@
     "charaId": "1001",
     "nameEn": "Special Week",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 10,
@@ -103,7 +103,7 @@
     "charaId": "1002",
     "nameEn": "Silence Suzuka",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 20,
       "sta": 0,
@@ -163,7 +163,7 @@
       }
     },
     "epithet": "Emerald Tidings",
-    "releaseDate": "2027-04-12",
+    "releaseDate": "2027-03-31",
     "releaseDatePredicted": true
   },
   {
@@ -171,7 +171,7 @@
     "charaId": "1003",
     "nameEn": "Tokai Teio",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 20,
       "sta": 10,
@@ -204,7 +204,7 @@
     "charaId": "1003",
     "nameEn": "Tokai Teio",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 10,
@@ -264,7 +264,7 @@
       }
     },
     "epithet": "Dream Butterfly of Purple Clouds",
-    "releaseDate": "2027-06-21",
+    "releaseDate": "2027-06-06",
     "releaseDatePredicted": true
   },
   {
@@ -272,7 +272,7 @@
     "charaId": "1004",
     "nameEn": "Maruzensky",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -305,7 +305,7 @@
     "charaId": "1004",
     "nameEn": "Maruzensky",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 15,
       "sta": 0,
@@ -365,7 +365,7 @@
       }
     },
     "epithet": "Auspicious Maiden of Divine Speed",
-    "releaseDate": "2028-05-23",
+    "releaseDate": "2028-04-26",
     "releaseDatePredicted": true
   },
   {
@@ -373,7 +373,7 @@
     "charaId": "1005",
     "nameEn": "Fuji Kiseki",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -406,7 +406,7 @@
     "charaId": "1005",
     "nameEn": "Fuji Kiseki",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 8,
       "sta": 0,
@@ -466,7 +466,7 @@
       }
     },
     "epithet": "Blanche Étoile",
-    "releaseDate": "2029-05-23",
+    "releaseDate": "2029-04-13",
     "releaseDatePredicted": true
   },
   {
@@ -474,7 +474,7 @@
     "charaId": "1006",
     "nameEn": "Oguri Cap",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 20,
       "sta": 0,
@@ -507,7 +507,7 @@
     "charaId": "1006",
     "nameEn": "Oguri Cap",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 15,
       "sta": 15,
@@ -567,7 +567,7 @@
       }
     },
     "epithet": "Cinderella Gray",
-    "releaseDate": "2029-02-04",
+    "releaseDate": "2028-12-30",
     "releaseDatePredicted": true
   },
   {
@@ -575,7 +575,7 @@
     "charaId": "1007",
     "nameEn": "Gold Ship",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 20,
@@ -608,7 +608,7 @@
     "charaId": "1007",
     "nameEn": "Gold Ship",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -668,7 +668,7 @@
       }
     },
     "epithet": "La Mode 564",
-    "releaseDate": "2027-05-05",
+    "releaseDate": "2027-04-23",
     "releaseDatePredicted": true
   },
   {
@@ -676,7 +676,7 @@
     "charaId": "1008",
     "nameEn": "Vodka",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -708,8 +708,8 @@
     "umaId": "100802",
     "charaId": "1008",
     "nameEn": "Vodka",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 20,
       "sta": 0,
@@ -735,16 +735,14 @@
         "end": "F"
       }
     },
-    "epithet": "Fiery Aqua Vitae",
-    "releaseDate": "2026-10-05",
-    "releaseDatePredicted": true
+    "epithet": "Fiery Aqua Vitae"
   },
   {
     "umaId": "100901",
     "charaId": "1009",
     "nameEn": "Daiwa Scarlet",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -776,8 +774,8 @@
     "umaId": "100902",
     "charaId": "1009",
     "nameEn": "Daiwa Scarlet",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 20,
       "sta": 0,
@@ -803,16 +801,14 @@
         "end": "G"
       }
     },
-    "epithet": "Nuit Étoilée de Scarlet",
-    "releaseDate": "2026-10-05",
-    "releaseDatePredicted": true
+    "epithet": "Nuit Étoilée de Scarlet"
   },
   {
     "umaId": "101001",
     "charaId": "1010",
     "nameEn": "Taiki Shuttle",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 20,
       "sta": 0,
@@ -845,7 +841,7 @@
     "charaId": "1010",
     "nameEn": "Taiki Shuttle",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -905,7 +901,7 @@
       }
     },
     "epithet": "Baa Baa Patisserie",
-    "releaseDate": "2029-03-15",
+    "releaseDate": "2029-02-06",
     "releaseDatePredicted": true
   },
   {
@@ -913,7 +909,7 @@
     "charaId": "1011",
     "nameEn": "Grass Wonder",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 20,
       "sta": 0,
@@ -946,7 +942,7 @@
     "charaId": "1011",
     "nameEn": "Grass Wonder",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 15,
@@ -1006,7 +1002,7 @@
       }
     },
     "epithet": "Honor of the Azure Flame",
-    "releaseDate": "2028-05-06",
+    "releaseDate": "2028-04-10",
     "releaseDatePredicted": true
   },
   {
@@ -1014,7 +1010,7 @@
     "charaId": "1012",
     "nameEn": "Hishi Amazon",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -1074,7 +1070,7 @@
       }
     },
     "epithet": "Hungry Veil",
-    "releaseDate": "2027-02-22",
+    "releaseDate": "2027-02-12",
     "releaseDatePredicted": true
   },
   {
@@ -1082,7 +1078,7 @@
     "charaId": "1013",
     "nameEn": "Mejiro McQueen",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 20,
@@ -1115,7 +1111,7 @@
     "charaId": "1013",
     "nameEn": "Mejiro McQueen",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 10,
@@ -1148,7 +1144,7 @@
     "charaId": "1013",
     "nameEn": "Mejiro McQueen",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 8,
       "sta": 8,
@@ -1181,7 +1177,7 @@
     "charaId": "1014",
     "nameEn": "El Condor Pasa",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 20,
       "sta": 0,
@@ -1214,7 +1210,7 @@
     "charaId": "1014",
     "nameEn": "El Condor Pasa",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 15,
       "sta": 0,
@@ -1247,7 +1243,7 @@
     "charaId": "1015",
     "nameEn": "T.M. Opera O",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 20,
@@ -1280,7 +1276,7 @@
     "charaId": "1015",
     "nameEn": "T.M. Opera O",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 14,
       "sta": 8,
@@ -1313,7 +1309,7 @@
     "charaId": "1016",
     "nameEn": "Narita Brian",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 20,
@@ -1345,8 +1341,8 @@
     "umaId": "101602",
     "charaId": "1016",
     "nameEn": "Narita Brian",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 10,
@@ -1372,16 +1368,14 @@
         "end": "D"
       }
     },
-    "epithet": "Ravenous Wolf",
-    "releaseDate": "2026-10-22",
-    "releaseDatePredicted": true
+    "epithet": "Ravenous Wolf"
   },
   {
     "umaId": "101701",
     "charaId": "1017",
     "nameEn": "Symboli Rudolf",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 20,
@@ -1414,7 +1408,7 @@
     "charaId": "1017",
     "nameEn": "Symboli Rudolf",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 8,
       "sta": 14,
@@ -1447,7 +1441,7 @@
     "charaId": "1018",
     "nameEn": "Air Groove",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -1480,7 +1474,7 @@
     "charaId": "1018",
     "nameEn": "Air Groove",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -1513,7 +1507,7 @@
     "charaId": "1019",
     "nameEn": "Agnes Digital",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 8,
       "sta": 8,
@@ -1545,8 +1539,8 @@
     "umaId": "101902",
     "charaId": "1019",
     "nameEn": "Agnes Digital",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 7,
       "sta": 7,
@@ -1572,16 +1566,14 @@
         "end": "B"
       }
     },
-    "epithet": "Fanatic♡Jiangshi",
-    "releaseDate": "2026-08-18",
-    "releaseDatePredicted": false
+    "epithet": "Fanatic♡Jiangshi"
   },
   {
     "umaId": "102001",
     "charaId": "1020",
     "nameEn": "Seiun Sky",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 10,
@@ -1614,7 +1606,7 @@
     "charaId": "1020",
     "nameEn": "Seiun Sky",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 8,
       "sta": 0,
@@ -1647,7 +1639,7 @@
     "charaId": "1021",
     "nameEn": "Tamamo Cross",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 20,
@@ -1679,8 +1671,8 @@
     "umaId": "102102",
     "charaId": "1021",
     "nameEn": "Tamamo Cross",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 14,
       "sta": 8,
@@ -1706,16 +1698,14 @@
         "end": "A"
       }
     },
-    "epithet": "Raging Thunder",
-    "releaseDate": "2026-09-11",
-    "releaseDatePredicted": true
+    "epithet": "Raging Thunder"
   },
   {
     "umaId": "102201",
     "charaId": "1022",
     "nameEn": "Fine Motion",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -1748,7 +1738,7 @@
     "charaId": "1022",
     "nameEn": "Fine Motion",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -1807,7 +1797,7 @@
         "end": "C"
       }
     },
-    "releaseDate": "2029-07-17",
+    "releaseDate": "2029-06-05",
     "releaseDatePredicted": true
   },
   {
@@ -1815,7 +1805,7 @@
     "charaId": "1023",
     "nameEn": "Biwa Hayahide",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -1848,7 +1838,7 @@
     "charaId": "1023",
     "nameEn": "Biwa Hayahide",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 12,
@@ -1908,7 +1898,7 @@
       }
     },
     "epithet": "Engineered Victory",
-    "releaseDate": "2028-03-27",
+    "releaseDate": "2028-03-03",
     "releaseDatePredicted": true
   },
   {
@@ -1916,7 +1906,7 @@
     "charaId": "1024",
     "nameEn": "Mayano Top Gun",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 20,
@@ -1949,7 +1939,7 @@
     "charaId": "1024",
     "nameEn": "Mayano Top Gun",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 10,
@@ -2009,7 +1999,7 @@
       }
     },
     "epithet": "Rocking☆MewMeow",
-    "releaseDate": "2028-03-05",
+    "releaseDate": "2028-02-10",
     "releaseDatePredicted": true
   },
   {
@@ -2017,7 +2007,7 @@
     "charaId": "1025",
     "nameEn": "Manhattan Cafe",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 30,
@@ -2077,7 +2067,7 @@
       }
     },
     "epithet": "Willow-Green Evening",
-    "releaseDate": "2027-08-31",
+    "releaseDate": "2027-08-14",
     "releaseDatePredicted": true
   },
   {
@@ -2111,7 +2101,7 @@
         "end": "C"
       }
     },
-    "releaseDate": "2029-06-14",
+    "releaseDate": "2029-05-05",
     "releaseDatePredicted": true
   },
   {
@@ -2119,7 +2109,7 @@
     "charaId": "1026",
     "nameEn": "Mihono Bourbon",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 20,
@@ -2152,7 +2142,7 @@
     "charaId": "1026",
     "nameEn": "Mihono Bourbon",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 10,
@@ -2185,7 +2175,7 @@
     "charaId": "1027",
     "nameEn": "Mejiro Ryan",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -2217,8 +2207,8 @@
     "umaId": "102702",
     "charaId": "1027",
     "nameEn": "Mejiro Ryan",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 20,
       "sta": 0,
@@ -2244,16 +2234,14 @@
         "end": "F"
       }
     },
-    "epithet": "Marguerite Latte",
-    "releaseDate": "2026-11-23",
-    "releaseDatePredicted": true
+    "epithet": "Marguerite Latte"
   },
   {
     "umaId": "102801",
     "charaId": "1028",
     "nameEn": "Hishi Akebono",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -2313,15 +2301,15 @@
       }
     },
     "epithet": "Magic Night Garland",
-    "releaseDate": "2028-12-10",
+    "releaseDate": "2028-11-06",
     "releaseDatePredicted": true
   },
   {
     "umaId": "102901",
     "charaId": "1029",
     "nameEn": "Yukino Bijin",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -2347,9 +2335,7 @@
         "end": "G"
       }
     },
-    "epithet": "Darl'n Snowflake",
-    "releaseDate": "2026-08-05",
-    "releaseDatePredicted": false
+    "epithet": "Darl'n Snowflake"
   },
   {
     "umaId": "102902",
@@ -2383,7 +2369,7 @@
       }
     },
     "epithet": "Snowy Girl of Tea and Cake",
-    "releaseDate": "2027-08-31",
+    "releaseDate": "2027-08-14",
     "releaseDatePredicted": true
   },
   {
@@ -2391,7 +2377,7 @@
     "charaId": "1030",
     "nameEn": "Rice Shower",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 10,
@@ -2424,7 +2410,7 @@
     "charaId": "1030",
     "nameEn": "Rice Shower",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 15,
@@ -2484,7 +2470,7 @@
       }
     },
     "epithet": "Yummy Dreamy Fairy",
-    "releaseDate": "2028-01-01",
+    "releaseDate": "2027-12-11",
     "releaseDatePredicted": true
   },
   {
@@ -2492,7 +2478,7 @@
     "charaId": "1031",
     "nameEn": "Ines Fujin",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 15,
       "sta": 0,
@@ -2524,8 +2510,8 @@
     "umaId": "103102",
     "charaId": "1031",
     "nameEn": "Ines Fujin",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 14,
       "sta": 0,
@@ -2551,9 +2537,7 @@
         "end": "G"
       }
     },
-    "epithet": "Melt Your Heart",
-    "releaseDate": "2026-11-23",
-    "releaseDatePredicted": true
+    "epithet": "Melt Your Heart"
   },
   {
     "umaId": "103103",
@@ -2587,7 +2571,7 @@
       }
     },
     "epithet": "Hello Hello Island",
-    "releaseDate": "2028-10-10",
+    "releaseDate": "2028-09-08",
     "releaseDatePredicted": true
   },
   {
@@ -2595,7 +2579,7 @@
     "charaId": "1032",
     "nameEn": "Agnes Tachyon",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 20,
       "sta": 0,
@@ -2655,7 +2639,7 @@
       }
     },
     "epithet": "Lunatic Lab",
-    "releaseDate": "2027-04-12",
+    "releaseDate": "2027-03-31",
     "releaseDatePredicted": true
   },
   {
@@ -2690,7 +2674,7 @@
       }
     },
     "epithet": "Σ Experiment",
-    "releaseDate": "2027-11-16",
+    "releaseDate": "2027-10-27",
     "releaseDatePredicted": true
   },
   {
@@ -2698,7 +2682,7 @@
     "charaId": "1033",
     "nameEn": "Admire Vega",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -2758,7 +2742,7 @@
       }
     },
     "epithet": "Glacialis Vega",
-    "releaseDate": "2028-04-19",
+    "releaseDate": "2028-03-25",
     "releaseDatePredicted": true
   },
   {
@@ -2766,7 +2750,7 @@
     "charaId": "1034",
     "nameEn": "Inari One",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 10,
@@ -2798,8 +2782,8 @@
     "umaId": "103402",
     "charaId": "1034",
     "nameEn": "Inari One",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 14,
       "sta": 0,
@@ -2825,16 +2809,14 @@
         "end": "A"
       }
     },
-    "epithet": "Golden Dream",
-    "releaseDate": "2026-09-11",
-    "releaseDatePredicted": true
+    "epithet": "Golden Dream"
   },
   {
     "umaId": "103501",
     "charaId": "1035",
     "nameEn": "Winning Ticket",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 10,
@@ -2866,8 +2848,8 @@
     "umaId": "103502",
     "charaId": "1035",
     "nameEn": "Winning Ticket",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 8,
       "sta": 0,
@@ -2893,9 +2875,7 @@
         "end": "G"
       }
     },
-    "epithet": "Dream Deliverer",
-    "releaseDate": "2026-07-27",
-    "releaseDatePredicted": true
+    "epithet": "Dream Deliverer"
   },
   {
     "umaId": "103503",
@@ -2929,7 +2909,7 @@
       }
     },
     "epithet": "Glorious Coat",
-    "releaseDate": "2027-10-23",
+    "releaseDate": "2027-10-04",
     "releaseDatePredicted": true
   },
   {
@@ -2937,7 +2917,7 @@
     "charaId": "1036",
     "nameEn": "Air Shakur",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -2997,7 +2977,7 @@
       }
     },
     "epithet": "Belphegor's Prime",
-    "releaseDate": "2027-05-28",
+    "releaseDate": "2027-05-14",
     "releaseDatePredicted": true
   },
   {
@@ -3005,7 +2985,7 @@
     "charaId": "1037",
     "nameEn": "Eishin Flash",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -3038,7 +3018,7 @@
     "charaId": "1037",
     "nameEn": "Eishin Flash",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 8,
@@ -3098,7 +3078,7 @@
       }
     },
     "epithet": "Reines Plätschern",
-    "releaseDate": "2028-01-17",
+    "releaseDate": "2027-12-26",
     "releaseDatePredicted": true
   },
   {
@@ -3106,7 +3086,7 @@
     "charaId": "1038",
     "nameEn": "Curren Chan",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -3139,7 +3119,7 @@
     "charaId": "1038",
     "nameEn": "Curren Chan",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -3172,7 +3152,7 @@
     "charaId": "1039",
     "nameEn": "Kawakami Princess",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -3232,7 +3212,7 @@
       }
     },
     "epithet": "Suikan Beauty",
-    "releaseDate": "2027-06-21",
+    "releaseDate": "2027-06-06",
     "releaseDatePredicted": true
   },
   {
@@ -3240,7 +3220,7 @@
     "charaId": "1040",
     "nameEn": "Gold City",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -3273,7 +3253,7 @@
     "charaId": "1040",
     "nameEn": "Gold City",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 8,
       "sta": 0,
@@ -3333,7 +3313,7 @@
       }
     },
     "epithet": "Boho Flare",
-    "releaseDate": "2028-09-29",
+    "releaseDate": "2028-08-29",
     "releaseDatePredicted": true
   },
   {
@@ -3341,7 +3321,7 @@
     "charaId": "1041",
     "nameEn": "Sakura Bakushin O",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 20,
       "sta": 0,
@@ -3401,7 +3381,7 @@
       }
     },
     "epithet": "Red Hot☆Leader",
-    "releaseDate": "2027-01-29",
+    "releaseDate": "2027-01-20",
     "releaseDatePredicted": true
   },
   {
@@ -3436,7 +3416,7 @@
       }
     },
     "epithet": "雷の韋駄天",
-    "releaseDate": "2029-04-29",
+    "releaseDate": "2029-03-21",
     "releaseDatePredicted": true
   },
   {
@@ -3444,7 +3424,7 @@
     "charaId": "1042",
     "nameEn": "Seeking the Pearl",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -3504,15 +3484,15 @@
       }
     },
     "epithet": "Be♪Witched",
-    "releaseDate": "2028-03-05",
+    "releaseDate": "2028-02-10",
     "releaseDatePredicted": true
   },
   {
     "umaId": "104301",
     "charaId": "1043",
     "nameEn": "Shinko Windy",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -3538,16 +3518,14 @@
         "end": "F"
       }
     },
-    "epithet": "Wicked Punk",
-    "releaseDate": "2026-12-03",
-    "releaseDatePredicted": true
+    "epithet": "Wicked Punk"
   },
   {
     "umaId": "104401",
     "charaId": "1044",
     "nameEn": "Sweep Tosho",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -3607,7 +3585,7 @@
       }
     },
     "epithet": "Realize・Rune",
-    "releaseDate": "2027-12-01",
+    "releaseDate": "2027-11-11",
     "releaseDatePredicted": true
   },
   {
@@ -3615,7 +3593,7 @@
     "charaId": "1045",
     "nameEn": "Super Creek",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 10,
@@ -3648,7 +3626,7 @@
     "charaId": "1045",
     "nameEn": "Super Creek",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 14,
       "sta": 8,
@@ -3708,7 +3686,7 @@
       }
     },
     "epithet": "Flowery Shadow Amongst the Gentle Rain",
-    "releaseDate": "2027-11-08",
+    "releaseDate": "2027-10-20",
     "releaseDatePredicted": true
   },
   {
@@ -3716,7 +3694,7 @@
     "charaId": "1046",
     "nameEn": "Smart Falcon",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 20,
       "sta": 0,
@@ -3748,8 +3726,8 @@
     "umaId": "104602",
     "charaId": "1046",
     "nameEn": "Smart Falcon",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 20,
       "sta": 0,
@@ -3775,9 +3753,7 @@
         "end": "G"
       }
     },
-    "epithet": "Twilight Triumph",
-    "releaseDate": "2026-07-23",
-    "releaseDatePredicted": true
+    "epithet": "Twilight Triumph"
   },
   {
     "umaId": "104603",
@@ -3811,15 +3787,15 @@
       }
     },
     "epithet": "Luminous ☆ Twirler",
-    "releaseDate": "2028-08-15",
+    "releaseDate": "2028-07-17",
     "releaseDatePredicted": true
   },
   {
     "umaId": "104701",
     "charaId": "1047",
     "nameEn": "Zenno Rob Roy",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 10,
@@ -3845,9 +3821,7 @@
         "end": "E"
       }
     },
-    "epithet": "Heroic Author",
-    "releaseDate": "2026-10-16",
-    "releaseDatePredicted": true
+    "epithet": "Heroic Author"
   },
   {
     "umaId": "104702",
@@ -3881,7 +3855,7 @@
       }
     },
     "epithet": "Inlaid Stories",
-    "releaseDate": "2028-02-10",
+    "releaseDate": "2028-01-18",
     "releaseDatePredicted": true
   },
   {
@@ -3889,7 +3863,7 @@
     "charaId": "1048",
     "nameEn": "Tosen Jordan",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -3949,7 +3923,7 @@
       }
     },
     "epithet": "Aurore☆Vacances",
-    "releaseDate": "2027-03-18",
+    "releaseDate": "2027-03-07",
     "releaseDatePredicted": true
   },
   {
@@ -3984,15 +3958,15 @@
       }
     },
     "epithet": "Highkey ☆ Hallowed",
-    "releaseDate": "2028-12-19",
+    "releaseDate": "2028-11-14",
     "releaseDatePredicted": true
   },
   {
     "umaId": "104901",
     "charaId": "1049",
     "nameEn": "Nakayama Festa",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 10,
@@ -4018,9 +3992,7 @@
         "end": "D"
       }
     },
-    "epithet": "Desperate Measures",
-    "releaseDate": "2026-09-21",
-    "releaseDatePredicted": true
+    "epithet": "Desperate Measures"
   },
   {
     "umaId": "104902",
@@ -4054,7 +4026,7 @@
       }
     },
     "epithet": "Festive Play",
-    "releaseDate": "2029-01-25",
+    "releaseDate": "2028-12-21",
     "releaseDatePredicted": true
   },
   {
@@ -4062,7 +4034,7 @@
     "charaId": "1050",
     "nameEn": "Narita Taishin",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -4094,8 +4066,8 @@
     "umaId": "105002",
     "charaId": "1050",
     "nameEn": "Narita Taishin",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 8,
@@ -4121,9 +4093,7 @@
         "end": "A"
       }
     },
-    "epithet": "Difference Engineer",
-    "releaseDate": "2026-07-27",
-    "releaseDatePredicted": true
+    "epithet": "Difference Engineer"
   },
   {
     "umaId": "105003",
@@ -4157,7 +4127,7 @@
       }
     },
     "epithet": "Stray Light Override",
-    "releaseDate": "2028-04-04",
+    "releaseDate": "2028-03-10",
     "releaseDatePredicted": true
   },
   {
@@ -4165,7 +4135,7 @@
     "charaId": "1051",
     "nameEn": "Nishino Flower",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 15,
       "sta": 0,
@@ -4225,7 +4195,7 @@
       }
     },
     "epithet": "Sweet Juneberry",
-    "releaseDate": "2027-02-22",
+    "releaseDate": "2027-02-12",
     "releaseDatePredicted": true
   },
   {
@@ -4233,7 +4203,7 @@
     "charaId": "1052",
     "nameEn": "Haru Urara",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -4266,7 +4236,7 @@
     "charaId": "1052",
     "nameEn": "Haru Urara",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -4299,7 +4269,7 @@
     "charaId": "1053",
     "nameEn": "Bamboo Memory",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -4359,7 +4329,7 @@
       }
     },
     "epithet": "Ultra☆Marine",
-    "releaseDate": "2027-03-18",
+    "releaseDate": "2027-03-07",
     "releaseDatePredicted": true
   },
   {
@@ -4394,7 +4364,7 @@
       }
     },
     "epithet": "Gale Pegasus Type Zero",
-    "releaseDate": "2027-09-11",
+    "releaseDate": "2027-08-24",
     "releaseDatePredicted": true
   },
   {
@@ -4429,7 +4399,7 @@
       }
     },
     "epithet": "★Super∞Marvel∞Tastic☆",
-    "releaseDate": "2027-03-10",
+    "releaseDate": "2027-02-27",
     "releaseDatePredicted": true
   },
   {
@@ -4464,7 +4434,7 @@
       }
     },
     "epithet": "Trick ☆ Ribonetta",
-    "releaseDate": "2028-12-10",
+    "releaseDate": "2028-11-06",
     "releaseDatePredicted": true
   },
   {
@@ -4472,7 +4442,7 @@
     "charaId": "1056",
     "nameEn": "Matikanefukukitaru",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 20,
@@ -4505,7 +4475,7 @@
     "charaId": "1056",
     "nameEn": "Matikanefukukitaru",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 10,
@@ -4537,8 +4507,8 @@
     "umaId": "105701",
     "charaId": "1057",
     "nameEn": "Mr. C.B.",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 10,
@@ -4564,9 +4534,7 @@
         "end": "A"
       }
     },
-    "epithet": "Clear Bliss",
-    "releaseDate": "2026-12-12",
-    "releaseDatePredicted": true
+    "epithet": "Clear Bliss"
   },
   {
     "umaId": "105702",
@@ -4600,7 +4568,7 @@
       }
     },
     "epithet": "Dazzling Kabuki Flower",
-    "releaseDate": "2028-05-12",
+    "releaseDate": "2028-04-16",
     "releaseDatePredicted": true
   },
   {
@@ -4608,7 +4576,7 @@
     "charaId": "1058",
     "nameEn": "Meisho Doto",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 20,
@@ -4640,8 +4608,8 @@
     "umaId": "105802",
     "charaId": "1058",
     "nameEn": "Meisho Doto",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -4667,16 +4635,14 @@
         "end": "E"
       }
     },
-    "epithet": "Dot-o'-Lantern",
-    "releaseDate": "2026-08-18",
-    "releaseDatePredicted": false
+    "epithet": "Dot-o'-Lantern"
   },
   {
     "umaId": "105901",
     "charaId": "1059",
     "nameEn": "Mejiro Dober",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -4709,7 +4675,7 @@
     "charaId": "1059",
     "nameEn": "Mejiro Dober",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 20,
       "sta": 0,
@@ -4742,7 +4708,7 @@
     "charaId": "1060",
     "nameEn": "Nice Nature",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -4775,7 +4741,7 @@
     "charaId": "1060",
     "nameEn": "Nice Nature",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 10,
@@ -4835,7 +4801,7 @@
       }
     },
     "epithet": "Converging Wishes",
-    "releaseDate": "2027-08-14",
+    "releaseDate": "2027-07-29",
     "releaseDatePredicted": true
   },
   {
@@ -4843,7 +4809,7 @@
     "charaId": "1061",
     "nameEn": "King Halo",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -4876,7 +4842,7 @@
     "charaId": "1061",
     "nameEn": "King Halo",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -4936,7 +4902,7 @@
       }
     },
     "epithet": "Evergreen Identity",
-    "releaseDate": "2027-12-01",
+    "releaseDate": "2027-11-11",
     "releaseDatePredicted": true
   },
   {
@@ -4944,7 +4910,7 @@
     "charaId": "1062",
     "nameEn": "Matikanetannhauser",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 20,
@@ -5004,7 +4970,7 @@
       }
     },
     "epithet": "Blue Turbulence",
-    "releaseDate": "2027-01-29",
+    "releaseDate": "2027-01-20",
     "releaseDatePredicted": true
   },
   {
@@ -5039,7 +5005,7 @@
       }
     },
     "epithet": "Mantle of Steel",
-    "releaseDate": "2027-09-19",
+    "releaseDate": "2027-09-01",
     "releaseDatePredicted": true
   },
   {
@@ -5074,7 +5040,7 @@
       }
     },
     "epithet": "Strolling an Orderly Path",
-    "releaseDate": "2029-02-16",
+    "releaseDate": "2029-01-11",
     "releaseDatePredicted": true
   },
   {
@@ -5082,7 +5048,7 @@
     "charaId": "1064",
     "nameEn": "Mejiro Palmer",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 10,
@@ -5142,15 +5108,15 @@
       }
     },
     "epithet": "Warm-Hearted Reindeer",
-    "releaseDate": "2027-07-14",
+    "releaseDate": "2027-06-29",
     "releaseDatePredicted": true
   },
   {
     "umaId": "106501",
     "charaId": "1065",
     "nameEn": "Daitaku Helios",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 15,
       "sta": 0,
@@ -5176,9 +5142,7 @@
         "end": "G"
       }
     },
-    "epithet": "Fun☆Fun☆Party Night",
-    "releaseDate": "2026-11-15",
-    "releaseDatePredicted": true
+    "epithet": "Fun☆Fun☆Party Night"
   },
   {
     "umaId": "106502",
@@ -5212,15 +5176,15 @@
       }
     },
     "epithet": "Joyful Jamboree!",
-    "releaseDate": "2027-10-15",
+    "releaseDate": "2027-09-26",
     "releaseDatePredicted": true
   },
   {
     "umaId": "106601",
     "charaId": "1066",
     "nameEn": "Twin Turbo",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 30,
       "sta": 0,
@@ -5246,16 +5210,14 @@
         "end": "G"
       }
     },
-    "epithet": "Turbo Engine! Full Throttle!",
-    "releaseDate": "2026-12-12",
-    "releaseDatePredicted": true
+    "epithet": "Turbo Engine! Full Throttle!"
   },
   {
     "umaId": "106701",
     "charaId": "1067",
     "nameEn": "Satono Diamond",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 15,
@@ -5287,8 +5249,8 @@
     "umaId": "106702",
     "charaId": "1067",
     "nameEn": "Satono Diamond",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 15,
       "sta": 15,
@@ -5314,9 +5276,7 @@
         "end": "D"
       }
     },
-    "epithet": "Jade's Prosperity",
-    "releaseDate": "2026-10-29",
-    "releaseDatePredicted": true
+    "epithet": "Jade's Prosperity"
   },
   {
     "umaId": "106703",
@@ -5350,7 +5310,7 @@
       }
     },
     "epithet": "Chevalier Bleu",
-    "releaseDate": "2027-05-14",
+    "releaseDate": "2027-05-01",
     "releaseDatePredicted": true
   },
   {
@@ -5358,7 +5318,7 @@
     "charaId": "1068",
     "nameEn": "Kitasan Black",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 20,
       "sta": 10,
@@ -5390,8 +5350,8 @@
     "umaId": "106802",
     "charaId": "1068",
     "nameEn": "Kitasan Black",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -5417,9 +5377,7 @@
         "end": "G"
       }
     },
-    "epithet": "Crane's Ambition",
-    "releaseDate": "2026-10-29",
-    "releaseDatePredicted": true
+    "epithet": "Crane's Ambition"
   },
   {
     "umaId": "106803",
@@ -5453,7 +5411,7 @@
       }
     },
     "epithet": "Final Bloom",
-    "releaseDate": "2027-08-05",
+    "releaseDate": "2027-07-20",
     "releaseDatePredicted": true
   },
   {
@@ -5461,7 +5419,7 @@
     "charaId": "1069",
     "nameEn": "Sakura Chiyono O",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -5494,7 +5452,7 @@
     "charaId": "1069",
     "nameEn": "Sakura Chiyono O",
     "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 8,
       "sta": 0,
@@ -5521,8 +5479,7 @@
       }
     },
     "epithet": "Fleur Enneigée",
-    "releaseDate": "2027-01-06",
-    "releaseDatePredicted": true
+    "releaseDate": "2026-12-27"
   },
   {
     "umaId": "107001",
@@ -5556,7 +5513,7 @@
       }
     },
     "epithet": "Féroce",
-    "releaseDate": "2027-04-04",
+    "releaseDate": "2027-03-23",
     "releaseDatePredicted": true
   },
   {
@@ -5591,7 +5548,7 @@
       }
     },
     "epithet": "Louve Stellaire",
-    "releaseDate": "2028-07-31",
+    "releaseDate": "2028-07-02",
     "releaseDatePredicted": true
   },
   {
@@ -5599,7 +5556,7 @@
     "charaId": "1071",
     "nameEn": "Mejiro Ardan",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -5632,7 +5589,7 @@
     "charaId": "1071",
     "nameEn": "Mejiro Ardan",
     "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 8,
       "sta": 8,
@@ -5659,15 +5616,14 @@
       }
     },
     "epithet": "Neige Émeraude",
-    "releaseDate": "2027-01-06",
-    "releaseDatePredicted": true
+    "releaseDate": "2026-12-27"
   },
   {
     "umaId": "107201",
     "charaId": "1072",
     "nameEn": "Yaeno Muteki",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -5727,7 +5683,7 @@
       }
     },
     "epithet": "Black General, Zen",
-    "releaseDate": "2027-11-08",
+    "releaseDate": "2027-10-20",
     "releaseDatePredicted": true
   },
   {
@@ -5762,7 +5718,7 @@
       }
     },
     "epithet": "Dream Bold, Stand Tall, Tsuyoshi!",
-    "releaseDate": "2028-06-18",
+    "releaseDate": "2028-05-22",
     "releaseDatePredicted": true
   },
   {
@@ -5770,7 +5726,7 @@
     "charaId": "1074",
     "nameEn": "Mejiro Bright",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 14,
@@ -5830,7 +5786,7 @@
       }
     },
     "epithet": "Starry Snow Lolita",
-    "releaseDate": "2027-07-14",
+    "releaseDate": "2027-06-29",
     "releaseDatePredicted": true
   },
   {
@@ -5865,7 +5821,7 @@
       }
     },
     "epithet": "Saisir le rêve",
-    "releaseDate": "2027-01-15",
+    "releaseDate": "2027-01-07",
     "releaseDatePredicted": true
   },
   {
@@ -5900,7 +5856,7 @@
       }
     },
     "epithet": "Nouvelle Pousse",
-    "releaseDate": "2029-02-16",
+    "releaseDate": "2029-01-11",
     "releaseDatePredicted": true
   },
   {
@@ -5935,7 +5891,7 @@
       }
     },
     "epithet": "The Proud Road",
-    "releaseDate": "2027-04-30",
+    "releaseDate": "2027-04-17",
     "releaseDatePredicted": true
   },
   {
@@ -5970,7 +5926,7 @@
       }
     },
     "epithet": "Celestial Road",
-    "releaseDate": "2028-04-19",
+    "releaseDate": "2028-03-25",
     "releaseDatePredicted": true
   },
   {
@@ -6004,15 +5960,15 @@
         "end": "D"
       }
     },
-    "releaseDate": "2029-07-08",
+    "releaseDate": "2029-05-28",
     "releaseDatePredicted": true
   },
   {
     "umaId": "107801",
     "charaId": "1078",
     "nameEn": "Yamanin Zephyr",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 0,
@@ -6038,9 +5994,7 @@
         "end": "G"
       }
     },
-    "epithet": "Fluttertail Spirit",
-    "releaseDate": "2026-09-04",
-    "releaseDatePredicted": true
+    "epithet": "Fluttertail Spirit"
   },
   {
     "umaId": "107802",
@@ -6074,7 +6028,7 @@
       }
     },
     "epithet": "Sugary Wind",
-    "releaseDate": "2028-06-08",
+    "releaseDate": "2028-05-12",
     "releaseDatePredicted": true
   },
   {
@@ -6109,7 +6063,7 @@
       }
     },
     "epithet": "Triumphant Return of the Auspicious Star",
-    "releaseDate": "2028-05-30",
+    "releaseDate": "2028-05-03",
     "releaseDatePredicted": true
   },
   {
@@ -6144,7 +6098,7 @@
       }
     },
     "epithet": "ZOKU-ZOKU GIZMO",
-    "releaseDate": "2027-10-02",
+    "releaseDate": "2027-09-13",
     "releaseDatePredicted": true
   },
   {
@@ -6179,7 +6133,7 @@
       }
     },
     "epithet": "Twilit Neo-Kagura",
-    "releaseDate": "2029-01-02",
+    "releaseDate": "2028-11-29",
     "releaseDatePredicted": true
   },
   {
@@ -6214,7 +6168,7 @@
       }
     },
     "epithet": "Red Devil Gear",
-    "releaseDate": "2028-11-25",
+    "releaseDate": "2028-10-22",
     "releaseDatePredicted": true
   },
   {
@@ -6249,7 +6203,7 @@
       }
     },
     "epithet": "Looking Fly!",
-    "releaseDate": "2027-11-24",
+    "releaseDate": "2027-11-04",
     "releaseDatePredicted": true
   },
   {
@@ -6284,15 +6238,15 @@
       }
     },
     "epithet": "水縹の一閃",
-    "releaseDate": "2029-04-29",
+    "releaseDate": "2029-03-21",
     "releaseDatePredicted": true
   },
   {
     "umaId": "108301",
     "charaId": "1083",
     "nameEn": "Symboli Kris S",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 15,
@@ -6318,9 +6272,7 @@
         "end": "D"
       }
     },
-    "epithet": "Onyx Soldier",
-    "releaseDate": "2026-12-30",
-    "releaseDatePredicted": true
+    "epithet": "Onyx Soldier"
   },
   {
     "umaId": "108302",
@@ -6354,7 +6306,7 @@
       }
     },
     "epithet": "Jetblack Automaton",
-    "releaseDate": "2027-05-28",
+    "releaseDate": "2027-05-14",
     "releaseDatePredicted": true
   },
   {
@@ -6389,7 +6341,7 @@
       }
     },
     "epithet": "Mantle of Keravnos",
-    "releaseDate": "2027-02-14",
+    "releaseDate": "2027-02-04",
     "releaseDatePredicted": true
   },
   {
@@ -6424,15 +6376,15 @@
       }
     },
     "epithet": "With a Twist",
-    "releaseDate": "2028-07-23",
+    "releaseDate": "2028-06-24",
     "releaseDatePredicted": true
   },
   {
     "umaId": "108501",
     "charaId": "1085",
     "nameEn": "Daiichi Ruby",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -6458,9 +6410,7 @@
         "end": "A"
       }
     },
-    "epithet": "Opulent Gem",
-    "releaseDate": "2026-12-23",
-    "releaseDatePredicted": true
+    "epithet": "Opulent Gem"
   },
   {
     "umaId": "108502",
@@ -6494,7 +6444,7 @@
       }
     },
     "epithet": "Flowing Blue",
-    "releaseDate": "2027-10-15",
+    "releaseDate": "2027-09-26",
     "releaseDatePredicted": true
   },
   {
@@ -6529,7 +6479,7 @@
       }
     },
     "epithet": "Onyx Line",
-    "releaseDate": "2027-06-12",
+    "releaseDate": "2027-05-29",
     "releaseDatePredicted": true
   },
   {
@@ -6564,15 +6514,15 @@
       }
     },
     "epithet": "Untouchable Eden",
-    "releaseDate": "2028-09-07",
+    "releaseDate": "2028-08-08",
     "releaseDatePredicted": true
   },
   {
     "umaId": "108701",
     "charaId": "1087",
     "nameEn": "Aston Machan",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 20,
       "sta": 0,
@@ -6598,9 +6548,7 @@
         "end": "G"
       }
     },
-    "epithet": "Flare",
-    "releaseDate": "2026-08-25",
-    "releaseDatePredicted": false
+    "epithet": "Flare"
   },
   {
     "umaId": "108702",
@@ -6634,7 +6582,7 @@
       }
     },
     "epithet": "Everlasting Sweet Treat",
-    "releaseDate": "2028-06-08",
+    "releaseDate": "2028-05-12",
     "releaseDatePredicted": true
   },
   {
@@ -6669,7 +6617,7 @@
       }
     },
     "epithet": "Emerald Journey",
-    "releaseDate": "2027-07-23",
+    "releaseDate": "2027-07-07",
     "releaseDatePredicted": true
   },
   {
@@ -6704,7 +6652,7 @@
       }
     },
     "epithet": "Sunny Island Floral Beauty",
-    "releaseDate": "2028-10-25",
+    "releaseDate": "2028-09-23",
     "releaseDatePredicted": true
   },
   {
@@ -6739,7 +6687,7 @@
       }
     },
     "epithet": "Grand Itinéraire",
-    "releaseDate": "2027-07-30",
+    "releaseDate": "2027-07-14",
     "releaseDatePredicted": true
   },
   {
@@ -6774,7 +6722,7 @@
       }
     },
     "epithet": "Summer Lull Navy Drop",
-    "releaseDate": "2028-10-25",
+    "releaseDate": "2028-09-23",
     "releaseDatePredicted": true
   },
   {
@@ -6809,7 +6757,7 @@
       }
     },
     "epithet": "Le Beau Sommet",
-    "releaseDate": "2028-08-24",
+    "releaseDate": "2028-07-25",
     "releaseDatePredicted": true
   },
   {
@@ -6844,7 +6792,7 @@
       }
     },
     "epithet": "Voyage Étincelant",
-    "releaseDate": "2027-08-22",
+    "releaseDate": "2027-08-05",
     "releaseDatePredicted": true
   },
   {
@@ -6879,7 +6827,7 @@
       }
     },
     "epithet": "Éclat d'été",
-    "releaseDate": "2028-11-05",
+    "releaseDate": "2028-10-03",
     "releaseDatePredicted": true
   },
   {
@@ -6914,7 +6862,7 @@
       }
     },
     "epithet": "Center ◎ Spotlight",
-    "releaseDate": "2028-12-25",
+    "releaseDate": "2028-11-20",
     "releaseDatePredicted": true
   },
   {
@@ -6949,7 +6897,7 @@
       }
     },
     "epithet": "Prism",
-    "releaseDate": "2027-05-21",
+    "releaseDate": "2027-05-07",
     "releaseDatePredicted": true
   },
   {
@@ -6984,7 +6932,7 @@
       }
     },
     "epithet": "Andante in Autumn Hues",
-    "releaseDate": "2028-11-16",
+    "releaseDate": "2028-10-14",
     "releaseDatePredicted": true
   },
   {
@@ -7019,7 +6967,7 @@
       }
     },
     "epithet": "Ruler's Battle Cry",
-    "releaseDate": "2027-12-12",
+    "releaseDate": "2027-11-21",
     "releaseDatePredicted": true
   },
   {
@@ -7054,7 +7002,7 @@
       }
     },
     "epithet": "Vermilion Head",
-    "releaseDate": "2029-05-23",
+    "releaseDate": "2029-04-13",
     "releaseDatePredicted": true
   },
   {
@@ -7089,7 +7037,7 @@
       }
     },
     "epithet": "Purity",
-    "releaseDate": "2028-12-02",
+    "releaseDate": "2028-10-30",
     "releaseDatePredicted": true
   },
   {
@@ -7124,7 +7072,7 @@
       }
     },
     "epithet": "Swift Crimson Armor",
-    "releaseDate": "2028-07-15",
+    "releaseDate": "2028-06-17",
     "releaseDatePredicted": true
   },
   {
@@ -7159,7 +7107,7 @@
       }
     },
     "epithet": "Scarlet Vow Raiment",
-    "releaseDate": "2028-11-12",
+    "releaseDate": "2028-10-11",
     "releaseDatePredicted": true
   },
   {
@@ -7167,7 +7115,7 @@
     "charaId": "1098",
     "nameEn": "Copano Rickey",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -7227,7 +7175,7 @@
       }
     },
     "epithet": "Dazzling ☆ Lucky Wear",
-    "releaseDate": "2028-08-15",
+    "releaseDate": "2028-07-17",
     "releaseDatePredicted": true
   },
   {
@@ -7235,7 +7183,7 @@
     "charaId": "1099",
     "nameEn": "Hokko Tarumae",
     "server": "global",
-    "dataVersion": "global-271be4dc",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 10,
       "sta": 10,
@@ -7295,15 +7243,15 @@
       }
     },
     "epithet": "Pastel Marine Locodol",
-    "releaseDate": "2028-01-17",
+    "releaseDate": "2027-12-26",
     "releaseDatePredicted": true
   },
   {
     "umaId": "110001",
     "charaId": "1100",
     "nameEn": "Wonder Acute",
-    "server": "jp",
-    "dataVersion": "global-271be4dc",
+    "server": "global",
+    "dataVersion": "global-mdb-20261225",
     "statGrowth": {
       "spd": 0,
       "sta": 0,
@@ -7329,9 +7277,7 @@
         "end": "E"
       }
     },
-    "epithet": "Butterfly Sting",
-    "releaseDate": "2026-09-27",
-    "releaseDatePredicted": true
+    "epithet": "Butterfly Sting"
   },
   {
     "umaId": "110002",
@@ -7365,7 +7311,7 @@
       }
     },
     "epithet": "Soft Light・Hot Spring Scent",
-    "releaseDate": "2029-01-11",
+    "releaseDate": "2028-12-07",
     "releaseDatePredicted": true
   },
   {
@@ -7400,7 +7346,7 @@
       }
     },
     "epithet": "Ritmo Della Terra",
-    "releaseDate": "2027-10-31",
+    "releaseDate": "2027-10-12",
     "releaseDatePredicted": true
   },
   {
@@ -7435,7 +7381,7 @@
       }
     },
     "epithet": "Sonata alla Menta",
-    "releaseDate": "2029-03-15",
+    "releaseDate": "2029-02-06",
     "releaseDatePredicted": true
   },
   {
@@ -7470,7 +7416,7 @@
       }
     },
     "epithet": "Inspiring Genius",
-    "releaseDate": "2029-03-26",
+    "releaseDate": "2029-02-17",
     "releaseDatePredicted": true
   },
   {
@@ -7505,7 +7451,7 @@
       }
     },
     "epithet": "Dragon Rising",
-    "releaseDate": "2027-03-26",
+    "releaseDate": "2027-03-15",
     "releaseDatePredicted": true
   },
   {
@@ -7540,7 +7486,7 @@
       }
     },
     "epithet": "Pen Name: Ink Dragon",
-    "releaseDate": "2028-05-12",
+    "releaseDate": "2028-04-16",
     "releaseDatePredicted": true
   },
   {
@@ -7575,7 +7521,7 @@
       }
     },
     "epithet": "Universe-Naut",
-    "releaseDate": "2027-01-22",
+    "releaseDate": "2027-01-13",
     "releaseDatePredicted": true
   },
   {
@@ -7610,7 +7556,7 @@
       }
     },
     "epithet": "Like “ZEER”",
-    "releaseDate": "2028-02-10",
+    "releaseDate": "2028-01-18",
     "releaseDatePredicted": true
   },
   {
@@ -7645,7 +7591,7 @@
       }
     },
     "epithet": "Miracle Maker",
-    "releaseDate": "2027-02-08",
+    "releaseDate": "2027-01-29",
     "releaseDatePredicted": true
   },
   {
@@ -7680,7 +7626,7 @@
       }
     },
     "epithet": "Happy Little Notes",
-    "releaseDate": "2028-11-16",
+    "releaseDate": "2028-10-14",
     "releaseDatePredicted": true
   },
   {
@@ -7715,7 +7661,7 @@
       }
     },
     "epithet": "GLITTER!",
-    "releaseDate": "2027-07-07",
+    "releaseDate": "2027-06-22",
     "releaseDatePredicted": true
   },
   {
@@ -7750,7 +7696,7 @@
       }
     },
     "epithet": "Tap! Tap! Tap!",
-    "releaseDate": "2028-07-23",
+    "releaseDate": "2028-06-24",
     "releaseDatePredicted": true
   },
   {
@@ -7785,7 +7731,7 @@
       }
     },
     "epithet": "Red in Black",
-    "releaseDate": "2027-09-19",
+    "releaseDate": "2027-09-01",
     "releaseDatePredicted": true
   },
   {
@@ -7820,7 +7766,7 @@
       }
     },
     "epithet": "Dream Successor",
-    "releaseDate": "2027-10-09",
+    "releaseDate": "2027-09-20",
     "releaseDatePredicted": true
   },
   {
@@ -7855,7 +7801,7 @@
       }
     },
     "epithet": "Eternal Fairytale",
-    "releaseDate": "2028-10-18",
+    "releaseDate": "2028-09-16",
     "releaseDatePredicted": true
   },
   {
@@ -7890,7 +7836,7 @@
       }
     },
     "epithet": "Future Weaver",
-    "releaseDate": "2028-02-19",
+    "releaseDate": "2028-01-26",
     "releaseDatePredicted": true
   },
   {
@@ -7925,7 +7871,7 @@
       }
     },
     "epithet": "Twinbell Queen",
-    "releaseDate": "2028-09-07",
+    "releaseDate": "2028-08-08",
     "releaseDatePredicted": true
   },
   {
@@ -7960,7 +7906,7 @@
       }
     },
     "epithet": "Inherited Hope",
-    "releaseDate": "2028-04-12",
+    "releaseDate": "2028-03-18",
     "releaseDatePredicted": true
   },
   {
@@ -7995,7 +7941,7 @@
       }
     },
     "epithet": "Daring Darling!",
-    "releaseDate": "2029-05-31",
+    "releaseDate": "2029-04-21",
     "releaseDatePredicted": true
   },
   {
@@ -8030,7 +7976,7 @@
       }
     },
     "epithet": "Assorted Cuteness♡",
-    "releaseDate": "2028-10-18",
+    "releaseDate": "2028-09-16",
     "releaseDatePredicted": true
   },
   {
@@ -8065,7 +8011,7 @@
       }
     },
     "epithet": "Heroína Inocente",
-    "releaseDate": "2029-01-18",
+    "releaseDate": "2028-12-14",
     "releaseDatePredicted": true
   },
   {
@@ -8100,7 +8046,7 @@
       }
     },
     "epithet": "Total Dominion",
-    "releaseDate": "2028-06-26",
+    "releaseDate": "2028-05-29",
     "releaseDatePredicted": true
   },
   {
@@ -8135,7 +8081,7 @@
       }
     },
     "epithet": "Regina dei Fiori",
-    "releaseDate": "2028-02-06",
+    "releaseDate": "2028-01-14",
     "releaseDatePredicted": true
   },
   {
@@ -8170,7 +8116,7 @@
       }
     },
     "epithet": "La dama perfetta",
-    "releaseDate": "2029-06-14",
+    "releaseDate": "2029-05-05",
     "releaseDatePredicted": true
   },
   {
@@ -8205,7 +8151,7 @@
       }
     },
     "epithet": "Dramatic Tutu",
-    "releaseDate": "2028-04-29",
+    "releaseDate": "2028-04-03",
     "releaseDatePredicted": true
   },
   {
@@ -8240,7 +8186,7 @@
       }
     },
     "epithet": "Glacial Queen",
-    "releaseDate": "2029-05-15",
+    "releaseDate": "2029-04-06",
     "releaseDatePredicted": true
   },
   {
@@ -8275,7 +8221,7 @@
       }
     },
     "epithet": "Dreamland Memento",
-    "releaseDate": "2027-12-22",
+    "releaseDate": "2027-12-01",
     "releaseDatePredicted": true
   },
   {
@@ -8310,7 +8256,7 @@
       }
     },
     "epithet": "Snow-White Dream Road",
-    "releaseDate": "2029-01-25",
+    "releaseDate": "2028-12-21",
     "releaseDatePredicted": true
   },
   {
@@ -8345,7 +8291,7 @@
       }
     },
     "epithet": "One True Path",
-    "releaseDate": "2028-01-09",
+    "releaseDate": "2027-12-18",
     "releaseDatePredicted": true
   },
   {
@@ -8380,7 +8326,7 @@
       }
     },
     "epithet": "Chevalier Fidèle",
-    "releaseDate": "2028-02-26",
+    "releaseDate": "2028-02-03",
     "releaseDatePredicted": true
   },
   {
@@ -8415,7 +8361,7 @@
       }
     },
     "epithet": "POPPING!",
-    "releaseDate": "2028-03-14",
+    "releaseDate": "2028-02-18",
     "releaseDatePredicted": true
   },
   {
@@ -8450,7 +8396,7 @@
       }
     },
     "epithet": "Dawn Light",
-    "releaseDate": "2029-02-26",
+    "releaseDate": "2029-01-20",
     "releaseDatePredicted": true
   },
   {
@@ -8485,7 +8431,7 @@
       }
     },
     "epithet": "Black Flame of Righteousness",
-    "releaseDate": "2028-08-08",
+    "releaseDate": "2028-07-10",
     "releaseDatePredicted": true
   },
   {
@@ -8520,7 +8466,7 @@
       }
     },
     "epithet": "The Changer",
-    "releaseDate": "2029-04-03",
+    "releaseDate": "2029-02-24",
     "releaseDatePredicted": true
   },
   {
@@ -8555,7 +8501,7 @@
       }
     },
     "epithet": "Standard of Unyielding Resolve",
-    "releaseDate": "2029-05-08",
+    "releaseDate": "2029-03-29",
     "releaseDatePredicted": true
   },
   {
@@ -8590,7 +8536,7 @@
       }
     },
     "epithet": "sMile My Way!",
-    "releaseDate": "2028-07-08",
+    "releaseDate": "2028-06-09",
     "releaseDatePredicted": true
   },
   {
@@ -8625,7 +8571,7 @@
       }
     },
     "epithet": "9927 Wishes",
-    "releaseDate": "2028-08-31",
+    "releaseDate": "2028-08-01",
     "releaseDatePredicted": true
   },
   {
@@ -8660,7 +8606,7 @@
       }
     },
     "epithet": "Love-Linked Aster",
-    "releaseDate": "2029-04-14",
+    "releaseDate": "2029-03-07",
     "releaseDatePredicted": true
   },
   {
@@ -8695,7 +8641,7 @@
       }
     },
     "epithet": "Prismatic Curator",
-    "releaseDate": "2028-09-18",
+    "releaseDate": "2028-08-18",
     "releaseDatePredicted": true
   },
   {
@@ -8729,7 +8675,7 @@
         "end": "G"
       }
     },
-    "releaseDate": "2029-06-27",
+    "releaseDate": "2029-05-17",
     "releaseDatePredicted": true
   },
   {
@@ -8764,7 +8710,7 @@
       }
     },
     "epithet": "Sunlit Outsider",
-    "releaseDate": "2029-02-12",
+    "releaseDate": "2029-01-07",
     "releaseDatePredicted": true
   },
   {
@@ -8799,7 +8745,7 @@
       }
     },
     "epithet": "Divine Raiment",
-    "releaseDate": "2029-06-07",
+    "releaseDate": "2029-04-28",
     "releaseDatePredicted": true
   },
   {
@@ -8834,7 +8780,7 @@
       }
     },
     "epithet": "Miracle Author",
-    "releaseDate": "2029-03-06",
+    "releaseDate": "2029-01-28",
     "releaseDatePredicted": true
   },
   {
@@ -8869,7 +8815,7 @@
       }
     },
     "epithet": "Lueur Angélique",
-    "releaseDate": "2029-04-21",
+    "releaseDate": "2029-03-13",
     "releaseDatePredicted": true
   }
 ]

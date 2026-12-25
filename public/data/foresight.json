@@ -1,8 +1,8 @@
 {
-  "pace": 1.3,
-  "gapDays": 1418,
+  "pace": 1.3482142857142858,
+  "gapDays": 1375,
   "windowSteps": 5,
-  "anchorJp": "2022-10-14",
-  "anchorGlobal": "2026-09-01",
+  "anchorJp": "2023-03-14",
+  "anchorGlobal": "2026-12-18",
   "dataVersion": "global-271be4dc"
 }

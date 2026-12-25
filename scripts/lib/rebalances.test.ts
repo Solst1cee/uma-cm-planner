@@ -8,45 +8,24 @@ import type { GtSkill } from './upstream-types';
 import type { JpCmDate } from '@/core/types';
 
 describe('detectCandidates', () => {
-  const master = new Set(['10111', '10112']);
+  const inGame = (condition: string) => ({ alternatives: [{ precondition: '', condition, baseDuration: 0, effects: [] }] });
+  const jp = (id: number, condition: string): GtSkill => ({ id, condition_groups: [{ condition }] });
 
-  it('flags a Global-released skill whose loc.en conditions differ from JP', () => {
-    const gt: GtSkill = {
-      id: 10111,
-      condition_groups: [{ condition: 'is_last_straight==1&change_order_onetime<0&order>=3' }],
-      loc: { en: { condition_groups: [{ condition: 'is_finalcorner==1&corner==0&change_order_onetime<0&order>=3' }] } },
-    };
-    const result = detectCandidates([gt], master);
-    expect(result.get('10111')).toEqual({
-      jp: 'is_last_straight==1&change_order_onetime<0&order>=3',
-      global: 'is_finalcorner==1&corner==0&change_order_onetime<0&order>=3',
-    });
+  it('flags a skill whose conditions in the Global game differ from the JP ones', () => {
+    const result = detectCandidates([jp(10111, 'order>=3')], { '10111': inGame('order>=1') });
+    expect(result.get('10111')).toEqual({ jp: 'order>=3', global: 'order>=1' });
   });
 
   it('is absent when JP and Global conditions serialize identically', () => {
-    const gt: GtSkill = {
-      id: 10111,
-      condition_groups: [{ condition: 'order>=3' }],
-      loc: { en: { condition_groups: [{ condition: 'order>=3' }] } },
-    };
-    expect(detectCandidates([gt], master).has('10111')).toBe(false);
+    expect(detectCandidates([jp(10111, 'order>=3')], { '10111': inGame('order>=3') }).size).toBe(0);
   });
 
-  it('is absent when loc.en (or its condition_groups) is missing — no recorded Global override', () => {
-    const noLoc: GtSkill = { id: 10111, condition_groups: [{ condition: 'order>=3' }] };
-    const emptyLoc: GtSkill = { id: 10112, condition_groups: [{ condition: 'order>=3' }], loc: { en: {} } };
-    const result = detectCandidates([noLoc, emptyLoc], master);
-    expect(result.has('10111')).toBe(false);
-    expect(result.has('10112')).toBe(false);
+  it('is absent when GameTora records no JP conditions', () => {
+    expect(detectCandidates([{ id: 10111 }], { '10111': inGame('order>=3') }).size).toBe(0);
   });
 
-  it('is absent when the skill is not in the Global master (JP-only)', () => {
-    const gt: GtSkill = {
-      id: 99999,
-      condition_groups: [{ condition: 'order>=3' }],
-      loc: { en: { condition_groups: [{ condition: 'order>=1' }] } },
-    };
-    expect(detectCandidates([gt], master).has('99999')).toBe(false);
+  it('is absent when the skill is not in the Global game (JP-only)', () => {
+    expect(detectCandidates([jp(99999, 'order>=3')], { '10111': inGame('order>=1') }).size).toBe(0);
   });
 });
 

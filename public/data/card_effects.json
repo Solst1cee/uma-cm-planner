@@ -28415,6 +28415,19 @@
       ]
     },
     {
+      "type": 14,
+      "nameEn": "Initial Friendship Gauge",
+      "descEn": "Increases initial Friendship Gauge when beginning a Career playthrough",
+      "symbol": "none",
+      "valuesByLb": [
+        20,
+        20,
+        20,
+        25,
+        25
+      ]
+    },
+    {
       "type": 15,
       "nameEn": "Race Bonus",
       "descEn": "Increases stat gain from races",
@@ -28438,19 +28451,6 @@
         0,
         10,
         15
-      ]
-    },
-    {
-      "type": 14,
-      "nameEn": "Initial Friendship Gauge",
-      "descEn": "Increases initial Friendship Gauge when beginning a Career playthrough",
-      "symbol": "none",
-      "valuesByLb": [
-        20,
-        20,
-        20,
-        25,
-        25
       ]
     },
     {
@@ -32398,19 +32398,6 @@
       ]
     },
     {
-      "type": 8,
-      "nameEn": "Training Effectiveness",
-      "descEn": "Increases the effectiveness of training performed together",
-      "symbol": "percent",
-      "valuesByLb": [
-        5,
-        5,
-        5,
-        10,
-        10
-      ]
-    },
-    {
       "type": 5,
       "nameEn": "Power Bonus",
       "descEn": "Increases Power gain when training together",
@@ -32421,6 +32408,19 @@
         1,
         1,
         1
+      ]
+    },
+    {
+      "type": 8,
+      "nameEn": "Training Effectiveness",
+      "descEn": "Increases the effectiveness of training performed together",
+      "symbol": "percent",
+      "valuesByLb": [
+        5,
+        5,
+        5,
+        10,
+        10
       ]
     },
     {

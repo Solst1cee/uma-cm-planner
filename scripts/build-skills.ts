@@ -1,38 +1,15 @@
 /**
- * public/data/skills.json — SkillRecord[] for the Global-released skill set.
+ * public/data/skills.json — SkillRecord[].
  *
- * Released = the keys of umalator's master skills.json (Global master.mdb
- * extract, provenance §3). GameTora's catalog supplies JP names, Global
- * condition variants (loc.en) and scenario tags.
+ * Every skill in the Global game comes from the game itself (`pnpm data:game`):
+ * official EN name, cost, icon, family, activation conditions and scenario.
+ * GameTora's catalog supplies the Japanese names, and the JP-ahead skills the
+ * game does not have yet.
  */
 import type { SkillRarity, SkillRecord } from '@/core/types';
-import type { GtConditionGroup, GtSkill, MasterSkill, MasterSkillsJson } from './lib/upstream-types';
+import type { GameSkill, ReleaseFields } from './lib/game-data';
+import type { GtSkill, MasterSkill } from './lib/upstream-types';
 import { resolveJpSkillDate, type DateEntry } from './lib/jpSkillDate';
-
-/**
- * GameTora release-order scenario number (GT#) → game-internal
- * single_mode_scenario.id. Internal id 3 does not exist; ids ≥5 are inferred
- * (GT#+1) and need JP master.mdb verification before being relied on.
- * Source: docs/provenance.md §3.1 (resolved 2026-06-12).
- */
-export const GT_TO_INTERNAL_SCENARIO: Record<number, number> = {
-  1: 1, // URA Finale
-  2: 2, // Aoharu Hai (Unity Cup)
-  3: 4, // Make a New Track / Climax (Trackblazer)
-  4: 5, // Grand Live
-  5: 6, // Grand Masters
-  6: 7, // Project L'Arc
-  7: 8, // U.A.F. Ready GO!
-  8: 9, // Great Food Festival
-  9: 10, // Run! Mecha Umamusume
-  10: 11, // The Twinkle Legends
-  11: 12, // Design Your Island
-  12: 13, // Yukoma Onsen
-  13: 14, // Beyond Dreams
-};
-
-/** Internal scenario ids live on Global as of data pin c1fa2107 (provenance §3.1). */
-const GLOBAL_LIVE_SCENARIOS = new Set([1, 2, 4]);
 
 const INHERITED_UNIQUE_ID = /^9\d{5}$/;
 
@@ -66,7 +43,7 @@ function mapRarity(master: MasterSkill): SkillRarity {
   }
   if (master.rarity === 1) return 'white';
   if (master.rarity === 2) return 'gold';
-  return 'unique'; // rarity 3–5
+  return 'unique'; // 3–5, and 6 = evolved
 }
 
 function isSelfDebuff(skill: MasterSkill): boolean {
@@ -83,7 +60,7 @@ function isSelfDebuff(skill: MasterSkill): boolean {
  * exclude only self-debuff variants (the '×' tier), using upstream's own
  * isSelfDebuffSkill semantics, so all 10 released debuff golds resolve.
  */
-function resolvePrereq(gold: MasterSkill, master: MasterSkillsJson): string | undefined {
+function resolvePrereq(gold: MasterSkill, master: Record<string, MasterSkill>): string | undefined {
   const whites = gold.versions
     .map((v) => master[String(v)])
     .filter((s): s is MasterSkill => s !== undefined && s.rarity === 1 && !isSelfDebuff(s));
@@ -107,100 +84,49 @@ function serializeConditions(groups: ReadonlyArray<{ condition?: string }>): str
 }
 
 export function buildSkills(inputs: {
-  master: MasterSkillsJson;
+  game: Record<string, GameSkill>;
+  releases: ReadonlyMap<string, ReleaseFields>;
+  /** Skills an uma or card can supply; a scenario skill among them is not exclusive. */
+  sourcedSkillIds: ReadonlySet<string>;
   gametora: GtSkill[];
   dataVersion: string;
 }): SkillRecord[] {
-  const { master, gametora, dataVersion } = inputs;
+  const { game, releases, sourcedSkillIds, gametora, dataVersion } = inputs;
 
-  const gtById = new Map<string, GtSkill>(gametora.map((s) => [String(s.id), s]));
-  // 9xxxxx inherited uniques never appear top-level in GameTora; they nest
-  // under the native unique's gene_version (mirrors umalator skill-loader.ts).
-  const gtParentOfInherited = new Map<string, GtSkill>();
+  const nameJpById = new Map<string, string>();
   for (const s of gametora) {
-    if (s.gene_version) gtParentOfInherited.set(String(s.gene_version.id), s);
+    if (!s.jpname) continue;
+    nameJpById.set(String(s.id), s.jpname);
+    // Inherited uniques nest under the unique they copy and share its JP name.
+    if (s.gene_version) nameJpById.set(String(s.gene_version.id), s.jpname);
   }
 
-  /**
-   * Global condition variant, mirroring umalator skill-loader.ts merge order:
-   * loc.en condition_groups > GameTora base condition_groups > master extract.
-   */
-  function resolveConditionGroups(id: string): GtConditionGroup[] | undefined {
-    const gt = gtById.get(id);
-    if (gt) return gt.loc?.en?.condition_groups ?? gt.condition_groups;
-    const parent = gtParentOfInherited.get(id);
-    if (parent) {
-      return parent.loc?.en?.gene_version?.condition_groups ?? parent.gene_version?.condition_groups;
-    }
-    return undefined;
-  }
-
-  function resolveNameJp(id: string): string {
-    const gt = gtById.get(id);
-    if (gt?.jpname) return gt.jpname;
-    // Inherited uniques share the native unique's JP name.
-    const parent = gtParentOfInherited.get(id);
-    return parent?.jpname ?? '';
-  }
-
-  /**
-   * scenarioId is set only for scenario-EXCLUSIVE skills (frozen contract,
-   * src/core/types.ts): sce_e present AND no Global acquisition source
-   * (support hint/event, character innate). GameTora does not tag the 21xxxx
-   * scenario-skill block with sce_e at all, so those 12 released skills get
-   * their scenarioId from data-overrides/skill_scenario_overrides.json
-   * (provenance §3.1: hand-maintained map). As of pin c1fa2107 this sce_e path
-   * yields zero records — it exists to catch future data refreshes.
-   */
-  function resolveScenarioId(id: string): number | undefined {
-    const gt = gtById.get(id);
-    if (!gt?.sce_e || gt.sce_e.length === 0) return undefined;
-    const hasOtherSource =
-      flattenIds(globalField(gt, 'sup_hint')).length > 0 ||
-      flattenIds(globalField(gt, 'sup_e')).length > 0 ||
-      (globalField(gt, 'char') ?? []).length > 0 ||
-      (globalField(gt, 'char_e') ?? []).length > 0;
-    if (hasOtherSource) return undefined;
-    const internalIds = gt.sce_e
-      .map((gtNum) => GT_TO_INTERNAL_SCENARIO[gtNum])
-      .filter((n): n is number => n !== undefined);
-    return internalIds.find((n) => GLOBAL_LIVE_SCENARIOS.has(n)) ?? internalIds[0];
-  }
-
-  const records: SkillRecord[] = [];
-  for (const skill of Object.values(master)) {
-    const groups = resolveConditionGroups(skill.id);
-    const conditions =
-      groups !== undefined && groups.length > 0
-        ? serializeConditions(groups)
-        : serializeConditions(skill.alternatives);
-
+  const records = Object.values(game).map((skill): SkillRecord => {
+    const release = releases.get(skill.id);
+    if (release === undefined) throw new Error(`skills: no release state for ${skill.id}`);
+    const { server, ...date } = release;
     const record: SkillRecord = {
       skillId: skill.id,
       nameEn: skill.name,
-      nameJp: resolveNameJp(skill.id),
+      nameJp: nameJpById.get(skill.id) ?? '',
       baseSpCost: skill.baseCost,
       rarity: mapRarity(skill),
       iconId: skill.iconId,
-      conditions,
-      server: 'global',
+      conditions: serializeConditions(skill.alternatives),
+      server,
       dataVersion,
+      ...date,
     };
-    const variantSkillIds = skill.versions
-      .map((id) => String(id))
-      .filter((id) => inputs.master[id] !== undefined);
+    const variantSkillIds = skill.versions.map(String).filter((id) => game[id] !== undefined);
     if (variantSkillIds.length > 0) record.variantSkillIds = variantSkillIds;
     if (skill.rarity === 2) {
-      const prereq = resolvePrereq(skill, master);
+      const prereq = resolvePrereq(skill, game);
       if (prereq !== undefined) record.prereqSkillId = prereq;
     }
-    const scenarioId = resolveScenarioId(skill.id);
-    if (scenarioId !== undefined) record.scenarioId = scenarioId;
-    records.push(record);
-  }
-
-  records.sort((a, b) => Number(a.skillId) - Number(b.skillId));
-  return records;
+    if (skill.scenarioId !== undefined && !sourcedSkillIds.has(skill.id)) record.scenarioId = skill.scenarioId;
+    return record;
+  });
+  return records.sort((a, b) => Number(a.skillId) - Number(b.skillId));
 }
 
 /** gametora rarity → our SkillRarity (empirically derived; 6 = evolution → unique). */
@@ -216,7 +142,7 @@ function jpSkillNameEn(gt: GtSkill): string {
 }
 
 /**
- * JP-ahead skills: gametora skills absent from the Global master that have a
+ * JP-ahead skills: gametora skills absent from the Global game that have a
  * dated card/uma source (server:'jp'). Display fields come from gametora; the
  * sim effect comes from the engine bundle keyed by id. Undated → dropped.
  */

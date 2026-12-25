@@ -42,6 +42,12 @@ export function TimelineDetailPanel({ entry }: { entry: TimelineEntry | null }) 
             <dd>{entry.dates.start}</dd>
           </>
         )}
+        {entry.dates.round1 !== undefined && (
+          <>
+            <dt>Round 1</dt>
+            <dd>{entry.dates.round1}</dd>
+          </>
+        )}
         {entry.dates.finals !== undefined && (
           <>
             <dt>Finals</dt>
@@ -107,7 +113,7 @@ export function TimelineDetailPanel({ entry }: { entry: TimelineEntry | null }) 
           </a>
         </p>
       ) : (
-        <p className="tl-detail-source muted small">Source: {entry.source.kind} (no link yet)</p>
+        <p className="tl-detail-source muted small">Source: {entry.source.kind === 'game' ? 'the installed game' : `${entry.source.kind} (no link yet)`}</p>
       )}
 
       {isCm && entry.cm?.cmNumber !== undefined && entry.cm.courseId !== undefined && (

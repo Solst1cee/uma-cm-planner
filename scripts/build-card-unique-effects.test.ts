@@ -32,12 +32,29 @@ describe('buildCardUniqueEffects', () => {
     ]);
   });
 
-  it('emits a generic conditional line (with raw sub-values) for type >= 101 when no override', () => {
-    const out = buildCardUniqueEffects(
-      [row({ id: 3, type_0: 101, value_0: 80, value_0_1: 3, value_0_2: 1, value_0_3: 30, value_0_4: 1 })],
+  const bond = (threshold: number, sub: [number, number, number, number], text?: string) =>
+    buildCardUniqueEffects(
+      [row({ id: 3, type_0: 101, value_0: threshold, value_0_1: sub[0], value_0_2: sub[1], value_0_3: sub[2], value_0_4: sub[3], text })],
       enumTypes,
-    );
-    expect(out['3']![0]).toMatchObject({ type: 101, nameEn: 'Conditional effect', conditional: [3, 1, 30, 1] });
+    )['3'];
+
+  it('words a bond-gauge effect from its numbers', () => {
+    expect(bond(80, [8, 10, 7, 1])).toEqual([
+      {
+        type: 101,
+        nameEn: 'Unique Effect',
+        descEn: 'When bond gauge is 80 or higher: Training Effectiveness +10%, Wit Bonus +1',
+        value: 0,
+        symbol: 'none',
+        conditional: [],
+      },
+    ]);
+    expect(bond(100, [7, 3, 0, 0])![0]!.descEn).toBe('When bond gauge is full: Wit Bonus +3');
+  });
+
+  it("falls back to the game's own summary, then to a generic line with the raw numbers", () => {
+    expect(bond(80, [99, 1, 0, 0], 'Mystery Bonus (Friendship 80+)')![0]!.descEn).toBe('Mystery Bonus (Friendship 80+)');
+    expect(bond(80, [99, 1, 0, 0])![0]).toMatchObject({ nameEn: 'Conditional effect', conditional: [99, 1, 0, 0] });
   });
 
   it('uses the hand-written override lines for a conditional (type >= 101) card', () => {

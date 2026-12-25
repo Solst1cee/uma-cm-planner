@@ -1,18 +1,18 @@
 /**
- * public/data/support_cards.json — SupportCardRecord[] for the Global
- * support cards.
+ * public/data/support_cards.json — SupportCardRecord[].
  *
- * Skill sources (provenance §4, §4.1):
- * - hint pool = master hintSkills (single_mode_hint_gain), with per-skill
- *   hint levels from Tachyons-lab hints_table (= hint_value_2);
- * - event skills = UNION of master flat eventSkills, GameTora chain/random
- *   (event-skill-sources.json) and Tachyons-lab all_events (chain_events →
- *   'chain', dates → 'date_event', random_events → 'random_event', including
- *   'sg' direct grants by category). Precedence when a skill appears in
- *   several categories: chain > date_event > random_event.
- * - Residual: skills only in the master flat list (Tachyons-lab classifies
- *   them under bond-line special_events) default to 'random_event' here and
- *   are re-typed to 'date_event' by data-overrides/card_source_overrides.json.
+ * Every card in the Global game comes from the game itself (`pnpm data:game`):
+ * names, type, passives, hint pool with hint levels, and release date. GameTora
+ * supplies the JP-ahead cards the game does not have yet.
+ *
+ * Event skills are not in master.mdb (provenance §4, §4.1). They are the UNION of
+ * GameTora's flat list, GameTora chain/random (event-skill-sources.json) and
+ * Tachyons-lab all_events (chain_events → 'chain', dates → 'date_event',
+ * random_events → 'random_event', including 'sg' direct grants by category).
+ * Precedence when a skill appears in several: chain > date_event > random_event.
+ * Residual: skills only in the flat list (Tachyons-lab classifies them under
+ * bond-line special_events) default to 'random_event' here and are re-typed to
+ * 'date_event' by data-overrides/card_source_overrides.json.
  *
  * After overrides, assertTachyonsParity() cross-checks the emitted records
  * against the Tachyons-lab source so this class of gap (Phase 1 review
@@ -24,7 +24,8 @@ import type { Calibration } from '@/core/foresight';
 import { buildPerLevel } from './lib/lerp';
 import { projectReleaseDate } from './lib/foresight-build';
 import { extractTachyonsEventSkills, extractTachyonsHintLevels, indexTachyonsById } from './lib/tachyons';
-import type { EventSkillSourcesJson, GtCard, MasterCardsJson, TachyonsDataJson } from './lib/upstream-types';
+import { releaseFields, type GameCard } from './lib/game-data';
+import type { EventSkillSourcesJson, GtCard, TachyonsDataJson } from './lib/upstream-types';
 
 /** Verified against umalator support-card-loader.ts supportCardTypeMap (5 = "intelligence" = wit). */
 const CARD_TYPE: Record<number, CardType> = {
@@ -40,97 +41,72 @@ const CARD_TYPE: Record<number, CardType> = {
 const CARD_RARITY: Record<number, 'R' | 'SR' | 'SSR'> = { 1: 'R', 2: 'SR', 3: 'SSR' };
 
 export function buildCards(inputs: {
-  master: MasterCardsJson;
+  cards: GameCard[];
   gametoraCards: GtCard[];
   eventSources: EventSkillSourcesJson;
   tachyons: TachyonsDataJson;
-  /** Keys of the master skills extract — the Global-released cutover. */
-  releasedSkillIds: ReadonlySet<string>;
+  /** Every skill in the Global game. */
+  gameSkillIds: ReadonlySet<string>;
+  asOf: string;
   dataVersion: string;
 }): SupportCardRecord[] {
-  const { master, gametoraCards, eventSources, tachyons, releasedSkillIds, dataVersion } = inputs;
+  const { gametoraCards, eventSources, tachyons, gameSkillIds, asOf, dataVersion } = inputs;
   const gtById = new Map<number, GtCard>(gametoraCards.map((c) => [c.support_id, c]));
   const tachyonsById = indexTachyonsById(tachyons);
 
   // P4: GameTora eventData spans JP+Global; skills missing from the Global
-  // master extract are not obtainable on Global and must not slip in.
+  // game are not obtainable there and must not slip in.
   const dropped = new Set<string>();
-  const isReleased = (id: number): boolean => {
-    if (releasedSkillIds.has(String(id))) return true;
+  const inGame = (id: number): boolean => {
+    if (gameSkillIds.has(String(id))) return true;
     dropped.add(String(id));
     return false;
   };
 
   const records: SupportCardRecord[] = [];
-  for (const card of Object.values(master)) {
+  for (const card of inputs.cards) {
     const cardId = String(card.id);
     const rarity = CARD_RARITY[card.rarity];
     const type = CARD_TYPE[card.supportCardType];
     if (rarity === undefined || type === undefined) {
       throw new Error(`card ${cardId}: unknown rarity ${card.rarity} / type ${card.supportCardType}`);
     }
-    const gt = gtById.get(card.id);
-    if (!gt?.effects) {
-      throw new Error(`card ${cardId}: no GameTora effects matrix — upstream data drifted?`);
-    }
 
     const sources = eventSources[cardId];
-    const tachyonsCard = tachyonsById.get(card.id);
-    const tachyonsEvents = extractTachyonsEventSkills(tachyonsCard);
-    const hintLevelsBySkill = extractTachyonsHintLevels(tachyonsCard);
-
+    const tachyonsEvents = extractTachyonsEventSkills(tachyonsById.get(card.id));
     const chain = new Set<number>([...(sources?.chain_event_skills ?? []), ...tachyonsEvents.chain]);
     const date = tachyonsEvents.date;
     const random = new Set<number>([...(sources?.random_event_skills ?? []), ...tachyonsEvents.random]);
 
     const skills: CardSkill[] = [];
     for (const hint of [...card.hintSkills].sort((a, b) => a.id - b.id)) {
-      if (!isReleased(hint.id)) continue;
-      const entry: CardSkill = { skillId: String(hint.id), sourceType: 'hint_pool' };
-      // hint_pool only (types.ts contract): hint levels granted per take,
-      // from Tachyons-lab hints_table = master.mdb hint_value_2. The Tachyons
-      // pin lags the umalator data pin, so cards newer than the Tachyons
-      // snapshot (e.g. 20049/30102-30106 at v0.16.1) have no hints_table row —
-      // fall back to 1, the verified Global invariant (every Global pool hint
-      // grants exactly 1 level, 1282 rows / 2026-06-12, see outputs.test.ts).
-      entry.hintLevels = hintLevelsBySkill.get(hint.id) ?? 1;
-      skills.push(entry);
+      if (!inGame(hint.id)) continue;
+      skills.push({ skillId: String(hint.id), sourceType: 'hint_pool', hintLevels: hint.level });
     }
 
-    // Event skills = master flat list ∪ GameTora chain/random ∪ Tachyons-lab
-    // chain/dates/random (incl. 'sg' direct grants). Precedence for skills in
-    // several categories: chain > date_event > random_event (chain is the
-    // most reliable source; e.g. Twin Turbo 30026 dual-lists 200532 as chain
-    // AND random — counted as chain).
-    const eventIds = new Set<number>([
-      ...card.eventSkills.map((s) => s.id),
-      ...chain,
-      ...date,
-      ...random,
-    ]);
+    // Precedence for skills in several categories: chain > date_event >
+    // random_event (chain is the most reliable source; e.g. Twin Turbo 30026
+    // dual-lists 200532 as chain AND random — counted as chain).
+    const eventIds = new Set<number>([...(gtById.get(card.id)?.event_skills ?? []), ...chain, ...date, ...random]);
     for (const id of [...eventIds].sort((a, b) => a - b)) {
-      if (!isReleased(id)) continue;
-      // Master-flat-only skills (Tachyons-lab special_events bond-line hints)
-      // fall through to 'random_event' — re-typed by card_source_overrides.
-      const sourceType: SkillSourceType = chain.has(id)
-        ? 'chain'
-        : date.has(id)
-          ? 'date_event'
-          : 'random_event';
+      if (!inGame(id)) continue;
+      const sourceType: SkillSourceType = chain.has(id) ? 'chain' : date.has(id) ? 'date_event' : 'random_event';
       skills.push({ skillId: String(id), sourceType });
     }
 
+    const { server, ...release } = releaseFields(card.releasedOn, asOf);
     records.push({
       cardId,
       nameEn: card.name,
       charName: card.charaName,
       rarity,
       type,
-      perLevel: buildPerLevel(gt.effects, rarity),
+      perLevel: buildPerLevel(card.effects, rarity),
       skills,
       hintPoolSize: skills.filter((s) => s.sourceType === 'hint_pool').length,
-      server: 'global',
+      server,
       dataVersion,
+      ...release,
     });
   }
 
@@ -158,20 +134,20 @@ const GT_TYPE: Record<string, CardType> = {
   intelligence: 'wit', friend: 'friend', group: 'group',
 };
 
-/** JP-ahead cards: gametora rows absent from the Global master extract (server:'jp'). */
+/** JP-ahead cards: GameTora's catalog minus the cards in the Global game (server:'jp'). */
 export function buildJpCards(inputs: {
   gametoraCards: GtCard[];
-  masterIds: ReadonlySet<number>;
+  gameCardIds: ReadonlySet<number>;
   eventSources: EventSkillSourcesJson;
   releasedSkillIds: ReadonlySet<string>;
   cal: Calibration | null;
   dataVersion: string;
 }): SupportCardRecord[] {
-  const { gametoraCards, masterIds, eventSources, releasedSkillIds, cal, dataVersion } = inputs;
+  const { gametoraCards, gameCardIds, eventSources, releasedSkillIds, cal, dataVersion } = inputs;
   const records: SupportCardRecord[] = [];
   let skipped = 0;
   for (const gt of gametoraCards) {
-    if (masterIds.has(gt.support_id)) continue; // Global card → handled by buildCards
+    if (gameCardIds.has(gt.support_id)) continue; // in the Global game → buildCards
     const rarity = GT_RARITY[gt.rarity];
     const type = GT_TYPE[gt.type];
     if (rarity === undefined || type === undefined || !gt.effects) { skipped++; continue; }

@@ -5,7 +5,7 @@
  * fixed launch anchors to rolling CM anchors (GameTora's Foresight method).
  * PREDICTION ONLY (P3). Pure (P6).
  */
-import type { JpCmDate } from './types';
+import type { JpCmDate, TimelineEntry } from './types';
 import { predictGlobalDate } from './timeline';
 
 const DAY = 86_400_000;
@@ -62,6 +62,18 @@ export function calibratePace(shared: SharedCm[], window = 6): Calibration | nul
 /** Project a JP date to Global using the rolling calibration (reuses predictGlobalDate). */
 export function projectGlobalDate(jpISO: string, cal: Calibration): string {
   return predictGlobalDate(jpISO, cal.pace, cal.anchorJp, cal.anchorGlobal);
+}
+
+/**
+ * The confirmed CMs among timeline entries, each on the day Round 1 opened: the
+ * day JP CM dates record. Without a `round1` date it falls back to `finals`.
+ */
+export function confirmedCms(entries: readonly Partial<TimelineEntry>[]): ConfirmedCm[] {
+  return entries.flatMap((e) => {
+    const cmNumber = e.cm?.cmNumber;
+    const global = e.dates?.round1 ?? e.dates?.finals;
+    return e.status === 'confirmed' && cmNumber !== undefined && global !== undefined ? [{ cmNumber, global }] : [];
+  });
 }
 
 /**

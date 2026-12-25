@@ -13,6 +13,16 @@ clean.
 
 ## Where the extracts come from
 
+**Since 2026-12-25, diff the engine's data against the installed game.** After
+`pnpm data:fetch` and `pnpm data:game` (runbook §0) both sides are on disk:
+
+```sh
+node scripts/rebalance-datamine/diff-skills.mjs scripts/borrowed/skills.json scripts/borrowed/game/skills.json
+```
+
+Use the same two files as `--pin` and `--post` below. The rest of this section is
+how it worked while the upstream repository still published extracts.
+
 The upstream engine repo [`jalbarrang/umalator-global`](https://github.com/jalbarrang/umalator-global)
 commits a fresh master.mdb `skills.json` extract on every game-data fetch, so its
 **git history is a per-patch snapshot archive**. Our local clone lives at

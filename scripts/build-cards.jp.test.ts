@@ -7,7 +7,7 @@ const cal = buildForesightCalibration(
   [{ cmNumber: 15, cupName: 'Cancer Cup', jpDate: '2022-07-14' }, { cmNumber: 14, cupName: 'Gemini Cup', jpDate: '2022-06-14' }],
   [{ cmNumber: 15, global: '2026-06-24' }, { cmNumber: 14, global: '2026-06-04' }],
 );
-// Minimal gametora rows: one JP-only SSR (in master? no), one already-Global (skipped).
+// Minimal gametora rows: one JP-only SSR, one already in the Global game (skipped).
 const gt: GtCard[] = [
   { support_id: 90001, rarity: 3, type: 'intelligence', char_name: 'Test Uma',
     title_ja: 'JPカード', effects: [[18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]],
@@ -18,13 +18,13 @@ const gt: GtCard[] = [
 describe('buildJpCards', () => {
   const out = buildJpCards({
     gametoraCards: gt,
-    masterIds: new Set([10001]), // 10001 is a Global master card → skipped
+    gameCardIds: new Set([10001]), // in the Global game → skipped
     eventSources: {},
     releasedSkillIds: new Set(['200001', '200002']), // 999999 is JP-ahead → dropped
     cal,
     dataVersion: 'test',
   });
-  it('emits only gametora cards absent from the master set, as server:jp', () => {
+  it('emits only gametora cards absent from the Global game, as server:jp', () => {
     expect(out).toHaveLength(1);
     expect(out[0]!.cardId).toBe('90001');
     expect(out[0]!.server).toBe('jp');

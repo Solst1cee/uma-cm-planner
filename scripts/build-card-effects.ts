@@ -2,14 +2,16 @@
  * public/data/card_effects.json — every support card's BASE (always-on) effect
  * list, LB-aware. Shape: { [cardId]: CardBaseEffect[] } (CardBaseEffects).
  *
- * Source: the GameTora per-card effect matrix (`gametora/support-cards.json`
- * `effects` = master.mdb `support_card_effect_table`, byte-identical per
- * provenance §3) joined with the effect-type enum (`gametora/support-effects.json`).
+ * Source: the per-card effect matrix — from the game (`pnpm data:game`,
+ * `support_card_effect_table`) for cards it has, from GameTora's identical copy
+ * (`gametora/support-cards.json` `effects`) for JP-ahead ones — joined with the
+ * effect-type enum (`gametora/support-effects.json`).
  * Each effect row is `[type, init, lv5, lv10, … lv50]` (`-1` = carry the previous
  * value). We resolve the value at each LB's max level per rarity, and drop
  * `inactive` (legacy 20–24) types + all-zero effects. Cygames game data.
  */
 import type { CardBaseEffect, CardBaseEffects } from '@/core/types';
+import { readGameData, type GameCard } from './lib/game-data';
 import { readBorrowedJson, writeJsonDeterministic, PUBLIC_DATA_DIR } from './lib/io';
 import { join } from 'node:path';
 
@@ -69,8 +71,10 @@ export function buildCardEffects(cards: GtCardEffects[], effectTypes: EffectType
 }
 
 /** Read the borrowed sources, build, and write the dataset. Used by build-all. */
-export function generateCardEffects(): CardBaseEffects {
-  const cards = readBorrowedJson<GtCardEffects[]>('gametora/support-cards.json');
+export function generateCardEffects(gameCards: GameCard[]): CardBaseEffects {
+  const inGame = new Set(gameCards.map((c) => c.id));
+  const jpAhead = readBorrowedJson<GtCardEffects[]>('gametora/support-cards.json').filter((c) => !inGame.has(c.support_id));
+  const cards = [...gameCards.map((c) => ({ support_id: c.id, rarity: c.rarity, effects: c.effects })), ...jpAhead];
   const effectTypes = readBorrowedJson<EffectType[]>('gametora/support-effects.json');
   const data = buildCardEffects(cards, effectTypes);
   writeJsonDeterministic(join(PUBLIC_DATA_DIR, 'card_effects.json'), data);
@@ -79,6 +83,6 @@ export function generateCardEffects(): CardBaseEffects {
 
 // Standalone runner: `tsx scripts/build-card-effects.ts`
 if (process.argv[1] && process.argv[1].replace(/\\/g, '/').endsWith('build-card-effects.ts')) {
-  const data = generateCardEffects();
+  const data = generateCardEffects(readGameData().cards);
   console.log(`card_effects.json → ${Object.keys(data).length} cards`);
 }

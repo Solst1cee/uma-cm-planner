@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mergeTimeline, projectCmSchedule, predictGlobalDate, timelineBadge, sortTimeline, addMonths, currentCm } from './timeline';
+import { mergeTimeline, projectCmSchedule, predictGlobalDate, timelineBadge, sortTimeline, addMonths, currentCm, defaultPlanCm } from './timeline';
 import type { TimelineEntry } from './types';
 
 const base: TimelineEntry[] = [
@@ -182,5 +182,22 @@ describe('currentCm', () => {
     expect(currentCm(running, '2026-06-26')?.id).toBe('cm1');
     // After cm1 ends, the next CM takes over.
     expect(currentCm(running, '2026-07-01')?.id).toBe('cm2');
+  });
+});
+
+describe('defaultPlanCm', () => {
+  const cm = (cmNumber: number, finals: string, courseId?: string): TimelineEntry => ({
+    id: `cm${cmNumber}`, type: 'cm', title: `CM${cmNumber}`, dates: { finals }, cm: { cmNumber, courseId },
+    tier: 'official', status: 'confirmed', source: { kind: 'manual', url: '' }, server: 'global', dataVersion: 'x',
+  });
+  const [cm22, cm23, cm24] = [cm(22, '2026-11-25', '10611'), cm(23, '2026-12-22', '10504'), cm(24, '2027-01-13')];
+
+  it('is the current CM when its track is known', () => {
+    expect(defaultPlanCm(cm22, [cm22, cm23, cm24])?.id).toBe('cm22');
+  });
+
+  it('is the latest CM with a known track while the current one is only predicted', () => {
+    expect(defaultPlanCm(cm24, [cm24, cm23, cm22])?.id).toBe('cm23');
+    expect(defaultPlanCm(cm24, [cm24])).toBeNull();
   });
 });

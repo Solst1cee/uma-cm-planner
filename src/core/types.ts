@@ -319,6 +319,14 @@ export interface UmaRecord {
   dataVersion: string;
 }
 
+/** An uma's own skills, from the game (public/data/uma_skills.json, keyed by umaId). */
+export interface UmaSkills {
+  /** The full version of the unique skill. */
+  unique: string;
+  /** Starting and potential skills: skillId → potential level that unlocks it (1 = from the start). */
+  innate: Record<string, number>;
+}
+
 /** Champions Meeting race preset (public/data/cm_presets.json), normalized from umalator cm-presets. */
 export interface CmPreset {
   name: string;
@@ -380,15 +388,20 @@ export interface JpSchedule {
 export type TimelineTier = 'official' | 'datamined' | 'prediction';
 export type TimelineStatus = 'confirmed' | 'unconfirmed';
 export type TimelineSourceKind =
-  | 'official_news' | 'game8' | 'soulec' | 'phoenix' | 'umaguide' | 'gametora' | 'umalator' | 'manual';
+  | 'official_news' | 'game8' | 'soulec' | 'phoenix' | 'umaguide' | 'gametora' | 'umalator' | 'manual'
+  /** The installed game's own data (`pnpm data:game`). */
+  | 'game';
 
 /** A CM / banner / patch on the M3 timeline (generated ⊕ overrides; M3 spec §1.2). */
 export interface TimelineEntry {
   id: string;
   type: 'cm' | 'banner' | 'patch';
   title: string;
-  /** ISO dates; CM uses finals (and optionally signup start). */
-  dates: { start?: string; finals?: string; end?: string };
+  /**
+   * ISO dates (UTC). For a CM: `start` = sign-ups open, `round1` = Round 1 opens,
+   * `finals` = the final round opens, `end` = the event closes.
+   */
+  dates: { start?: string; round1?: string; finals?: string; end?: string };
   cm?: { cmNumber?: number; courseId?: string; trackSummary?: string; conditions?: RaceConditions };
   banner?: { kind: 'char' | 'support'; umaId?: string; cardId?: string };
   patch?: { version?: string; summary?: string };

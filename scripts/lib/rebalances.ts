@@ -1,7 +1,7 @@
 /**
  * Availability #4 slice 4a — versioned skill rebalances: build-time pipeline.
- * Three pieces: (1) `detectCandidates` — an AUTO feed of Global-released
- * skills whose gametora JP conditions differ from their Global conditions
+ * Three pieces: (1) `detectCandidates` — an AUTO feed of skills in the Global
+ * game whose gametora JP conditions differ from their Global conditions
  * (a signal a rebalance/condition-localization happened); (2) `loadRebalances`
  * — validate the hand-curated `data-overrides/rebalances.json` (P5: fail
  * loudly on malformed entries); (3) `bakeRebalances` — merge curated over
@@ -12,7 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { projectReleaseDate } from './foresight-build';
 import type { Calibration } from '@/core/foresight';
-import type { GtSkill } from './upstream-types';
+import type { GtSkill, MasterSkill } from './upstream-types';
 import type { RebalanceInfo, SkillVersion } from '@/core/types';
 
 /** A curated rebalance entry as authored in data-overrides/rebalances.json.
@@ -37,26 +37,21 @@ function serializeConditions(groups: ReadonlyArray<{ condition?: string }>): str
 }
 
 /**
- * AUTO feed: Global-released skills (present in `masterSkillIds`) whose
- * gametora JP conditions (`condition_groups`) differ from the Global-localized
- * conditions (`loc.en.condition_groups`). Skills with no recorded Global
- * override (`loc.en.condition_groups` absent), identical conditions, or not
- * present in the Global master (JP-only) are absent from the result.
+ * AUTO feed: skills in the Global game whose activation conditions there differ
+ * from GameTora's JP ones. Skills with no JP conditions on record or identical
+ * conditions are absent from the result.
  */
 export function detectCandidates(
   gametora: GtSkill[],
-  masterSkillIds: ReadonlySet<string>,
+  game: Readonly<Record<string, Pick<MasterSkill, 'alternatives'>>>,
 ): Map<string, { jp: string; global: string }> {
   const out = new Map<string, { jp: string; global: string }>();
   for (const gt of gametora) {
-    const skillId = String(gt.id);
-    if (!masterSkillIds.has(skillId)) continue; // JP-only, not Global-released
-    const globalGroups = gt.loc?.en?.condition_groups;
-    if (globalGroups === undefined) continue; // no recorded Global override
-    const jp = serializeConditions(gt.condition_groups ?? []);
-    const global = serializeConditions(globalGroups);
-    if (jp === global) continue; // identical — no diff to surface
-    out.set(skillId, { jp, global });
+    const skill = game[String(gt.id)];
+    if (skill === undefined || !gt.condition_groups?.length) continue;
+    const jp = serializeConditions(gt.condition_groups);
+    const global = serializeConditions(skill.alternatives);
+    if (jp !== global) out.set(String(gt.id), { jp, global });
   }
   return out;
 }

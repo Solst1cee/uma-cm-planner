@@ -1,23 +1,19 @@
 /**
  * public/data/umas.json — UmaRecord[] (plan §6 step 4: the parents-entry
- * picker). One record per GLOBAL-RELEASED playable outfit.
+ * picker). One record per playable outfit.
  *
- * Released = present in the umalator-global cutover umas.json (master.mdb
- * extract — provenance §3): 59 characters / 84 outfits at pin c1fa2107.
- * Names + epithets are OFFICIAL EN from that extract (master.mdb text_data
- * carries official EN on all Global extracts, provenance §3 "EN names" row) —
- * NOT GameTora house style (which renders "TM Opera O" for the official
- * "T.M. Opera O"). gametora/character-cards.json `title_en_gl` (also official
- * Global EN) serves as a build-time cross-check oracle + fallback; the fan-TL
- * `title` field is never used.
+ * Every uma in the Global game comes from the game itself (`pnpm data:game`):
+ * official EN name and title, aptitudes, growth and release date. GameTora
+ * supplies only the JP-ahead ones the game does not have yet.
  *
  * umaId convention (provenance §5): master.mdb card_data id as string, one
  * per playable outfit, charaId = floor(umaId/100) — exactly what the
  * UmaExtractor importer maps `card_id` onto `Parent.umaId`.
  */
-import type { Grade, UmaRecord } from '@/core/types';
+import type { Grade, UmaRecord, UmaSkills } from '@/core/types';
 import type { Calibration } from '@/core/foresight';
-import type { GtCharacterCard, UmalatorUmasJson } from './lib/upstream-types';
+import { releaseFields, type GameUma } from './lib/game-data';
+import type { GtCharacterCard } from './lib/upstream-types';
 import { projectReleaseDate } from './lib/foresight-build';
 
 const GRADE_SET = new Set(['G', 'F', 'E', 'D', 'C', 'B', 'A', 'S']);
@@ -25,43 +21,38 @@ const GRADE_SET = new Set(['G', 'F', 'E', 'D', 'C', 'B', 'A', 'S']);
 function gradeAt(aptitude: string[] | undefined, index: number, umaId: string): Grade {
   const value = aptitude?.[index];
   if (!GRADE_SET.has(value ?? '')) {
-    throw new Error(`umas: outfit ${umaId} has invalid/missing GameTora aptitude at index ${index}`);
+    throw new Error(`umas: outfit ${umaId} has invalid/missing aptitude at index ${index}`);
   }
   return value as Grade;
 }
 
-function baseAptitudesFromGt(gt: GtCharacterCard, umaId: string): NonNullable<UmaRecord['baseAptitudes']> {
+function baseAptitudes(aptitude: string[] | undefined, umaId: string): NonNullable<UmaRecord['baseAptitudes']> {
   return {
     surface: {
-      turf: gradeAt(gt.aptitude, 0, umaId),
-      dirt: gradeAt(gt.aptitude, 1, umaId),
+      turf: gradeAt(aptitude, 0, umaId),
+      dirt: gradeAt(aptitude, 1, umaId),
     },
     distance: {
-      short: gradeAt(gt.aptitude, 2, umaId),
-      mile: gradeAt(gt.aptitude, 3, umaId),
-      medium: gradeAt(gt.aptitude, 4, umaId),
-      long: gradeAt(gt.aptitude, 5, umaId),
+      short: gradeAt(aptitude, 2, umaId),
+      mile: gradeAt(aptitude, 3, umaId),
+      medium: gradeAt(aptitude, 4, umaId),
+      long: gradeAt(aptitude, 5, umaId),
     },
     strategy: {
-      front: gradeAt(gt.aptitude, 6, umaId),
-      pace: gradeAt(gt.aptitude, 7, umaId),
-      late: gradeAt(gt.aptitude, 8, umaId),
-      end: gradeAt(gt.aptitude, 9, umaId),
+      front: gradeAt(aptitude, 6, umaId),
+      pace: gradeAt(aptitude, 7, umaId),
+      late: gradeAt(aptitude, 8, umaId),
+      end: gradeAt(aptitude, 9, umaId),
     },
   };
 }
 
-function statGrowthFromGt(gt: GtCharacterCard, umaId: string): NonNullable<UmaRecord['statGrowth']> {
-  if (!gt.stat_bonus || gt.stat_bonus.length < 5) {
-    throw new Error(`umas: outfit ${umaId} has invalid/missing GameTora stat_bonus`);
+function statGrowth(growth: number[] | undefined, umaId: string): NonNullable<UmaRecord['statGrowth']> {
+  if (!growth || growth.length < 5) {
+    throw new Error(`umas: outfit ${umaId} has invalid/missing growth bonuses`);
   }
-  return {
-    spd: gt.stat_bonus[0] ?? 0,
-    sta: gt.stat_bonus[1] ?? 0,
-    pow: gt.stat_bonus[2] ?? 0,
-    gut: gt.stat_bonus[3] ?? 0,
-    wit: gt.stat_bonus[4] ?? 0,
-  };
+  const [spd = 0, sta = 0, pow = 0, gut = 0, wit = 0] = growth;
+  return { spd, sta, pow, gut, wit };
 }
 
 /** "[Special Dreamer]" → "Special Dreamer" (also trims stray whitespace, e.g. "[Saintly Jade Cleric ]"). */
@@ -72,76 +63,53 @@ export function stripTitleBrackets(title: string): string {
   return inner.trim();
 }
 
-export function buildUmas(inputs: {
-  umas: UmalatorUmasJson;
-  gametoraChars: GtCharacterCard[];
-  dataVersion: string;
-}): UmaRecord[] {
-  const { umas, gametoraChars, dataVersion } = inputs;
-  const gtByCardId = new Map<string, GtCharacterCard>(
-    gametoraChars.map((c) => [String(c.card_id), c]),
-  );
-  const records: UmaRecord[] = [];
-
-  for (const [charaId, chara] of Object.entries(umas)) {
-    const nameEn = chara.name[1];
-    if (!nameEn) {
-      throw new Error(`umas: chara ${charaId} has no EN name in the cutover umas.json`);
+/** Umas in the Global game: `global` once out by `asOf`, else a dated preview (P4). */
+export function buildUmas(inputs: { umas: GameUma[]; asOf: string; dataVersion: string }): UmaRecord[] {
+  const records = inputs.umas.map((uma): UmaRecord => {
+    const { umaId, charaId } = uma;
+    // The picker must agree with the importer's Parent.umaId ↔ charaId rule (provenance §5).
+    if (String(Math.floor(Number(umaId) / 100)) !== charaId) {
+      throw new Error(`umas: outfit ${umaId} belongs to chara ${charaId}, not floor(umaId/100) (provenance §5)`);
     }
-    for (const [umaId, outfitTitle] of Object.entries(chara.outfits)) {
-      // Enforce the Parent.umaId ↔ charaId convention (provenance §5) at
-      // build time so the picker can never disagree with the importer.
-      const derivedCharaId = String(Math.floor(Number(umaId) / 100));
-      if (derivedCharaId !== charaId) {
-        throw new Error(
-          `umas: outfit ${umaId} listed under chara ${charaId} but floor(umaId/100) = ` +
-            `${derivedCharaId} — provenance §5 convention violated; inspect the upstream cutover.`,
-        );
-      }
-
-      const gt = gtByCardId.get(umaId);
-      const official = stripTitleBrackets(outfitTitle);
-      // Cross-check oracle: both strings are official Global EN; a mismatch
-      // means one upstream drifted (e.g. an in-game rename) — fail the build
-      // so a human reconciles instead of silently shipping either side.
-      if (gt?.title_en_gl !== undefined && stripTitleBrackets(gt.title_en_gl) !== official) {
-        throw new Error(
-          `umas: outfit ${umaId} epithet disagrees between the cutover (${JSON.stringify(
-            outfitTitle,
-          )}) and gametora title_en_gl (${JSON.stringify(gt.title_en_gl)}) — reconcile upstreams.`,
-        );
-      }
-      const epithet = official !== '' ? official : stripTitleBrackets(gt?.title_en_gl ?? '');
-
-      const record: UmaRecord = {
-        umaId,
-        charaId,
-        nameEn,
-        server: 'global',
-        dataVersion,
-        ...(gt ? { statGrowth: statGrowthFromGt(gt, umaId), baseAptitudes: baseAptitudesFromGt(gt, umaId) } : {}),
-      };
-      if (epithet !== '') record.epithet = epithet;
-      records.push(record);
-    }
-  }
-
-  records.sort((a, b) => Number(a.umaId) - Number(b.umaId));
-  return records;
+    const { server, ...release } = releaseFields(uma.releasedOn, inputs.asOf);
+    return {
+      umaId,
+      charaId,
+      nameEn: uma.name,
+      server,
+      dataVersion: inputs.dataVersion,
+      statGrowth: statGrowth(uma.growth, umaId),
+      baseAptitudes: baseAptitudes(uma.aptitude, umaId),
+      epithet: stripTitleBrackets(uma.title),
+      ...release,
+    };
+  });
+  return records.sort((a, b) => Number(a.umaId) - Number(b.umaId));
 }
 
-/** JP-ahead umas: gametora chars absent from the Global master extract (server:'jp'). */
+/** public/data/uma_skills.json: each uma's own skills (`UmaSkills`). */
+export function buildUmaSkills(umas: GameUma[]): Record<string, UmaSkills> {
+  return Object.fromEntries(
+    umas.map((uma) => {
+      const unique = uma.uniques.at(-1);
+      if (unique === undefined) throw new Error(`umas: outfit ${uma.umaId} has no unique skill`);
+      return [uma.umaId, { unique, innate: uma.innate }];
+    }),
+  );
+}
+
+/** JP-ahead umas: GameTora's catalog minus the umas in the Global game (server:'jp'). */
 export function buildJpUmas(inputs: {
   gametoraChars: GtCharacterCard[];
-  masterUmaIds: ReadonlySet<string>;
+  gameUmaIds: ReadonlySet<string>;
   cal: Calibration | null;
   dataVersion: string;
 }): UmaRecord[] {
-  const { gametoraChars, masterUmaIds, cal, dataVersion } = inputs;
+  const { gametoraChars, gameUmaIds, cal, dataVersion } = inputs;
   const records: UmaRecord[] = [];
   for (const gt of gametoraChars) {
     const umaId = String(gt.card_id);
-    if (masterUmaIds.has(umaId)) continue; // Global uma
+    if (gameUmaIds.has(umaId)) continue; // in the Global game → buildUmas
     const charaId = String(Math.floor(gt.card_id / 100));
     const { releaseDate, predicted } = projectReleaseDate(gt.release, gt.release_en, cal);
     const epithet = stripTitleBrackets(gt.title_en_gl ?? gt.title ?? '');
@@ -152,7 +120,7 @@ export function buildJpUmas(inputs: {
       server: 'jp',
       dataVersion,
       ...(gt.aptitude && gt.stat_bonus
-        ? { statGrowth: statGrowthFromGt(gt, umaId), baseAptitudes: baseAptitudesFromGt(gt, umaId) }
+        ? { statGrowth: statGrowth(gt.stat_bonus, umaId), baseAptitudes: baseAptitudes(gt.aptitude, umaId) }
         : {}),
     };
     if (epithet !== '') rec.epithet = epithet;

@@ -16,12 +16,12 @@
   },
   "10111": {
     "effect": "Moderately increase velocity with a strong turn of foot when passing another runner toward the back on the final straight.",
-    "condition": "is_last_straight==1&change_order_onetime<0&order>=3",
+    "condition": "is_finalcorner==1&corner==0&change_order_onetime<0&order>=3",
     "durationMs": 50000
   },
   "10141": {
     "effect": "Slightly hang on to the advantage when positioned toward the front with energy to spare on the final straight.",
-    "condition": "is_last_straight==1&hp_per>=30&order<=2",
+    "condition": "is_finalcorner==1&corner==0&hp_per>=30&order<=2",
     "durationMs": 50000
   },
   "10181": {
@@ -46,7 +46,7 @@
   },
   "10351": {
     "effect": "Moderately increase velocity with winning ambition when positioned toward the front on the final straight after engaging in a challenge on the final corner or later.",
-    "condition": "is_last_straight==1&order<=5",
+    "condition": "is_finalcorner==1&corner==0&order<=5",
     "durationMs": 50000
   },
   "10411": {
@@ -91,6 +91,7 @@
     "durationMs": 60000
   },
   "10661": {
+    "effect": "Very slightly increase velocity continuously for an extremely long duration when leading by a fair margin halfway through mid-race, but very slightly lose steam at the end of late-race.",
     "condition": "distance_rate>=34&distance_rate<=36&order==1&bashin_diff_behind>=1",
     "durationMs": 130000
   },
@@ -103,9 +104,9 @@
     "durationMs": 40000
   },
   "100011": {
-    "effect": "Ride the momentum to increase velocity and very slightly increase acceleration after passing another runner toward the front late-race.",
-    "condition": "phase>=2&order>=1&order_rate<=70&change_order_onetime<0",
-    "durationMs": 60000
+    "effect": "Ride the momentum to surge ahead and very slightly increase acceleration after passing another runner toward the front late-race.",
+    "condition": "phase>=2&order>=1&order_rate<=50&change_order_onetime<0",
+    "durationMs": 50000
   },
   "100021": {
     "effect": "Increase velocity by drawing on all remaining strength when in the lead by a fair margin in the second half of the race.",
@@ -113,8 +114,8 @@
     "durationMs": 50000
   },
   "100031": {
-    "effect": "Greatly increase velocity with flashy footwork when closing the gap to runners ahead on the final straight.",
-    "condition": "is_last_straight==1&running_style==2&course_distance==2400",
+    "effect": "When closing the gap to runners ahead late-race, greatly increase velocity with flashy footwork on the final straight.",
+    "condition": "is_finalcorner==1&corner==0",
     "durationMs": 50000
   },
   "100041": {
@@ -123,7 +124,7 @@
     "durationMs": 40000
   },
   "100051": {
-    "effect": "Greatly increase velocity with a dazzling display when just breaking out of the pack toward the front on the final straight.",
+    "effect": "When just breaking out of the pack toward the front late-race, dazzle everyone and greatly increase velocity with 300m remaining.",
     "condition": "remain_distance<=300",
     "durationMs": 50000
   },
@@ -150,26 +151,26 @@
   "100101": {
     "effect": "Increase acceleration with a pow, a wow, and a bang when well-positioned upon approaching the final straight.",
     "condition": "is_finalcorner_laterhalf==1&corner!=0&order>=3&order_rate<=40",
-    "durationMs": 50000
+    "durationMs": 40000
   },
   "100111": {
     "effect": "Increase velocity with a strong turn of foot when passing another runner toward the back on the final straight.",
-    "condition": "is_last_straight==1&change_order_onetime<0&order>=3",
+    "condition": "is_finalcorner==1&corner==0&change_order_onetime<0&order>=3",
     "durationMs": 50000
   },
   "100121": {
     "effect": "Increase velocity on the final straight after passing another runner on the outside toward the back on the final corner or later.",
-    "condition": "is_last_straight==1",
+    "condition": "is_finalcorner==1&corner==0",
     "durationMs": 50000
   },
   "100131": {
-    "effect": "Increase velocity with the determination to not be overtaken when positioned toward the front on the final corner.",
+    "effect": "Increase velocity with determination to keep the lead when positioned toward the front on the final corner. If in a long-distance race and still going strong, increase velocity greatly instead.",
     "condition": "is_finalcorner==1&corner!=0&distance_diff_rate<=30&distance_type==4&lastspurt==2",
     "durationMs": 50000
   },
   "100141": {
     "effect": "Hang onto the advantage when positioned toward the front with energy to spare on the final straight.",
-    "condition": "is_last_straight==1&hp_per>=30&order<=2",
+    "condition": "is_finalcorner==1&corner==0&hp_per>=30&order<=2",
     "durationMs": 50000
   },
   "100151": {
@@ -184,7 +185,7 @@
   },
   "100171": {
     "effect": "Greatly increase velocity on the final straight after passing another runner 3 times late-race.",
-    "condition": "is_last_straight==1&change_order_up_end_after>=3",
+    "condition": "is_finalcorner==1&change_order_up_end_after>=3&corner==0",
     "durationMs": 50000
   },
   "100181": {
@@ -213,7 +214,7 @@
     "durationMs": 50000
   },
   "100231": {
-    "effect": "Increase velocity by deriving the winning equation when passing another runner toward the front on the final corner or later.",
+    "effect": "Increase velocity when positioned toward the front on the final corner or later late-race. If the skill user ran calmly, formulate the perfect plan and increase velocity greatly instead.",
     "condition": "phase>=2&is_finalcorner==1&order<=4&temptation_count==0",
     "durationMs": 50000
   },
@@ -223,13 +224,13 @@
     "durationMs": 50000
   },
   "100251": {
-    "effect": "Chase after an unseen friend when in midpack in the second half of the race, moderately increasing velocity steadily and very slightly intimidating runners ahead.",
+    "effect": "When positioned midpack in the second half of the race, moderately increase velocity steadily to chase Cafe's friend, very slightly intimidating runners ahead.",
     "condition": "distance_rate>=50&order_rate>=40&order_rate<=70",
     "durationMs": 60000
   },
   "100261": {
-    "effect": "Increase velocity when positioned toward the front after making it to the final straight without faltering.",
-    "condition": "is_badstart==0&order<=3&is_last_straight==1&order_rate_in20_continue==1",
+    "effect": "If the user didn't have a late start, increase velocity when toward the front on the final straight. If the user had kept position toward the front, greatly increase velocity instead.",
+    "condition": "is_badstart==0&order<=3&is_finalcorner==1&corner==0&order_rate_in20_continue==1",
     "durationMs": 50000
   },
   "100271": {
@@ -239,16 +240,17 @@
   },
   "100281": {
     "effect": "Kick forward hard with renewed vigor when starting to get tired while well-positioned halfway through the race.",
-    "condition": "distance_rate>=45&distance_rate<=60&order>=2&order_rate<=50&is_overtake==1&distance_type==1",
+    "condition": "distance_rate>=45&distance_rate<=60&order>=3&order_rate<=50&hp_per<=70",
     "durationMs": 50000
   },
   "100291": {
+    "effect": "With 300m or less remaining, increase velocity when leading or positioned toward the front close to the lead runner.",
     "condition": "distance_diff_top<=5&remain_distance<=300&order_rate<=40",
     "durationMs": 50000
   },
   "100301": {
-    "effect": "Increase velocity with strong willpower on the final straight after passing another runner in the front part of the pack on the final corner or later.",
-    "condition": "is_last_straight==1",
+    "effect": "When the skill user has passed another runner late-race and has reached the front part of the pack, draw on deep resolve to increase velocity on the final straight.",
+    "condition": "is_finalcorner==1&corner==0",
     "durationMs": 50000
   },
   "100311": {
@@ -263,7 +265,7 @@
   },
   "100331": {
     "effect": "Increase velocity with guidance from the stars when far from the lead on the final straight. If positioned around the very back, greatly increase velocity instead.",
-    "condition": "is_last_straight==1&distance_diff_top>=5&order_rate<80",
+    "condition": "is_finalcorner==1&corner==0&distance_diff_top>=5&order_rate<80",
     "durationMs": 50000
   },
   "100341": {
@@ -273,32 +275,32 @@
   },
   "100351": {
     "effect": "Increase velocity with winning ambition when positioned toward the front on the final straight after engaging in a challenge on the final corner or later.",
-    "condition": "is_last_straight==1&order<=5",
+    "condition": "is_finalcorner==1&corner==0&order<=5",
     "durationMs": 50000
   },
   "100361": {
     "effect": "When near the inner rail midpack on the final corner or later, calculate the path to victory, increasing velocity and ability to navigate smoothly on the final straight.",
-    "condition": "is_last_straight==1",
+    "condition": "is_finalcorner==1&corner==0",
     "durationMs": 50000
   },
   "100371": {
-    "effect": "Increase velocity in a dash for the lead after running calmly and according to plan up until the final straight.",
-    "condition": "temptation_count==0&order>=3&is_last_straight==1&order_rate_in80_continue==1&order_rate_out40_continue==1",
+    "effect": "Increase velocity when 3rd or worse on the final straight after racing calmly. If the user has maintained position in midpack, greatly increase velocity instead.",
+    "condition": "temptation_count==0&order>=3&is_finalcorner==1&corner==0&order_rate_in80_continue==1&order_rate_out40_continue==1",
     "durationMs": 50000
   },
   "100381": {
     "effect": "Gain momentum and begin to advance when passing another runner while well-positioned around halfway through the race.",
-    "condition": "distance_rate>=50&distance_rate<=65&order>=2&order_rate<=50&change_order_onetime<0",
+    "condition": "distance_rate>=50&distance_rate<=65&order>=2&order_rate<=40&change_order_onetime<0",
     "durationMs": 50000
   },
   "100391": {
     "effect": "Increase velocity with pretty princess power when engaged in a challenge on the final straight.",
-    "condition": "is_last_straight==1&blocked_side_continuetime>=2",
+    "condition": "is_finalcorner==1&corner==0&blocked_side_continuetime>=2",
     "durationMs": 50000
   },
   "100401": {
-    "effect": "Moderately increase acceleration steadily with a wink when starting to make a move from midpack in the second half of the race.",
-    "condition": "distance_rate>=50&order_rate>=40&order_rate<=80&is_overtake==1",
+    "effect": "Moderately increase acceleration continuously with a captivating performance when starting to make a move from midpack in the second half of the race.",
+    "condition": "distance_rate>=50&order_rate>=40&order_rate<=70&is_overtake==1",
     "durationMs": 60000
   },
   "100411": {
@@ -307,10 +309,12 @@
     "durationMs": 50000
   },
   "100421": {
+    "effect": "Increase velocity when positioned 2nd or later within 4 lengths of the lead with 200m remaining. If within 2 lengths, increase velocity greatly instead.",
     "condition": "remain_distance<=201&remain_distance>=199&distance_diff_top<=5&order>=2",
     "durationMs": 50000
   },
   "100431": {
+    "effect": "Moderately increase velocity when dueling. If it's a dirt race, chomp on fiercely to also increase acceleration.",
     "condition": "compete_fight_count>0&ground_type==2",
     "durationMs": 50000
   },
@@ -329,15 +333,17 @@
     "durationMs": 50000
   },
   "100471": {
+    "effect": "Increase velocity when positioned toward the front late-race with 400m remaining. Increase velocity greatly instead if it's a G1 or similarly major race and the skill user is favored.",
     "condition": "phase>=2&remain_distance<=401&remain_distance>=399&order_rate<=40&grade==100&popularity<=3",
     "durationMs": 50000
   },
   "100481": {
-    "effect": "Get hyped and increase velocity when pressured by or passing another runner while well-positioned on the final straight.",
-    "condition": "is_last_straight==1&order_rate<=40&overtake_target_time>=1@is_last_straight==1&order_rate<=40&is_overtake==1",
+    "effect": "Get pumped and increase velocity when pressured or trying to pass another runner toward the front on the final straight.",
+    "condition": "is_finalcorner==1&corner==0&order_rate<=40&overtake_target_time>=1@is_finalcorner==1&corner==0&order_rate<=40&is_overtake==1",
     "durationMs": 50000
   },
   "100491": {
+    "effect": "Increase velocity when well-positioned with 400m or less remaining after trying to pass another runner on the final corner or later. If unfavored, greatly increase velocity instead.",
     "condition": "remain_distance<=400&order_rate>=30&order_rate<=50&popularity>=4",
     "durationMs": 50000
   },
@@ -356,6 +362,7 @@
     "condition": "is_finalcorner==1&corner!=0&order_rate>50&near_count>=1"
   },
   "100531": {
+    "effect": "Very slightly increase acceleration for a brief duration when closing in from the back on the final corner or later late-race. Effect and duration increase when passing another runner (up to 3 times).",
     "condition": "phase>=2&order_rate>=50&is_finalcorner==1&bashin_diff_infront<=1",
     "durationMs": 20000
   },
@@ -373,11 +380,12 @@
     "durationMs": 50000
   },
   "100571": {
+    "effect": "Moderately increase velocity continuously when toward the back sometime upon approaching late-race. Effect increases if far from the lead and the race is medium or long.",
     "condition": "distance_type==3&phase_laterhalf_random==1&order_rate>50@distance_type==4&phase_laterhalf_random==1&order_rate>50",
     "durationMs": 60000
   },
   "100581": {
-    "effect": "Aim for the front with unwavering determination when passing another runner from midpack or further back on a corner late-race.",
+    "effect": "Aim for the front with unwavering determination when passing another runner late-race.",
     "condition": "phase>=2&change_order_onetime<0",
     "durationMs": 50000
   },
@@ -411,10 +419,12 @@
     "durationMs": 60000
   },
   "100651": {
+    "effect": "Moderately crank the velocity when vibing toward the front sometime upon approaching late-race. If it's like a sprint or mile race or smth, moderately crank the velocity CONTINUOUSLY!",
     "condition": "distance_type==1&phase_laterhalf_random==1&order_rate<=50@distance_type==2&phase_laterhalf_random==1&order_rate<=50",
     "durationMs": 60000
   },
   "100661": {
+    "effect": "Slightly increase velocity continuously for an extremely long duration when leading by a fair margin halfway through mid-race, but very slightly lose steam at the end of late-race.",
     "condition": "distance_rate>=34&distance_rate<=36&order==1&bashin_diff_behind>=1",
     "durationMs": 130000
   },
@@ -439,7 +449,7 @@
   },
   "100711": {
     "effect": "Seize the moment when close to the runner behind on the final straight, slightly consuming endurance to greatly increase velocity for a moderate duration.",
-    "condition": "is_last_straight==1&bashin_diff_behind<=1",
+    "condition": "is_finalcorner==1&corner==0&bashin_diff_behind<=1",
     "durationMs": 40000
   },
   "100721": {
@@ -465,6 +475,7 @@
     "durationMs": 50000
   },
   "100781": {
+    "effect": "Very slightly increase acceleration continuously for a long duration when toward the front on the latter half of the final corner after biding time in the race's first half. Effect increases if 2nd.",
     "condition": "is_finalcorner_laterhalf==1&distance_diff_rate<=50&order==2",
     "durationMs": 80000
   },
@@ -485,6 +496,7 @@
     "durationMs": 50000
   },
   "100831": {
+    "effect": "Increase velocity when positioned midpack on a straight around halfway through the race or later. If it's downhill, increase velocity continuously.",
     "condition": "distance_rate>=40&corner==0&slope==2&order_rate>=40&order_rate<=80",
     "durationMs": 60000
   },
@@ -493,6 +505,7 @@
     "durationMs": 50000
   },
   "100851": {
+    "effect": "If the skill user ran calmly, moderately surge ahead and very slightly intimidate the first 4 runners when positioned toward the back at the start of late-race.",
     "condition": "distance_rate>=66&distance_rate<=68&order_rate>=60&order_rate<=90&temptation_count==0",
     "durationMs": 50000
   },
@@ -501,6 +514,7 @@
     "durationMs": 50000
   },
   "100871": {
+    "effect": "Increase ability to break out of the pack with a strong desire to linger in fans' hearts when pressured toward the front with 400m or less remaining.",
     "condition": "remain_distance<=400&order<=2&overtake_target_time>=1",
     "durationMs": 50000
   },
@@ -544,14 +558,17 @@
     "durationMs": 40000
   },
   "100981": {
+    "effect": "Moderately increase velocity sometime upon approaching late-race, then increase velocity and acceleration based on how many passive skills the skill user has in effect.",
     "condition": "phase_laterhalf_random==1",
     "durationMs": 50000
   },
   "100991": {
+    "effect": "Slightly increase acceleration when well-positioned in the last spurt after engaging in a challenge on a mid-race corner in a dirt race. Effect increases if still going strong.",
     "condition": "is_lastspurt==1&order_rate<=40&order_rate>=30&ground_type==2&lastspurt==2",
     "durationMs": 40000
   },
   "101001": {
+    "effect": "Moderately increase velocity when positioned toward the front with 300m remaining. If it's a dirt race and the skill user is close to the lead, also moderately surge ahead.",
     "condition": "remain_distance>=299&remain_distance<=301&order_rate>=20&order_rate<=40&distance_diff_top<=5&ground_type==2",
     "durationMs": 50000
   },
@@ -684,8 +701,7 @@
   },
   "110011": {
     "effect": "Recover endurance by relaxing after activating 2 skills when positioned midpack mid-race.",
-    "condition": "phase==1&order>=2&order_rate<=80&activate_count_middle>=2",
-    "durationMs": 50000
+    "condition": "phase==1&order>=2&order_rate<=70&activate_count_middle>=2"
   },
   "110021": {
     "condition": "distance_rate>=66&distance_rate<=68&corner==3&order==1",
@@ -693,7 +709,7 @@
   },
   "110031": {
     "effect": "Greatly increase velocity with an indomitable fighting spirit on the final straight after being on the heels of another runner toward the front on the final corner or later.",
-    "condition": "is_last_straight==1",
+    "condition": "is_finalcorner==1&corner==0",
     "durationMs": 50000
   },
   "110041": {
@@ -712,14 +728,17 @@
     "durationMs": 50000
   },
   "110071": {
+    "effect": "Slightly increase velocity sometime in the second half of the race. If you've got any cool rare skills lying around, go ahead and activate 2 regardless of their conditions—it's on the house.",
     "condition": "distance_rate_after_random==50",
     "durationMs": 50000
   },
   "110081": {
+    "effect": "If positioned midpack on a downhill mid-race or later, increase velocity for a moderate duration after the downhill. If it's at Tokyo Racecourse, also kick into high gear.",
     "condition": "slope==0@slope==1",
     "durationMs": 50000
   },
   "110091": {
+    "effect": "Moderately increase velocity continuously when toward the front on a straight in the second half of the race. Effect increases if leading and close to the runner behind.",
     "condition": "distance_rate>=50&corner==0&order==1&bashin_diff_behind<=1",
     "durationMs": 60000
   },
@@ -737,7 +756,7 @@
     "durationMs": 40000
   },
   "110131": {
-    "effect": "Increase velocity continuously when pressured by another runner and running out of energy toward the front on the final corner or later.",
+    "effect": "Increase velocity continuously when pressured toward the front late-race on the final corner or later.",
     "condition": "phase>=2&is_finalcorner==1&order<=4&overtake_target_time>=1",
     "durationMs": 60000
   },
@@ -747,16 +766,17 @@
     "durationMs": 40000
   },
   "110151": {
-    "effect": "Increase velocity for a moderate duration when in the front part of the pack with 400m remaining. If at least 7 skills have been activated, greatly increase velocity for a moderate duration instead.",
+    "effect": "Increase velocity when positioned in the front part of the pack with 400m remaining. If the skill user has activated at least 7 skills, increase velocity greatly instead.",
     "condition": "remain_distance<=401&remain_distance>=399&order_rate<=40&activate_count_all>=7",
     "durationMs": 50000
   },
   "110161": {
+    "effect": "Increase velocity when in the front part of the pack on the latter half of the final corner late-race. If the race is long and the user engaged in a challenge mid-race, massively increase instead.",
     "condition": "distance_type==4&phase>=2&is_finalcorner_laterhalf==1&order_rate<=40",
     "durationMs": 50000
   },
   "110171": {
-    "effect": "Increase velocity with a blazing spirit when pressured by another runner in the front part of the pack on the final corner or later.",
+    "effect": "Burning spirit increases velocity continuously on the last corner and later when pressured while in the front of the pack late-race.",
     "condition": "is_finalcorner==1",
     "durationMs": 60000
   },
@@ -766,15 +786,17 @@
     "durationMs": 50000
   },
   "110191": {
+    "effect": "Simp hard and increase velocity when positioned midpack or further back on a mid-race corner and there are at least 3 beautiful radiant Umamusume nearby.",
     "condition": "near_count>=3&phase==1&corner!=0&order_rate>=40",
     "durationMs": 50000
   },
   "110201": {
-    "effect": "If positioned toward the front on a straight late-race, increase velocity with high spirits. If the straight is on the backstretch, also increase acceleration very slightly.",
+    "effect": "High spirits increase velocity when positioned toward the front on a late-race straight. If it's the backstretch, also slightly increase acceleration.",
     "condition": "phase>=2&corner==0&order<=2&straight_front_type==2",
     "durationMs": 50000
   },
   "110211": {
+    "effect": "Moderately increase velocity continuously when the skill user activates 2 skills mid-race. Increase this skill's effectiveness if the user activates another skill while it's active (up to 2 times).",
     "condition": "activate_count_middle>=2",
     "durationMs": 60000
   },
@@ -789,7 +811,7 @@
     "durationMs": 50000
   },
   "110241": {
-    "effect": "Increase velocity when passing another runner toward the front on the final corner. If passing toward the back, increase acceleration instead.",
+    "effect": "Increase velocity when passing another runner toward the front on the final corner or later. If passing toward the back, increase acceleration instead.",
     "condition": "is_finalcorner==1&order_rate<=40&change_order_onetime<0",
     "durationMs": 50000
   },
@@ -803,6 +825,7 @@
     "durationMs": 50000
   },
   "110271": {
+    "effect": "Increase velocity for a moderate duration when 2nd or worse and within 4 lengths of the lead on a downhill just before late-race. If the race is medium, also very slightly increase acceleration.",
     "condition": "distance_rate>=60&slope==2&phase==1&order>=2&distance_diff_top<=10&distance_type==3",
     "durationMs": 40000
   },
@@ -815,11 +838,12 @@
     "durationMs": 40000
   },
   "110301": {
-    "effect": "Suck endurance from runners ahead when well-positioned and pressured by another runner mid-race.",
+    "effect": "Drain endurance from runners in front and moderately increase velocity when well-positioned mid-race.",
     "condition": "phase==1&order>=2&order_rate<=50",
     "durationMs": 50000
   },
   "110311": {
+    "effect": "Moderately increase velocity continuously when positioned toward the front in the early part of mid-race. Oh, and have a dollop of moderate endurance recovery too!",
     "condition": "phase_firsthalf_random==1&order_rate<=30",
     "durationMs": 60000
   },
@@ -832,11 +856,13 @@
     "durationMs": 40000
   },
   "110341": {
+    "effect": "Increase velocity on the final straight after pressuring a runner toward the back on a corner late-race. Effect increases for each time the user passed a runner on a corner late-race.",
     "condition": "is_last_straight_onetime==1",
     "durationMs": 50000
   },
   "110351": {
-    "condition": "is_lastspurt==1&is_last_straight==1&order_rate>=40",
+    "effect": "Moderately increase velocity steadily when in midpack or further back on the final straight in the last spurt. Effect increases when activating a skill (up to 3 times).",
+    "condition": "is_lastspurt==1&is_finalcorner==1&corner==0&order_rate>=40",
     "durationMs": 60000
   },
   "110361": {
@@ -844,8 +870,8 @@
     "durationMs": 50000
   },
   "110371": {
-    "effect": "Increase velocity continuously with a patissiere's pride on the final straight after passing another runner 3 times on the final corner or later.",
-    "condition": "change_order_up_finalcorner_after>=2&is_last_straight==1",
+    "effect": "Draw extra strength from pride, increasing velocity continuously on the final straight if the skill user passed another runner at least 2 times on the final corner or later.",
+    "condition": "change_order_up_finalcorner_after>=2&is_finalcorner==1&corner==0",
     "durationMs": 60000
   },
   "110381": {
@@ -876,10 +902,11 @@
   },
   "110451": {
     "effect": "Increase ability to break out of the pack when well-positioned and close to the runner ahead on the final straight.",
-    "condition": "is_last_straight==1&order<=4&bashin_diff_infront<=1",
+    "condition": "is_finalcorner==1&corner==0&order<=4&bashin_diff_infront<=1",
     "durationMs": 50000
   },
   "110461": {
+    "effect": "Moderately increase velocity steadily when positioned toward the lead around halfway through the race. Also moderately recover endurance if it's a dirt race.",
     "condition": "distance_rate>=40&distance_rate<=50&distance_diff_rate<=10&ground_type==2",
     "durationMs": 60000
   },
@@ -896,6 +923,7 @@
     "durationMs": 12000
   },
   "110501": {
+    "effect": "Aim higher, increasing velocity from midpack upon approaching the final straight late-race.",
     "condition": "phase>=2&is_finalcorner_laterhalf==1&order_rate<=75&order_rate>=40",
     "durationMs": 50000
   },
@@ -926,6 +954,7 @@
     "durationMs": 50000
   },
   "110581": {
+    "effect": "Increase velocity and very slightly intimidate up to 2 runners ahead and up to 2 runners behind when positioned toward the front upon entering the final straight.",
     "condition": "is_last_straight_onetime==1&order_rate<=40",
     "durationMs": 50000
   },
@@ -936,12 +965,12 @@
   },
   "110601": {
     "effect": "If the user passes another runner on the final corner or later, increase velocity from the midpack onward on the final straight. If the user isn't one of the top favorites, muster resolve to keep steadily increasing velocity.",
-    "condition": "is_last_straight==1&order_rate>=40&order_rate<=70&popularity>=4",
+    "condition": "is_finalcorner==1&corner==0&order_rate>=40&order_rate<=70&popularity>=4",
     "durationMs": 60000
   },
   "110611": {
     "effect": "If the user stays toward the very back during the first half of the race without being rushed, unleash fighting spirit to increase acceleration on the final straight.",
-    "condition": "is_last_straight==1",
+    "condition": "is_finalcorner==1&corner==0",
     "durationMs": 40000
   },
   "110621": {
@@ -961,14 +990,17 @@
     "durationMs": 50000
   },
   "110671": {
+    "effect": "Shine brilliantly, increasing velocity and moderately recovering endurance when positioned midpack around halfway through the race.",
     "condition": "distance_rate>=40&distance_rate<=50&order_rate>=40&order_rate<=80",
     "durationMs": 50000
   },
   "110681": {
+    "effect": "Surge ahead for a moderate duration and very slightly increase acceleration when positioned toward the front on a late-race corner far from the finish.",
     "condition": "phase>=2&corner!=0&remain_distance>=600&order<=3",
     "durationMs": 40000
   },
   "110691": {
+    "effect": "If the skill user engaged in a challenge mid-race, her determination to realize her dreams increases acceleration continuously when well-positioned with 650m remaining.",
     "condition": "remain_distance<=651&remain_distance>=649&order_rate<=40&order_rate>=30",
     "durationMs": 50000
   },
@@ -977,7 +1009,8 @@
     "durationMs": 70000
   },
   "110711": {
-    "condition": "phase>=2&is_last_straight==1&order_rate>=20&order_rate<=40&bashin_diff_behind<=1",
+    "effect": "Expend endurance to increase velocity and slightly surge ahead when well-positioned on the final straight late-race with another runner close behind.",
+    "condition": "phase>=2&is_finalcorner==1&corner==0&order_rate>=20&order_rate<=40&bashin_diff_behind<=1",
     "durationMs": 50000
   },
   "110721": {
@@ -1137,6 +1170,7 @@
     "durationMs": 50000
   },
   "120131": {
+    "effect": "When positioned in the front part of the pack in the second half of the race, start a long spurt based on remaining endurance, slightly increasing velocity continuously.",
     "condition": "distance_rate>=50&order_rate<=40",
     "durationMs": 50000
   },
@@ -1291,7 +1325,7 @@
     "condition": "track_id==10008"
   },
   "200064": {
-    "effect": "Increase performance at Kyoto Racecourse, boosting Stamina and Wit.",
+    "effect": "Increase performance at Kyoto Racecourse, increasing Stamina, Wit, and Speed.",
     "condition": "track_id==10008"
   },
   "200071": {
@@ -1619,15 +1653,15 @@
   },
   "200351": {
     "effect": "Recover endurance on a corner with efficient turning.",
-    "condition": "phase==1&corner!=0"
+    "condition": "corner_random==1@corner_random==2@corner_random==3@corner_random==4"
   },
   "200352": {
     "effect": "Slightly recover endurance on a corner with efficient turning.",
-    "condition": "phase==1&corner!=0"
+    "condition": "corner_random==1@corner_random==2@corner_random==3@corner_random==4"
   },
   "200353": {
     "effect": "Moderately lose endurance on a corner with inefficient turning.",
-    "condition": "phase==1&corner!=0"
+    "condition": "corner_random==1@corner_random==2@corner_random==3@corner_random==4"
   },
   "200361": {
     "effect": "Increase velocity on a straight.",
@@ -1640,7 +1674,7 @@
     "durationMs": 30000
   },
   "200371": {
-    "effect": "Increase acceleration on a straight.",
+    "effect": "Increase acceleration and slightly increase velocity on a straight.",
     "condition": "straight_random==1",
     "durationMs": 30000
   },
@@ -1650,11 +1684,11 @@
     "durationMs": 30000
   },
   "200381": {
-    "effect": "Recover endurance on a straight.",
+    "effect": "Recover endurance on a mid-race straight.",
     "condition": "phase==1&corner==0"
   },
   "200382": {
-    "effect": "Slightly recover endurance on a straight.",
+    "effect": "Slightly recover endurance on a mid-race straight.",
     "condition": "phase==1&corner==0"
   },
   "200391": {
@@ -1688,12 +1722,12 @@
     "condition": "always==1"
   },
   "200441": {
-    "effect": "Recover endurance when the way ahead is jammed early-race or mid-race.",
+    "effect": "When the way ahead is jammed early or mid-race, draw on firm willpower to recover endurance and increase navigation.",
     "condition": "phase<=1&accumulatetime>=5&blocked_front_continuetime>=1",
     "durationMs": 20000
   },
   "200442": {
-    "effect": "Slightly recover endurance when the way ahead is jammed early-race or mid-race.",
+    "effect": "When the way ahead is jammed early or mid-race, lay low to slightly recover endurance and slightly increase navigation.",
     "condition": "phase<=1&accumulatetime>=5&blocked_front_continuetime>=1",
     "durationMs": 20000
   },
@@ -1769,12 +1803,12 @@
   },
   "200531": {
     "effect": "Increase ability to go to the front early-race. (Front Runner)",
-    "condition": "running_style==1&always==1",
+    "condition": "running_style==1&phase==0",
     "durationMs": 12000
   },
   "200532": {
     "effect": "Slightly increase ability to go to the front early-race. (Front Runner)",
-    "condition": "running_style==1&always==1",
+    "condition": "running_style==1&phase==0",
     "durationMs": 12000
   },
   "200541": {
@@ -1824,22 +1858,22 @@
     "durationMs": 18000
   },
   "200591": {
-    "effect": "Increase velocity mid-race. (Late Surger)",
+    "effect": "Increase velocity when positioned midpack or further back mid-race. (Late Surger)",
     "condition": "running_style==3&phase_random==1&order_rate>=40",
     "durationMs": 24000
   },
   "200592": {
-    "effect": "Slightly increase velocity mid-race. (Late Surger)",
+    "effect": "Slightly increase velocity when positioned midpack or further back mid-race. (Late Surger)",
     "condition": "running_style==3&phase_random==1&order_rate>=40",
     "durationMs": 24000
   },
   "200601": {
-    "effect": "Increase acceleration late-race. (Late Surger)",
+    "effect": "Increase acceleration when positioned midpack or further back in the early part of late-race. (Late Surger)",
     "condition": "running_style==3&phase_firsthalf_random==2&order_rate>=40",
     "durationMs": 18000
   },
   "200602": {
-    "effect": "Slightly increase acceleration late-race. (Late Surger)",
+    "effect": "Slightly increase acceleration when positioned midpack or further back in the early part of late-race. (Late Surger)",
     "condition": "running_style==3&phase_firsthalf_random==2&order_rate>=40",
     "durationMs": 18000
   },
@@ -1862,12 +1896,12 @@
     "condition": "running_style==4&phase_random==1&distance_diff_rate>=75"
   },
   "200631": {
-    "effect": "Move up in preparation to close the gap when positioned toward the back late-race. (End Closer)",
+    "effect": "Increase velocity during the last spurt when positioned toward the back late-race. (End Closer)",
     "condition": "running_style==4&phase_firsthalf_random==3&is_lastspurt==1",
     "durationMs": 30000
   },
   "200632": {
-    "effect": "Slightly move up in preparation to close the gap when positioned toward the back late-race. (End Closer)",
+    "effect": "Slightly increase velocity during the last spurt when positioned toward the back late-race. (End Closer)",
     "condition": "running_style==4&phase_firsthalf_random==3&is_lastspurt==1",
     "durationMs": 30000
   },
@@ -1882,12 +1916,12 @@
     "durationMs": 9000
   },
   "200651": {
-    "effect": "Increase acceleration on a straight. (Sprint)",
+    "effect": "Increase acceleration late-race. (Sprint)",
     "condition": "distance_type==1&phase_random==2",
     "durationMs": 30000
   },
   "200652": {
-    "effect": "Slightly increase acceleration on a straight. (Sprint)",
+    "effect": "Slightly increase acceleration late-race. (Sprint)",
     "condition": "distance_type==1&phase_random==2",
     "durationMs": 30000
   },
@@ -1907,12 +1941,12 @@
     "durationMs": 30000
   },
   "200681": {
-    "effect": "Widen the margin when positioned toward the front early-race. (Mile)",
+    "effect": "Widen the margin when positioned toward the front upon approaching mid-race. (Mile)",
     "condition": "distance_type==2&phase_laterhalf_random==0&order_rate<=50",
     "durationMs": 30000
   },
   "200682": {
-    "effect": "Slightly widen the margin when positioned toward the front early-race. (Mile)",
+    "effect": "Slightly widen the margin when positioned toward the front upon approaching mid-race. (Mile)",
     "condition": "distance_type==2&phase_laterhalf_random==0&order_rate<=50",
     "durationMs": 30000
   },
@@ -1955,21 +1989,21 @@
     "durationMs": 24000
   },
   "200731": {
-    "effect": "Increase ability to fight back when passed by another runner on the final corner. (Medium)",
+    "effect": "Increase velocity and very slightly increase acceleration when pressured on the final corner or later. (Medium)",
     "condition": "distance_type==3&is_finalcorner==1&overtake_target_time>=2",
     "durationMs": 30000
   },
   "200732": {
-    "effect": "Slightly increase ability to fight back when passed by another runner on the final corner. (Medium)",
+    "effect": "Slightly increase velocity and very minimally increase acceleration when pressured on the final corner or later. (Medium)",
     "condition": "distance_type==3&is_finalcorner==1&overtake_target_time>=2",
     "durationMs": 30000
   },
   "200741": {
-    "effect": "Decrease fatigue by taking a breather upon entering a straight. (Long)",
+    "effect": "Take a breather and decrease fatigue mid-race. (Long)",
     "condition": "distance_type==4&phase_random==1"
   },
   "200742": {
-    "effect": "Slightly decrease fatigue by taking a breather upon entering a straight. (Long)",
+    "effect": "Take a breather and slightly decrease fatigue mid-race. (Long)",
     "condition": "distance_type==4&phase_random==1"
   },
   "200751": {
@@ -1983,7 +2017,7 @@
     "durationMs": 30000
   },
   "200761": {
-    "effect": "Regain the energy to run when close to exhausting strength. (Long)",
+    "effect": "When endurance is running low, rekindle determination and increase velocity. (Long)",
     "condition": "distance_type==4&hp_per<=30",
     "durationMs": 18000
   },
@@ -2094,6 +2128,7 @@
     "durationMs": 30000
   },
   "200963": {
+    "effect": "Increase velocity on a straight. (Sprint)",
     "condition": "distance_type==1&straight_random==1",
     "durationMs": 30000
   },
@@ -2200,12 +2235,12 @@
     "durationMs": 24000
   },
   "201061": {
-    "effect": "Increase acceleration when passing another runner mid-race. (Mile)",
+    "effect": "Increase acceleration when passing another runner in the second half of the race. (Mile)",
     "condition": "distance_type==2&distance_rate>=50&change_order_onetime<0",
     "durationMs": 30000
   },
   "201062": {
-    "effect": "Slightly increase acceleration when passing another runner mid-race. (Mile)",
+    "effect": "Slightly increase acceleration when passing another runner in the second half of the race. (Mile)",
     "condition": "distance_type==2&distance_rate>=50&change_order_onetime<0",
     "durationMs": 30000
   },
@@ -2280,12 +2315,12 @@
     "durationMs": 30000
   },
   "201131": {
-    "effect": "Avoid becoming surrounded for a medium duration when positioned toward the back mid-race. (Medium)",
+    "effect": "Avoid becoming surrounded for a medium duration mid-race. (Medium)",
     "condition": "distance_type==3&phase_random==1",
     "durationMs": 40000
   },
   "201132": {
-    "effect": "Moderately avoid becoming surrounded for a medium duration when positioned toward the back mid-race. (Medium)",
+    "effect": "Moderately avoid becoming surrounded for a medium duration mid-race. (Medium)",
     "condition": "distance_type==3&phase_random==1",
     "durationMs": 40000
   },
@@ -2363,12 +2398,12 @@
     "condition": "distance_type==4&is_overtake==1&accumulatetime>=5"
   },
   "201211": {
-    "effect": "Increase velocity when passing another runner late-race. (Long)",
+    "effect": "Increase velocity and very slightly increase acceleration after passing another runner late-race. (Long)",
     "condition": "distance_type==4&phase==2&change_order_onetime<0",
     "durationMs": 30000
   },
   "201212": {
-    "effect": "Slightly increase velocity when passing another runner late-race. (Long)",
+    "effect": "Slightly increase velocity and very minimally increase acceleration after passing another runner late-race. (Long)",
     "condition": "distance_type==4&phase==2&change_order_onetime<0",
     "durationMs": 30000
   },
@@ -2415,6 +2450,7 @@
     "durationMs": 30000
   },
   "201253": {
+    "effect": "Increase velocity on a corner. (Front Runner)",
     "condition": "running_style==1&all_corner_random==1",
     "durationMs": 30000
   },
@@ -2447,12 +2483,12 @@
     "condition": "running_style==1&slope==1&accumulatetime>=10"
   },
   "201291": {
-    "effect": "Increase acceleration when not in the lead mid-race. (Front Runner)",
+    "effect": "Moderately expend endurance to increase acceleration late-race. (Front Runner)",
     "condition": "running_style==1&phase_random==2",
     "durationMs": 30000
   },
   "201292": {
-    "effect": "Slightly increase acceleration when not in the lead mid-race. (Front Runner)",
+    "effect": "Moderately expend endurance to slightly increase acceleration late-race. (Front Runner)",
     "condition": "running_style==1&phase_random==2",
     "durationMs": 30000
   },
@@ -2548,6 +2584,7 @@
     "durationMs": 30000
   },
   "201383": {
+    "effect": "Increase velocity on a straight. (Late Surger)",
     "condition": "running_style==3&straight_random==1",
     "durationMs": 30000
   },
@@ -2562,6 +2599,7 @@
     "durationMs": 30000
   },
   "201393": {
+    "effect": "Increase velocity on a corner. (Late Surger)",
     "condition": "running_style==3&all_corner_random==1",
     "durationMs": 30000
   },
@@ -2586,11 +2624,11 @@
     "durationMs": 24000
   },
   "201421": {
-    "effect": "Recover endurance late-race. (Late Surger)",
+    "effect": "Recover endurance when positioned midpack or further back mid-race. (Late Surger)",
     "condition": "running_style==3&phase_random==1&order_rate>=40"
   },
   "201422": {
-    "effect": "Slightly recover endurance late-race. (Late Surger)",
+    "effect": "Slightly recover endurance when positioned midpack or further back mid-race. (Late Surger)",
     "condition": "running_style==3&phase_random==1&order_rate>=40"
   },
   "201431": {
@@ -2659,11 +2697,11 @@
     "condition": "running_style==4&slope==2&accumulatetime>=10"
   },
   "201491": {
-    "effect": "Regain composure by calming down when the way ahead is jammed. (End Closer)",
+    "effect": "Relax and recover endurance when following directly behind a runner. (End Closer)",
     "condition": "running_style==4&infront_near_lane_time>=1&accumulatetime>=10"
   },
   "201492": {
-    "effect": "Slightly regain composure by calming down when the way ahead is jammed. (End Closer)",
+    "effect": "Relax and slightly recover endurance when following directly behind a runner. (End Closer)",
     "condition": "running_style==4&infront_near_lane_time>=1&accumulatetime>=10"
   },
   "201501": {
@@ -2789,6 +2827,7 @@
     "durationMs": 30000
   },
   "201652": {
+    "effect": "Reduce wind resistance when following directly behind a runner.",
     "condition": "infront_near_lane_time>=3&accumulatetime>=10",
     "durationMs": 30000
   },
@@ -2823,21 +2862,21 @@
     "durationMs": 30000
   },
   "201691": {
-    "effect": "Recover endurance when positioned toward the back upon approaching mid-race. (Late Surger)",
+    "effect": "Recover endurance when positioned midpack or further back upon approaching mid-race. (Late Surger)",
     "condition": "running_style==3&phase_laterhalf_random==0&order_rate>=40"
   },
   "201692": {
-    "effect": "Slightly recover endurance when positioned toward the back upon approaching mid-race. (Late Surger)",
+    "effect": "Slightly recover endurance when positioned midpack or further back upon approaching mid-race. (Late Surger)",
     "condition": "running_style==3&phase_laterhalf_random==0&order_rate>=40"
   },
   "201701": {
     "effect": "Increase velocity when well-positioned on a straight in the last spurt. (Medium)",
-    "condition": "distance_type==3&is_last_straight==1&order_rate>=20&order_rate<=60&phase>=2",
+    "condition": "distance_type==3&is_lastspurt==1&corner==0&order_rate>=20&order_rate<=60",
     "durationMs": 30000
   },
   "201702": {
     "effect": "Slightly increase velocity when well-positioned on a straight in the last spurt. (Medium)",
-    "condition": "distance_type==3&is_last_straight==1&order_rate>=20&order_rate<=60&phase>=2",
+    "condition": "distance_type==3&is_lastspurt==1&corner==0&order_rate>=20&order_rate<=60",
     "durationMs": 30000
   },
   "201801": {
@@ -2845,12 +2884,12 @@
     "condition": "ground_condition==1"
   },
   "201901": {
-    "effect": "Increase acceleration when positioned toward the front late-race. (Pace Chaser)",
+    "effect": "Increase acceleration when positioned toward the front in the early part of late-race. (Pace Chaser)",
     "condition": "running_style==2&phase_firsthalf_random==2&order_rate<=50",
     "durationMs": 18000
   },
   "201902": {
-    "effect": "Slightly increase acceleration when positioned toward the front late-race. (Pace Chaser)",
+    "effect": "Slightly increase acceleration when positioned toward the front in the early part of late-race. (Pace Chaser)",
     "condition": "running_style==2&phase_firsthalf_random==2&order_rate<=50",
     "durationMs": 18000
   },
@@ -2913,27 +2952,27 @@
     "durationMs": 30000
   },
   "202071": {
-    "effect": "If positioned in the midpack around when the mid-race starts, slightly decrease velocity and greatly recover endurance. (Long)",
+    "effect": "Slightly decrease velocity and greatly recover endurance when positioned midpack in the early part of mid-race. (Long)",
     "condition": "distance_type==4&phase_firsthalf_random==1&order_rate>=40&order_rate<=80",
     "durationMs": 12000
   },
   "202072": {
-    "effect": "If positioned in the midpack around when the mid-race starts, slightly decrease velocity and moderately recover endurance. (Long)",
+    "effect": "Slightly decrease velocity and moderately recover endurance when positioned midpack in the early part of mid-race. (Long)",
     "condition": "distance_type==4&phase_firsthalf_random==1&order_rate>=40&order_rate<=80",
     "durationMs": 12000
   },
   "202081": {
-    "effect": "If positioned toward the back late-race, increase acceleration. (Medium)",
+    "effect": "Increase acceleration when positioned midpack or further back in the early part of late-race. (Medium)",
     "condition": "distance_type==3&phase_firsthalf_random==2&order_rate>=40",
     "durationMs": 18000
   },
   "202082": {
-    "effect": "If positioned toward the back late-race, slightly increase acceleration. (Medium)",
+    "effect": "Slightly increase acceleration when positioned midpack or further back in the early part of late-race. (Medium)",
     "condition": "distance_type==3&phase_firsthalf_random==2&order_rate>=40",
     "durationMs": 18000
   },
   "202091": {
-    "effect": "When engaged in a challenge midpack mid-race, moderately recover endurance and moderately increase velocity. (Medium)",
+    "effect": "Moderately recover endurance and increase velocity when engaging in a challenge midpack mid-race. (Medium)",
     "condition": "distance_type==3&phase==1&order_rate<=80&order_rate>=30&blocked_side_continuetime>=2",
     "durationMs": 24000
   },
@@ -2987,12 +3026,12 @@
     "condition": "always==1"
   },
   "202151": {
-    "effect": "Greatly consume endurance mid-race and greatly increase velocity. (Late Surger)",
+    "effect": "Moderately expend endurance to greatly increase velocity mid-race. (Late Surger)",
     "condition": "running_style==3&phase_random==1",
     "durationMs": 24000
   },
   "202152": {
-    "effect": "Greatly consume endurance mid-race and moderately increase velocity. (Late Surger)",
+    "effect": "Moderately expend endurance to moderately increase velocity mid-race. (Late Surger)",
     "condition": "running_style==3&phase_random==1",
     "durationMs": 24000
   },
@@ -3001,6 +3040,7 @@
     "condition": "always==1"
   },
   "202171": {
+    "effect": "Increase velocity on a downhill.",
     "condition": "down_slope_random==1",
     "durationMs": 24000
   },
@@ -3014,254 +3054,411 @@
     "condition": "always==1"
   },
   "202191": {
+    "effect": "If the skill user began the race without a late start, greatly recover endurance in the early part of mid-race. (Pace, Long)",
     "condition": "is_badstart==0&running_style==2&distance_type==4&phase_firsthalf_random==1"
   },
   "202192": {
+    "effect": "If the skill user began the race without a late start, moderately recover endurance in the early part of mid-race. (Pace, Long)",
     "condition": "is_badstart==0&running_style==2&distance_type==4&phase_firsthalf_random==1"
   },
-  "202202": {
+  "202201": {
+    "effect": "Increase performance at Kawasaki Racecourse.",
     "condition": "track_id==10103"
   },
-  "202212": {
+  "202202": {
+    "effect": "Moderately increase performance at Kawasaki Racecourse.",
+    "condition": "track_id==10103"
+  },
+  "202203": {
+    "effect": "Moderately decrease performance at Kawasaki Racecourse.",
+    "condition": "track_id==10103"
+  },
+  "202211": {
+    "effect": "Increase performance at Funabashi Racecourse.",
     "condition": "track_id==10104"
   },
-  "202222": {
+  "202212": {
+    "effect": "Moderately increase performance at Funabashi Racecourse.",
+    "condition": "track_id==10104"
+  },
+  "202213": {
+    "effect": "Moderately decrease performance at Funabashi Racecourse.",
+    "condition": "track_id==10104"
+  },
+  "202221": {
+    "effect": "Increase performance at Morioka Racecourse.",
     "condition": "track_id==10105"
   },
-  "202232": {
+  "202222": {
+    "effect": "Moderately increase performance at Morioka Racecourse.",
+    "condition": "track_id==10105"
+  },
+  "202223": {
+    "effect": "Moderately decrease performance at Morioka Racecourse.",
+    "condition": "track_id==10105"
+  },
+  "202231": {
+    "effect": "Increase performance at night.",
     "condition": "time==4"
   },
+  "202232": {
+    "effect": "Moderately increase performance at night.",
+    "condition": "time==4"
+  },
+  "202233": {
+    "effect": "Moderately decrease performance at night.",
+    "condition": "time==4"
+  },
+  "202241": {
+    "effect": "Increase performance on tracks with sharp turns.",
+    "condition": "track_id==10001@track_id==10002@track_id==10004@track_id==10010@track_id==10103@track_id==10104"
+  },
   "202242": {
-    "condition": "is_tight_track==1"
+    "effect": "Moderately increase performance on tracks with sharp turns.",
+    "condition": "track_id==10001@track_id==10002@track_id==10004@track_id==10010@track_id==10103@track_id==10104"
+  },
+  "202243": {
+    "effect": "Moderately decrease performance on tracks with sharp turns.",
+    "condition": "track_id==10001@track_id==10002@track_id==10004@track_id==10010@track_id==10103@track_id==10104"
+  },
+  "202251": {
+    "effect": "Increase performance in collaborative graded races.",
+    "condition": "is_dirtgrade==1"
   },
   "202252": {
+    "effect": "Moderately increase performance in collaborative graded races.",
+    "condition": "is_dirtgrade==1"
+  },
+  "202253": {
+    "effect": "Moderately decrease performance in collaborative graded races.",
     "condition": "is_dirtgrade==1"
   },
   "202254": {
     "condition": "is_dirtgrade==1"
   },
   "202261": {
+    "effect": "Increase velocity when positioned toward the front upon approaching late-race. (Dirt)",
     "condition": "ground_type==2&phase_laterhalf_random==1&order_rate<=50",
     "durationMs": 24000
   },
   "202262": {
+    "effect": "Slightly increase velocity when positioned toward the front upon approaching late-race. (Dirt)",
     "condition": "ground_type==2&phase_laterhalf_random==1&order_rate<=50",
     "durationMs": 24000
   },
   "202271": {
+    "effect": "Increase velocity when positioned toward the back mid-race. (Dirt)",
     "condition": "ground_type==2&phase_random==1&order_rate>=50",
     "durationMs": 24000
   },
   "202272": {
+    "effect": "Slightly increase velocity when positioned toward the back mid-race. (Dirt)",
     "condition": "ground_type==2&phase_random==1&order_rate>=50",
     "durationMs": 24000
   },
   "202281": {
+    "effect": "Increase velocity when positioned toward the front in the last spurt. (Dirt)",
     "condition": "ground_type==2&phase_random==3&order_rate<=50&is_lastspurt==1",
     "durationMs": 30000
   },
   "202282": {
+    "effect": "Slightly increase velocity when positioned toward the front in the last spurt. (Dirt)",
     "condition": "ground_type==2&phase_random==3&order_rate<=50&is_lastspurt==1",
     "durationMs": 30000
   },
+  "202291": {
+    "effect": "Increase velocity when positioned toward the back in the early part of mid-race after recovering endurance with a skill. (Dirt)",
+    "condition": "ground_type==2&order_rate>=50&activate_count_heal>=1&distance_rate<=42&phase==1",
+    "durationMs": 18000
+  },
+  "202292": {
+    "effect": "Slightly increase velocity when positioned toward the back in the early part of mid-race after recovering endurance with a skill. (Dirt)",
+    "condition": "ground_type==2&order_rate>=50&activate_count_heal>=1&distance_rate<=42&phase==1",
+    "durationMs": 18000
+  },
   "202301": {
+    "effect": "Increase velocity when following directly behind a runner. (Dirt)",
     "condition": "ground_type==2&accumulatetime>=5&infront_near_lane_time>=3",
     "durationMs": 30000
   },
   "202302": {
+    "effect": "Slightly increase velocity when following directly behind a runner. (Dirt)",
+    "condition": "ground_type==2&accumulatetime>=5&infront_near_lane_time>=3",
+    "durationMs": 30000
+  },
+  "202303": {
+    "effect": "Moderately decrease velocity when following directly behind a runner. (Dirt)",
     "condition": "ground_type==2&accumulatetime>=5&infront_near_lane_time>=3",
     "durationMs": 30000
   },
   "202311": {
+    "effect": "Increase acceleration when positioned toward the front late-race. (Dirt)",
     "condition": "ground_type==2&phase_random==2&order_rate<=50",
     "durationMs": 30000
   },
   "202312": {
+    "effect": "Slightly increase acceleration when positioned toward the front late-race. (Dirt)",
     "condition": "ground_type==2&phase_random==2&order_rate<=50",
     "durationMs": 30000
   },
+  "202321": {
+    "effect": "Increase acceleration when positioned midpack or further back late-race. (Dirt)",
+    "condition": "ground_type==2&phase_random==2&order_rate>=50",
+    "durationMs": 30000
+  },
   "202322": {
+    "effect": "Slightly increase acceleration when positioned midpack or further back late-race. (Dirt)",
     "condition": "ground_type==2&phase_random==2&order_rate>=50",
     "durationMs": 30000
   },
   "202331": {
+    "effect": "Increase Speed when the Power attribute exceeds a certain amount. If Power greatly exceeds that amount, increase Speed greatly instead. (Dirt)",
     "condition": "ground_type==2&base_power>=1200"
   },
   "202332": {
+    "effect": "Slightly increase Speed when the Power attribute exceeds a certain amount. If Power greatly exceeds that amount, increase Speed moderately instead. (Dirt)",
     "condition": "ground_type==2&base_power>=1200"
   },
   "202341": {
+    "effect": "Increase performance on soft and heavy ground, increasing Speed and Power. (Dirt)",
+    "condition": "ground_type==2&ground_condition==3@ground_type==2&ground_condition==4"
+  },
+  "202342": {
+    "effect": "Increase performance on soft and heavy ground, increasing Speed. (Dirt)",
     "condition": "ground_type==2&ground_condition==3@ground_type==2&ground_condition==4"
   },
   "202343": {
+    "effect": "Increase performance on soft and heavy ground, moderately increasing Speed. (Dirt)",
     "condition": "ground_type==2&ground_condition==3@ground_type==2&ground_condition==4"
   },
-  "202352": {
+  "202344": {
+    "effect": "Decrease performance on soft and heavy ground, moderately decreasing Speed. (Dirt)",
+    "condition": "ground_type==2&ground_condition==3@ground_type==2&ground_condition==4"
+  },
+  "202351": {
+    "effect": "Decrease the velocity of a runner directly behind the skill user when leading early-race. (Dirt)",
     "condition": "ground_type==2&accumulatetime>=10&phase==0&order<=1&bashin_diff_behind<=1",
     "durationMs": 30000
   },
+  "202352": {
+    "effect": "Slightly decrease the velocity of a runner directly behind the skill user when leading early-race. (Dirt)",
+    "condition": "ground_type==2&accumulatetime>=10&phase==0&order<=1&bashin_diff_behind<=1",
+    "durationMs": 30000
+  },
+  "202361": {
+    "effect": "Intimidate a runner who used a recovery skill in the second half of the race. (Dirt)",
+    "condition": "ground_type==2&distance_rate>=50&is_other_character_activate_advantage_skill==9",
+    "durationMs": 30000
+  },
   "202362": {
+    "effect": "Slightly intimidate a runner who used a recovery skill in the second half of the race. (Dirt)",
     "condition": "ground_type==2&distance_rate>=50&is_other_character_activate_advantage_skill==9",
     "durationMs": 30000
   },
   "202371": {
+    "effect": "Increase velocity mid-race. (Pace Chaser)",
     "condition": "phase_random==1&running_style==2",
     "durationMs": 24000
   },
   "202372": {
+    "effect": "Slightly increase velocity mid-race. (Pace Chaser)",
     "condition": "phase_random==1&running_style==2",
     "durationMs": 24000
   },
   "202381": {
-    "condition": "phase_random==1&running_style==4&order_rate>=50",
+    "effect": "Increase velocity and increase navigation when positioned around the very back mid-race. (End Closer)",
+    "condition": "phase_random==1&running_style==4&order_rate>=75",
     "durationMs": 24000
   },
   "202382": {
-    "condition": "phase_random==1&running_style==4&order_rate>=50",
+    "effect": "Slightly increase velocity and slightly increase navigation when positioned around the very back mid-race. (End Closer)",
+    "condition": "phase_random==1&running_style==4&order_rate>=75",
     "durationMs": 24000
   },
   "202391": {
+    "effect": "Greatly expend endurance and greatly increase velocity in the early part of mid-race. (Front Runner)",
     "condition": "phase_firsthalf_random==1&running_style==1",
     "durationMs": 27000
   },
   "202392": {
+    "effect": "Greatly expend endurance and moderately increase velocity in the early part of mid-race. (Front Runner)",
     "condition": "phase_firsthalf_random==1&running_style==1",
     "durationMs": 27000
   },
   "202401": {
+    "effect": "Increase acceleration when trying to pass another runner from the back late-race. (Sprint/Mile)",
     "condition": "distance_type==1&phase>=2&order_rate>=50&is_overtake==1@distance_type==2&phase>=2&order_rate>=50&is_overtake==1",
     "durationMs": 20000
   },
   "202402": {
+    "effect": "Slightly increase acceleration when trying to pass another runner from the back late-race. (Sprint/Mile)",
     "condition": "distance_type==1&phase>=2&order_rate>=50&is_overtake==1@distance_type==2&phase>=2&order_rate>=50&is_overtake==1",
     "durationMs": 20000
   },
   "202411": {
+    "effect": "Moderately increase velocity for a medium duration when positioned 2nd or later and within 2 lengths of the lead just before late-race. (Pace Chaser)",
     "condition": "running_style==2&order>=2&distance_diff_top<=5&distance_rate>=60&phase==1",
     "durationMs": 40000
   },
   "202412": {
+    "effect": "Very slightly increase velocity for a medium duration when positioned 2nd or later and within 2 lengths of the lead just before late-race. (Pace Chaser)",
     "condition": "running_style==2&order>=2&distance_diff_top<=5&distance_rate>=60&phase==1",
     "durationMs": 40000
   },
   "202421": {
+    "effect": "Moderately expend endurance to increase acceleration when positioned midpack or further back in the last spurt. (Late, Long)",
     "condition": "distance_type==4&running_style==3&is_lastspurt==1&order_rate>=40",
     "durationMs": 15000
   },
   "202422": {
+    "effect": "Moderately expend endurance to slightly increase acceleration when positioned midpack or further back in the last spurt. (Late, Long)",
     "condition": "distance_type==4&running_style==3&is_lastspurt==1&order_rate>=40",
     "durationMs": 15000
   },
   "202431": {
+    "effect": "Moderately increase velocity and acceleration upon approaching late-race when leading or within 4 lengths of the lead. (Pace, Medium)",
     "condition": "distance_type==3&running_style==2&phase_laterhalf_random==1&distance_diff_top<=10",
     "durationMs": 30000
   },
   "202432": {
+    "effect": "Very slightly increase velocity and acceleration upon approaching late-race when leading or within 4 lengths of the lead. (Pace, Medium)",
     "condition": "distance_type==3&running_style==2&phase_laterhalf_random==1&distance_diff_top<=10",
     "durationMs": 30000
   },
   "202441": {
+    "effect": "Occasionally tap into untold inner strength, greatly increasing Speed, Power, and Guts. More likely to activate when skill user is unfavored.",
     "condition": "popularity<=3&random_lot==30"
   },
   "202442": {
+    "effect": "Very occasionally tap into untold inner strength, moderately increasing Speed, Power, and Guts. More likely to activate when skill user is unfavored.",
     "condition": "popularity<=3&random_lot==15"
   },
   "202451": {
-    "condition": "running_style==3&is_last_straight==1&order>=2&distance_diff_top<=10",
+    "effect": "Greatly increase velocity when positioned 2nd or further back within 4 lengths of the lead on the final straight. (Late Surger)",
+    "condition": "running_style==3&is_finalcorner==1&corner==0&order>=2&distance_diff_top<=10",
     "durationMs": 24000
   },
   "202452": {
-    "condition": "running_style==3&is_last_straight==1&order>=2&distance_diff_top<=10",
+    "effect": "Moderately increase velocity when positioned 2nd or further back within 4 lengths of the lead on the final straight. (Late Surger)",
+    "condition": "running_style==3&is_finalcorner==1&corner==0&order>=2&distance_diff_top<=10",
     "durationMs": 24000
   },
   "202461": {
-    "condition": "running_style==1&is_last_straight==1&order==1&bashin_diff_behind<=1",
+    "effect": "Greatly increase velocity when leading on the final straight and there's another runner within 1 length behind. (Front Runner)",
+    "condition": "running_style==1&is_finalcorner==1&corner==0&order==1&bashin_diff_behind<=1",
     "durationMs": 24000
   },
   "202462": {
-    "condition": "running_style==1&is_last_straight==1&order==1&bashin_diff_behind<=1",
+    "effect": "Moderately increase velocity when leading on the final straight and there's another runner within 1 length behind. (Front Runner)",
+    "condition": "running_style==1&is_finalcorner==1&corner==0&order==1&bashin_diff_behind<=1",
     "durationMs": 24000
   },
   "202471": {
+    "effect": "Increase velocity when trying to pass another runner in the second half of the race. (Pace/Late)",
     "condition": "running_style==2&distance_rate>=50&is_overtake==1@running_style==3&distance_rate>=50&is_overtake==1",
     "durationMs": 24000
   },
   "202472": {
+    "effect": "Slightly increase velocity when trying to pass another runner in the second half of the race. (Pace/Late)",
     "condition": "running_style==2&distance_rate>=50&is_overtake==1@running_style==3&distance_rate>=50&is_overtake==1",
     "durationMs": 24000
   },
   "202481": {
+    "effect": "Increase acceleration late-race if the skill user led or was within 4 lengths of the lead just before late-race. (Pace, Long)",
     "condition": "distance_type==4&running_style==2&phase==2",
     "durationMs": 12000
   },
   "202482": {
+    "effect": "Slightly increase acceleration late-race if the skill user led or was within 4 lengths of the lead just before late-race. (Pace, Long)",
     "condition": "distance_type==4&running_style==2&phase==2",
     "durationMs": 12000
   },
   "202491": {
+    "effect": "Increase acceleration in the early part of late-race if the skill user stayed toward the back without rushing until the start of late-race. (End Closer)",
     "condition": "running_style==4&phase_firsthalf_random==2",
     "durationMs": 12000
   },
   "202492": {
+    "effect": "Slightly increase acceleration in the early part of late-race if the skill user stayed toward the back without rushing until the start of late-race. (End Closer)",
     "condition": "running_style==4&phase_firsthalf_random==2",
     "durationMs": 12000
   },
   "202501": {
+    "effect": "Increase velocity when positioned toward the front upon approaching late-race. (Mile)",
     "condition": "distance_type==2&phase_laterhalf_random==1&order_rate<=50",
     "durationMs": 24000
   },
   "202502": {
+    "effect": "Slightly increase velocity when positioned toward the front upon approaching late-race. (Mile)",
     "condition": "distance_type==2&phase_laterhalf_random==1&order_rate<=50",
     "durationMs": 24000
   },
   "202511": {
+    "effect": "Press coverage goes to the skill user's head, moderately increasing chance of rushing.",
     "condition": "always==1"
   },
   "202521": {
+    "effect": "Surge ahead when positioned toward the back on a third corner just before the final corner. (Medium/Long)",
     "condition": "distance_type==3&corner_random==3&order_rate>=50@distance_type==4&corner_random==3&order_rate>=50",
     "durationMs": 30000
   },
   "202522": {
+    "effect": "Slightly surge ahead when positioned toward the back on a third corner just before the final corner. (Medium/Long)",
     "condition": "distance_type==3&corner_random==3&order_rate>=50@distance_type==4&corner_random==3&order_rate>=50",
     "durationMs": 30000
   },
   "202531": {
+    "effect": "Increase velocity mid-race. (Mile/Medium)",
     "condition": "distance_type==2&phase_random==1@distance_type==3&phase_random==1",
     "durationMs": 24000
   },
   "202532": {
+    "effect": "Slightly increase velocity mid-race. (Mile/Medium)",
     "condition": "distance_type==2&phase_random==1@distance_type==3&phase_random==1",
     "durationMs": 24000
   },
   "202541": {
+    "effect": "When positioned midpack or further back on the final corner, slightly decrease the velocity of 3 runners ahead and 3 behind. Increase skill user's velocity. (Late Surger)",
     "condition": "running_style==3&order_rate>=40&is_finalcorner_random==1",
     "durationMs": 18000
   },
   "202542": {
+    "effect": "When positioned midpack or further back on the final corner, minimally decrease the velocity of 3 runners ahead and 3 behind. Slightly increase skill user's velocity. (Late Surger)",
     "condition": "running_style==3&order_rate>=40&is_finalcorner_random==1",
     "durationMs": 18000
   },
   "202551": {
+    "effect": "Surge ahead and slightly recover endurance sometime during the second half of the race.",
     "condition": "distance_rate_after_random==50",
     "durationMs": 30000
   },
   "202552": {
+    "effect": "Slightly surge ahead and minimally recover endurance sometime during the second half of the race.",
     "condition": "distance_rate_after_random==50",
     "durationMs": 30000
   },
   "202561": {
+    "effect": "Increase velocity when positioned toward the back upon approaching late-race. (Long)",
     "condition": "distance_type==4&phase_laterhalf_random==1&order_rate>=50",
     "durationMs": 24000
   },
   "202562": {
+    "effect": "Slightly increase velocity when positioned toward the back upon approaching late-race. (Long)",
     "condition": "distance_type==4&phase_laterhalf_random==1&order_rate>=50",
     "durationMs": 24000
   },
+  "202571": {
+    "effect": "Increase acceleration late-race to pull off a miracle. (Sprint)",
+    "condition": "distance_type==1&phase_random==2",
+    "durationMs": 18000
+  },
   "202581": {
+    "effect": "Recover endurance and moderately increase velocity mid-race. (Long)",
     "condition": "distance_type==4&phase_random==1",
     "durationMs": 24000
   },
   "202582": {
+    "effect": "Slightly recover endurance and very slightly increase velocity mid-race. (Long)",
     "condition": "distance_type==4&phase_random==1",
     "durationMs": 24000
   },
@@ -4530,25 +4727,84 @@
     "condition": "distance_rate_after_random==50",
     "durationMs": 12000
   },
+  "210071": {
+    "effect": "Increase velocity and slightly increase acceleration when positioned toward the front in the second half of the race. Increase this skill's effectiveness based on the user's number of fans.",
+    "condition": "distance_rate_after_random==50&order_rate<=65",
+    "durationMs": 12000
+  },
+  "210072": {
+    "effect": "Slightly increase velocity and minimally increase acceleration when positioned toward the front in the second half of the race. Increase this skill's effectiveness based on the user's number of fans.",
+    "condition": "distance_rate_after_random==50&order_rate<=65",
+    "durationMs": 12000
+  },
+  "210081": {
+    "effect": "Increase velocity in the last spurt. Increase this skill's effectiveness based on the value of the user's highest attribute.",
+    "condition": "is_lastspurt==1&phase_random==3",
+    "durationMs": 24000
+  },
   "210082": {
+    "effect": "Slightly increase velocity in the last spurt. Increase this skill's effectiveness based on the value of the user's highest attribute.",
     "condition": "is_lastspurt==1&phase_random==3",
     "durationMs": 24000
   },
   "210091": {
+    "effect": "Slightly increase velocity upon approaching late-race.",
     "condition": "phase_laterhalf_random==1",
     "durationMs": 20000
   },
   "210101": {
+    "effect": "Moderately expend endurance to moderately increase velocity in the last spurt.",
     "condition": "phase_random==3&hp_per>=2&is_lastspurt==1",
     "durationMs": 30000
   },
-  "210262": {
+  "210111": {
+    "effect": "Slightly increase velocity for a medium duration when trying to pass another runner in the last spurt.",
+    "condition": "phase==3&is_overtake==1&is_lastspurt==1",
+    "durationMs": 40000
+  },
+  "210121": {
+    "effect": "Slightly increase acceleration when dueling.",
+    "condition": "compete_fight_count>0",
+    "durationMs": 12000
+  },
+  "210131": {
+    "effect": "Slightly increase velocity upon activating 2 skills during the second half of the race.",
+    "condition": "activate_count_later_half>=2",
+    "durationMs": 20000
+  },
+  "210141": {
+    "effect": "Stamina, Guts, and Wit might moderately increase when mood is good or great.",
+    "condition": "motivation>=4"
+  },
+  "210261": {
+    "effect": "Increase velocity when engaging in a challenge mid-race. Increase this skill's effectiveness based on the number of skills the user has learned.",
     "condition": "phase==1&blocked_side_continuetime>=2",
     "durationMs": 18000
   },
-  "210272": {
+  "210262": {
+    "effect": "Slightly increase velocity when engaging in a challenge mid-race. Increase this skill's effectiveness based on the number of skills the user has learned.",
+    "condition": "phase==1&blocked_side_continuetime>=2",
+    "durationMs": 18000
+  },
+  "210271": {
+    "effect": "Increase acceleration in the early part of early-race. Increase this skill's effectiveness based on the number of skills the user has learned.",
     "condition": "phase_firsthalf_random==0",
     "durationMs": 15000
+  },
+  "210272": {
+    "effect": "Slightly increase acceleration in the early part of early-race. Increase this skill's effectiveness based on the number of skills the user has learned.",
+    "condition": "phase_firsthalf_random==0",
+    "durationMs": 15000
+  },
+  "210281": {
+    "effect": "Increase velocity around halfway through late-race. Increase this skill's effectiveness based on the number of skills the user has learned.",
+    "condition": "phase_laterhalf_random==2",
+    "durationMs": 24000
+  },
+  "210282": {
+    "effect": "Slightly increase velocity around halfway through late-race. Increase this skill's effectiveness based on the number of skills the user has learned.",
+    "condition": "phase_laterhalf_random==2",
+    "durationMs": 24000
   },
   "210322": {
     "condition": "distance_type==1&is_lastspurt==1&phase_random==3@distance_type==2&is_lastspurt==1&phase_random==3",
@@ -4562,10 +4818,629 @@
     "effect": "The whole team feels super determined to win this special race, greatly increasing performance.",
     "condition": "always==1"
   },
+  "300131": {
+    "effect": "I'll tackle this with everything I've got!",
+    "condition": "remain_distance>=350&remain_distance<=400",
+    "durationMs": 30000
+  },
+  "300141": {
+    "effect": "I'll rise up to the challenge!",
+    "condition": "remain_distance>=350&remain_distance<=400",
+    "durationMs": 30000
+  },
+  "900011": {
+    "effect": "After passing another runner toward the front late-race, slightly surge ahead, and very minimally increase acceleration.",
+    "condition": "phase>=2&order>=1&order_rate<=50&change_order_onetime<0",
+    "durationMs": 30000
+  },
+  "900021": {
+    "effect": "Slightly increase velocity when in the lead by a fair margin in the second half of the race.",
+    "condition": "distance_rate>=50&order==1&bashin_diff_behind>=1",
+    "durationMs": 30000
+  },
+  "900031": {
+    "effect": "Moderately increase velocity when closing the gap to runners ahead on the final straight late-race.",
+    "condition": "is_finalcorner==1&corner==0",
+    "durationMs": 30000
+  },
+  "900041": {
+    "effect": "Slightly increase acceleration when positioned toward the front on the final corner or later.",
+    "condition": "is_finalcorner==1&order<=5&order_rate<=50",
+    "durationMs": 24000
+  },
+  "900051": {
+    "effect": "Moderately increase velocity when just breaking out of the pack toward the front late-race with 300m or less remaining.",
+    "condition": "remain_distance<=300",
+    "durationMs": 30000
+  },
+  "900061": {
+    "effect": "Moderately increase ability to break out of the pack when positioned toward the front with 200m remaining.",
+    "condition": "order>=2&order<=5&order_rate<=50&remain_distance<=201&remain_distance>=199",
+    "durationMs": 30000
+  },
+  "900071": {
+    "effect": "Very slightly increase velocity steadily with a long spurt starting halfway through the race.",
+    "condition": "distance_rate>=50&distance_rate<=60&order_rate>50",
+    "durationMs": 36000
+  },
+  "900081": {
+    "effect": "Slightly increase velocity when positioned toward the front with 200m or less remaining.",
+    "condition": "order>=3&order_rate<=50&remain_distance<=200&bashin_diff_infront<=1@order>=3&order_rate<=50&remain_distance<=200&bashin_diff_behind<=1",
+    "durationMs": 30000
+  },
+  "900091": {
+    "effect": "Very slightly swell with the determination to be number one when positioned toward the front in the second half of the race.",
+    "condition": "distance_rate>=50&order==1&bashin_diff_behind<=1@distance_rate>=50&order==2&is_overtake==1",
+    "durationMs": 30000
+  },
+  "900101": {
+    "effect": "Slightly increase acceleration when well-positioned upon approaching the final straight.",
+    "condition": "is_finalcorner_laterhalf==1&corner!=0&order>=3&order_rate<=40",
+    "durationMs": 24000
+  },
+  "900111": {
+    "effect": "Slightly increase velocity when passing another runner toward the back on the final straight.",
+    "condition": "is_finalcorner==1&corner==0&change_order_onetime<0&order>=3",
+    "durationMs": 30000
+  },
+  "900121": {
+    "effect": "Slightly increase velocity on the final straight after passing another runner on the outside toward the back on the final corner or later.",
+    "condition": "is_finalcorner==1&corner==0",
+    "durationMs": 30000
+  },
+  "900131": {
+    "effect": "Slightly increase velocity when positioned toward the front on the final corner. If still going strong in a long-distance race, increase velocity moderately instead.",
+    "condition": "is_finalcorner==1&corner!=0&distance_diff_rate<=30&distance_type==4&lastspurt==2",
+    "durationMs": 30000
+  },
+  "900141": {
+    "effect": "Very slightly hang on to the advantage when positioned toward the front with energy to spare on the final straight.",
+    "condition": "is_finalcorner==1&corner==0&hp_per>=30&order<=2",
+    "durationMs": 30000
+  },
+  "900151": {
+    "effect": "Slightly increase velocity when positioned toward the front and close to the runner ahead or behind on the final corner or later.",
+    "condition": "is_finalcorner==1&bashin_diff_behind<=1&order<=4@is_finalcorner==1&bashin_diff_infront<=1&order<=4",
+    "durationMs": 30000
+  },
+  "900161": {
+    "effect": "Slightly increase velocity when passing another runner on the outside on the final corner or later. If the skill user engaged in a challenge mid-race, moderately increase velocity instead.",
+    "condition": "is_finalcorner==1&order>=2&order_rate<=75&is_behind_in==1&change_order_onetime<0",
+    "durationMs": 30000
+  },
+  "900171": {
+    "effect": "Moderately increase velocity on the final straight after passing another runner 3 times late-race.",
+    "condition": "is_finalcorner==1&change_order_up_end_after>=3&corner==0",
+    "durationMs": 30000
+  },
+  "900181": {
+    "effect": "Slightly increase velocity when passing another runner from midpack or further back on the final corner.",
+    "condition": "is_finalcorner==1&corner!=0&order>=3&change_order_onetime<0",
+    "durationMs": 30000
+  },
+  "900191": {
+    "effect": "Slightly increase velocity and navigation after passing another runner 2 times late-race.",
+    "condition": "change_order_up_end_after>=2",
+    "durationMs": 30000
+  },
+  "900201": {
+    "effect": "Slightly increase acceleration when in the lead on a corner late-race.",
+    "condition": "phase>=2&corner!=0&order==1",
+    "durationMs": 24000
+  },
+  "900211": {
+    "effect": "Slightly bolt down the track when well-positioned or aiming for the front from midpack on a straight in the second half of the race.",
+    "condition": "distance_rate>=50&corner==0&order_rate>=70&order_rate<=75&is_overtake==1@distance_rate>=50&corner==0&order_rate<=30&order_rate>=20",
+    "durationMs": 30000
+  },
+  "900221": {
+    "effect": "Slightly increase velocity when engaged in a challenge while well-positioned in the second half of the race.",
+    "condition": "distance_rate>=50&order>=2&order_rate<=40&blocked_side_continuetime>=2",
+    "durationMs": 30000
+  },
+  "900231": {
+    "effect": "Slightly increase velocity when positioned toward the front on the final corner or later late-race. If the skill user ran calmly, increase velocity moderately instead.",
+    "condition": "phase>=2&is_finalcorner==1&order<=4&temptation_count==0",
+    "durationMs": 30000
+  },
+  "900241": {
+    "effect": "Very slightly increase ability to break out of the pack on the straight after engaging in a challenge toward the front on the final corner or later.",
+    "condition": "is_finalcorner==1&blocked_side_continuetime>=2&order<=3",
+    "durationMs": 30000
+  },
+  "900251": {
+    "effect": "When positioned midpack in the second half of the race, very slightly increase velocity steadily and very minimally intimidate runners ahead.",
+    "condition": "distance_rate>=50&order_rate>=40&order_rate<=70",
+    "durationMs": 36000
+  },
+  "900261": {
+    "effect": "If the user didn't have a late start, slightly increase velocity when toward the front on the final straight. If the user had kept position toward the front, moderately increase velocity instead.",
+    "condition": "is_badstart==0&order<=3&is_finalcorner==1&corner==0&order_rate_in20_continue==1",
+    "durationMs": 30000
+  },
+  "900271": {
+    "effect": "Slightly increase acceleration in an attempt to move up on a corner late-race.",
+    "condition": "phase>=2&corner!=0&order_rate>=65&order_rate<=70",
+    "durationMs": 24000
+  },
+  "900281": {
+    "effect": "Very slightly kick forward when moderately tired while well-positioned halfway through the race.",
+    "condition": "distance_rate>=45&distance_rate<=60&order>=3&order_rate<=50&hp_per<=70",
+    "durationMs": 30000
+  },
+  "900291": {
+    "effect": "Slightly increase velocity when leading or positioned toward the front close to the lead runner with 300m or less remaining.",
+    "condition": "distance_diff_top<=5&remain_distance<=300&order_rate<=40",
+    "durationMs": 30000
+  },
+  "900301": {
+    "effect": "Slightly increase velocity on the final straight when the skill user has passed another runner late-race and has reached the front part of the pack.",
+    "condition": "is_finalcorner==1&corner==0",
+    "durationMs": 30000
+  },
+  "900311": {
+    "effect": "Very slightly increase velocity when positioned toward the front with about 300m remaining. If coming out of an uphill, moderately increase velocity instead.",
+    "condition": "remain_distance<=299&remain_distance>=295&order<=2&slope==0@remain_distance<=299&remain_distance>=295&order<=2&slope==2",
+    "durationMs": 30000
+  },
+  "900321": {
+    "effect": "Slightly recover endurance and very slightly increase velocity for a moderate duration when sitting off the pace on a corner in the second half of the race.",
+    "condition": "distance_rate>=50&corner!=0&order>=3&order_rate<=40",
+    "durationMs": 24000
+  },
+  "900331": {
+    "effect": "Slightly increase velocity when far from the lead on the final straight. If positioned around the very back, moderately increase velocity instead.",
+    "condition": "is_finalcorner==1&corner==0&distance_diff_top>=5&order_rate<80",
+    "durationMs": 30000
+  },
+  "900341": {
+    "effect": "When competing for the lead if positioned in the midpack or further for the first half of the race, moderately increase velocity.",
+    "condition": "compete_fight_count>0",
+    "durationMs": 30000
+  },
+  "900351": {
+    "effect": "Slightly increase velocity when positioned toward the front on the final straight after engaging in a challenge on the final corner or later.",
+    "condition": "is_finalcorner==1&corner==0&order<=5",
+    "durationMs": 30000
+  },
+  "900361": {
+    "effect": "When near the inner rail midpack on the final corner or later, slightly increase velocity and ability to navigate smoothly on the final straight.",
+    "condition": "is_finalcorner==1&corner==0",
+    "durationMs": 30000
+  },
+  "900371": {
+    "effect": "Slightly increase velocity when 3rd or worse on the final straight after racing calmly. If the user has maintained position in midpack, moderately increase velocity instead.",
+    "condition": "temptation_count==0&order>=3&is_finalcorner==1&corner==0&order_rate_in80_continue==1&order_rate_out40_continue==1",
+    "durationMs": 30000
+  },
+  "900381": {
+    "effect": "Very slightly begin to advance when passing another runner while well-positioned around halfway through the race.",
+    "condition": "distance_rate>=50&distance_rate<=65&order>=2&order_rate<=40&change_order_onetime<0",
+    "durationMs": 30000
+  },
+  "900391": {
+    "effect": "Slightly increase velocity when engaged in a challenge on the final straight.",
+    "condition": "is_finalcorner==1&corner==0&blocked_side_continuetime>=2",
+    "durationMs": 30000
+  },
+  "900401": {
+    "effect": "Very slightly increase acceleration continuously when starting to make a move from midpack in the second half of the race.",
+    "condition": "distance_rate>=50&order_rate>=40&order_rate<=70&is_overtake==1",
+    "durationMs": 36000
+  },
+  "900411": {
+    "effect": "Slightly increase velocity when engaged in a challenge toward the front in the second half of the race.",
+    "condition": "distance_rate>=50&order<=3&blocked_side_continuetime>=2",
+    "durationMs": 30000
+  },
+  "900421": {
+    "effect": "Slightly increase velocity when positioned 2nd or later within 4 lengths of the lead with 200m remaining. If within 2 lengths, increase velocity moderately instead.",
+    "condition": "remain_distance<=201&remain_distance>=199&distance_diff_top<=5&order>=2",
+    "durationMs": 30000
+  },
+  "900431": {
+    "effect": "Very slightly increase velocity when dueling. If it's a dirt race, also slightly increase acceleration.",
+    "condition": "compete_fight_count>0&ground_type==2",
+    "durationMs": 30000
+  },
+  "900441": {
+    "effect": "If positioned toward the back and racing calmly until the start of the final corner, when there are 300m remaining, slightly increase velocity continuously.",
+    "condition": "remain_distance<=300",
+    "durationMs": 36000
+  },
+  "900451": {
+    "effect": "Moderately recover endurance when well-positioned mid-race.",
+    "condition": "phase_random==1&order>=2&order_rate<=40"
+  },
+  "900461": {
+    "effect": "Become very slightly empowered to keep the advantage when positioned toward the front and close to the runner behind on a straight mid-race.",
+    "condition": "phase==1&corner==0&order<=2&bashin_diff_behind<=1",
+    "durationMs": 30000
+  },
+  "900471": {
+    "effect": "Slightly increase velocity when positioned toward the front late-race with 400m remaining. If it's a G1 or similarly major race and the skill user is favored, increase velocity moderately instead.",
+    "condition": "phase>=2&remain_distance<=401&remain_distance>=399&order_rate<=40&grade==100&popularity<=3",
+    "durationMs": 30000
+  },
+  "900481": {
+    "effect": "Slightly increase velocity when pressured or trying to pass another runner toward the front on the final straight.",
+    "condition": "is_finalcorner==1&corner==0&order_rate<=40&overtake_target_time>=1@is_finalcorner==1&corner==0&order_rate<=40&is_overtake==1",
+    "durationMs": 30000
+  },
+  "900491": {
+    "effect": "Slightly increase velocity when well-positioned with 400m or less remaining after trying to pass another runner on the final corner or later. If unfavored, moderately increase velocity instead.",
+    "condition": "remain_distance<=400&order_rate>=30&order_rate<=50&popularity>=4",
+    "durationMs": 30000
+  },
+  "900501": {
+    "effect": "Slightly increase velocity when moving up from midpack on the final corner or later.",
+    "condition": "is_finalcorner==1&order_rate>=40&order_rate<=75&is_overtake==1",
+    "durationMs": 30000
+  },
+  "900511": {
+    "effect": "If the user engaged in a challenge on a mid-race corner, slightly increase acceleration when well-positioned late-race at least halfway through the final corner.",
+    "condition": "phase>=2&is_finalcorner_laterhalf==1&order>=3&order_rate<=40@phase>=2&is_finalcorner==1&corner==0&order>=3&order_rate<=40",
+    "durationMs": 24000
+  },
+  "900521": {
+    "effect": "Slightly recover endurance with a glance at nearby runners when positioned toward the back on the final corner.",
+    "condition": "is_finalcorner==1&corner!=0&order_rate>50&near_count>=1"
+  },
+  "900531": {
+    "effect": "Very minimally increase acceleration for a brief duration when closing in from the back on the final corner or later late-race. Effect and duration increase when passing (up to 3 times).",
+    "condition": "phase>=2&order_rate>=50&is_finalcorner==1&bashin_diff_infront<=1",
+    "durationMs": 12000
+  },
+  "900561": {
+    "effect": "Slightly clear a path forward depending on divination results when the way ahead is jammed late-race.",
+    "condition": "phase>=2&order>=3&blocked_front==1",
+    "durationMs": 30000
+  },
+  "900571": {
+    "effect": "Very slightly increase velocity continuously when toward the back sometime upon approaching late-race. Effect increases if far from the lead and the race is medium or long.",
+    "condition": "distance_type==3&phase_laterhalf_random==1&order_rate>50@distance_type==4&phase_laterhalf_random==1&order_rate>50",
+    "durationMs": 36000
+  },
+  "900581": {
+    "effect": "Very slightly aim for the front when passing another runner late-race.",
+    "condition": "phase>=2&change_order_onetime<0",
+    "durationMs": 30000
+  },
+  "900591": {
+    "effect": "Having run the race calmly, slightly increase acceleration when making a move mid-race, or on a crucial corner late-race whilst in midpack.",
+    "condition": "phase>=2&corner!=0&is_finalcorner==0&temptation_count==0&order_rate>=50&order_rate<=70@phase==1&corner!=0&is_finalcorner==1&temptation_count==0&order_rate>=50&order_rate<=70",
+    "durationMs": 24000
+  },
+  "900601": {
+    "effect": "Slightly increase velocity when positioned 3rd and about to lose late-race.",
+    "condition": "phase>=2&order==3&bashin_diff_behind<=1",
+    "durationMs": 30000
+  },
+  "900611": {
+    "effect": "Moderately increase velocity in a true display of skill with 200m remaining after racing calmly.",
+    "condition": "temptation_count==0&remain_distance<=201&remain_distance>=199&order>=4&order_rate<=70",
+    "durationMs": 30000
+  },
+  "900621": {
+    "effect": "Slightly recover endurance and very slightly increase velocity when in midpack around halfway through the race.",
+    "condition": "distance_rate>=50&phase==1&order>=3&order_rate<=70",
+    "durationMs": 30000
+  },
+  "900641": {
+    "effect": "If positioned toward the front from the start of the race until the second half of the race, slightly recover endurance and very slightly increase velocity steadily.",
+    "condition": "distance_rate>=50&order_rate_in20_continue==1",
+    "durationMs": 36000
+  },
+  "900651": {
+    "effect": "Very slightly increase velocity when positioned toward the front sometime upon approaching late-race. If it's a sprint or mile race, very slightly increase velocity continuously.",
+    "condition": "distance_type==1&phase_laterhalf_random==1&order_rate<=50@distance_type==2&phase_laterhalf_random==1&order_rate<=50",
+    "durationMs": 36000
+  },
+  "900661": {
+    "effect": "Minimally increase velocity continuously for an extremely long duration when leading by a fair margin halfway through mid-race, but very slightly lose steam at the end of late-race.",
+    "condition": "distance_rate>=34&distance_rate<=36&order==1&bashin_diff_behind>=1",
+    "durationMs": 104000
+  },
+  "900671": {
+    "effect": "If well-positioned at the start of the final straight, slightly increase velocity. If positioned near the front, moderately increase velocity instead.",
+    "condition": "is_last_straight_onetime==1&order>=2&order<=5&distance_diff_top<=5",
+    "durationMs": 30000
+  },
+  "900681": {
+    "effect": "Very slightly increase velocity when positioned toward the front on the third corner in the second half of the race. Or, very slightly kick forward when toward the front on the backstretch late-race.",
+    "condition": "phase==2&straight_front_type==2&order<=2",
+    "durationMs": 30000
+  },
+  "900691": {
+    "effect": "Slightly increase velocity when well-positioned and close to the runner ahead with 300m or less remaining.",
+    "condition": "remain_distance<=300&order_rate<=40&bashin_diff_infront<=1",
+    "durationMs": 30000
+  },
+  "900711": {
+    "effect": "Slightly consume endurance to moderately increase velocity for a moderate duration when close to the runner behind on the final straight.",
+    "condition": "is_finalcorner==1&corner==0&bashin_diff_behind<=1",
+    "durationMs": 24000
+  },
+  "900721": {
+    "effect": "If the user passed another runner on the final corner or later, slightly increase velocity when in the front part of the pack with 300m or less remaining.",
+    "condition": "remain_distance<=300&order_rate<=40",
+    "durationMs": 30000
+  },
+  "900741": {
+    "effect": "From the midpack in the second half of the race, minimally increase velocity steadily for a duration based on remaining endurance.",
+    "condition": "distance_rate>=50&order_rate>=40&order_rate<=80",
+    "durationMs": 30000
+  },
+  "900781": {
+    "effect": "Very minimally increase acceleration continuously for a long duration when toward the front on the latter half of the final corner after biding time in the race's first half. Effect increases if 2nd.",
+    "condition": "is_finalcorner_laterhalf==1&distance_diff_rate<=50&order==2",
+    "durationMs": 48000
+  },
+  "900831": {
+    "effect": "Slightly increase velocity when positioned midpack on a straight around halfway through the race or later. If it's downhill, slightly increase velocity continuously.",
+    "condition": "distance_rate>=40&corner==0&slope==2&order_rate>=40&order_rate<=80",
+    "durationMs": 36000
+  },
+  "900851": {
+    "effect": "If the skill user ran calmly, very slightly surge ahead and very minimally intimidate the first 4 runners when positioned toward the back at the start of late-race.",
+    "condition": "distance_rate>=66&distance_rate<=68&order_rate>=60&order_rate<=90&temptation_count==0",
+    "durationMs": 30000
+  },
+  "900871": {
+    "effect": "Very slightly increase ability to break out of the pack when pressured toward the front with 400m or less remaining.",
+    "condition": "remain_distance<=400&order<=2&overtake_target_time>=1",
+    "durationMs": 30000
+  },
+  "900981": {
+    "effect": "Very slightly increase velocity sometime upon approaching late-race.",
+    "condition": "phase_laterhalf_random==1",
+    "durationMs": 30000
+  },
+  "900991": {
+    "effect": "Minimally increase acceleration when well-positioned in the last spurt after engaging in a challenge on a mid-race corner in a dirt race.",
+    "condition": "is_lastspurt==1&order_rate<=40&order_rate>=30&ground_type==2",
+    "durationMs": 24000
+  },
+  "901001": {
+    "effect": "Very slightly increase velocity when positioned toward the front with 300m remaining. If it's a dirt race and the skill user is close to the lead, also very slightly surge ahead.",
+    "condition": "remain_distance>=299&remain_distance<=301&order_rate>=20&order_rate<=40&distance_diff_top<=5&ground_type==2",
+    "durationMs": 30000
+  },
+  "910011": {
+    "effect": "Slightly recover endurance after activating 2 skills mid-race.",
+    "condition": "phase==1&order>=2&order_rate<=70&activate_count_middle>=2"
+  },
+  "910031": {
+    "effect": "Moderately increase velocity on the final straight after being on the heels of another runner toward the front on the final corner or later.",
+    "condition": "is_finalcorner==1&corner==0",
+    "durationMs": 30000
+  },
+  "910041": {
+    "effect": "Slightly increase velocity when positioned toward the front in the second half of the race after recovering endurance with a skill.",
+    "condition": "distance_rate>=50&activate_count_heal>=1&order<=3",
+    "durationMs": 30000
+  },
+  "910051": {
+    "effect": "When passing another racer at the front part of the pack on the final corner or later, moderately increase velocity for a moderate duration.",
+    "condition": "is_finalcorner==1&change_order_onetime<0&order_rate<=40",
+    "durationMs": 24000
+  },
+  "910061": {
+    "effect": "Very slightly control breathing and kick forward toward victory in the second half of the race after recovering endurance with skills at least 3 times.",
+    "condition": "activate_count_heal>=3&distance_rate>=50",
+    "durationMs": 30000
+  },
+  "910071": {
+    "effect": "Minimally increase velocity sometime in the second half of the race and activate 1 rare skill regardless of its conditions.",
+    "condition": "distance_rate_after_random==50",
+    "durationMs": 30000
+  },
+  "910081": {
+    "effect": "If positioned midpack on a downhill mid-race or later, slightly increase velocity for a moderate duration after the downhill. If it's at Tokyo Racecourse, also kick into high gear.",
+    "condition": "slope==0@slope==1",
+    "durationMs": 30000
+  },
+  "910091": {
+    "effect": "Very slightly increase velocity continuously when toward the front on a straight in the second half of the race. Effect increases if leading and close to the runner behind.",
+    "condition": "distance_rate>=50&corner==0&order==1&bashin_diff_behind<=1",
+    "durationMs": 36000
+  },
+  "910101": {
+    "effect": "If positioned toward the front with 200m remaining, slightly increase velocity. Then, if also positioned near the leading Umamusume, move minimally forward.",
+    "condition": "distance_diff_top<=5&order>=2&order_rate<=40&remain_distance<=201&remain_distance>=199",
+    "durationMs": 30000
+  },
+  "910111": {
+    "effect": "Moderately recover endurance when overtaken toward the back mid-race.",
+    "condition": "phase==1&change_order_onetime>0&order_rate>=40"
+  },
+  "910131": {
+    "effect": "Slightly increase velocity continuously when pressured toward the front late-race on the final corner or later.",
+    "condition": "phase>=2&is_finalcorner==1&order<=4&overtake_target_time>=1",
+    "durationMs": 36000
+  },
+  "910141": {
+    "effect": "Slightly increase acceleration when aiming for the front from midpack on the final corner.",
+    "condition": "is_finalcorner==1&corner!=0&is_overtake==1&order>=4&order_rate<=75",
+    "durationMs": 24000
+  },
+  "910151": {
+    "effect": "Slightly increase velocity when positioned in the front part of the pack with 400m remaining. If the skill user has activated at least 7 skills, increase velocity moderately instead.",
+    "condition": "remain_distance<=401&remain_distance>=399&order_rate<=40&activate_count_all>=7",
+    "durationMs": 30000
+  },
+  "910161": {
+    "effect": "Slightly increase velocity when positioned in the front part of the pack on the latter half of the final corner late-race.",
+    "condition": "phase>=2&is_finalcorner_laterhalf==1&order_rate<=40",
+    "durationMs": 30000
+  },
+  "910171": {
+    "effect": "Slightly increase velocity continuously on the last corner and later when pressured while in the front of the pack late-race.",
+    "condition": "is_finalcorner==1",
+    "durationMs": 36000
+  },
+  "910181": {
+    "effect": "Slightly increase velocity when starting to make a move from a position toward the front mid-race.",
+    "condition": "phase==1&order>=3&order_rate<=50&is_overtake==1",
+    "durationMs": 30000
+  },
+  "910191": {
+    "effect": "Slightly increase velocity when positioned midpack or further back on a mid-race corner and there are at least 3 runners nearby.",
+    "condition": "near_count>=3&phase==1&corner!=0&order_rate>=40",
+    "durationMs": 30000
+  },
+  "910201": {
+    "effect": "Slightly increase velocity when positioned toward the front on a late-race straight. If it's the backstretch, also minimally increase acceleration.",
+    "condition": "phase>=2&corner==0&order<=2&straight_front_type==2",
+    "durationMs": 30000
+  },
+  "910211": {
+    "effect": "Very slightly increase velocity continuously when the skill user activates 2 skills mid-race. Increase this skill's effectiveness if the user activates another skill while it's active (up to 2 times).",
+    "condition": "activate_count_middle>=2",
+    "durationMs": 36000
+  },
+  "910221": {
+    "effect": "If well-positioned late-race on the final corner or later, slightly increase velocity. If there's a large distance left to the finish, also increase acceleration very minimally.",
+    "condition": "remain_distance>=401&phase>=2&is_finalcorner==1&order_rate>=20&order_rate<=40",
+    "durationMs": 30000
+  },
+  "910231": {
+    "effect": "Slightly increase velocity mid-race after staying well-positioned from the start of the race up until the second half.",
+    "condition": "order_rate_in50_continue==1&phase==1&distance_rate>=50&order>=2&order_rate<=40",
+    "durationMs": 30000
+  },
+  "910241": {
+    "effect": "Slightly increase velocity when passing another runner toward the front on the final corner or later. If passing toward the back, slightly increase acceleration instead.",
+    "condition": "is_finalcorner==1&order_rate<=40&change_order_onetime<0",
+    "durationMs": 30000
+  },
+  "910261": {
+    "effect": "Take a minimal breather and slightly increase velocity when in the front part of the pack and there's another runner coming from behind on a corner mid-race.",
+    "condition": "order<=4&phase==1&corner!=0&bashin_diff_behind<=3",
+    "durationMs": 30000
+  },
+  "910271": {
+    "effect": "Slightly increase velocity for a moderate duration when 2nd or worse and within 4 lengths of the lead on a downhill just before late-race. If the race is medium, also very minimally increase acceleration.",
+    "condition": "distance_rate>=60&slope==2&phase==1&order>=2&distance_diff_top<=10&distance_type==3",
+    "durationMs": 24000
+  },
+  "910301": {
+    "effect": "Slightly drain endurance from runners in front and very slightly increase velocity when well-positioned mid-race.",
+    "condition": "phase==1&order>=2&order_rate<=50",
+    "durationMs": 30000
+  },
+  "910311": {
+    "effect": "Very slightly increase velocity continuously and very slightly recover endurance when positioned toward the front in the early part of mid-race.",
+    "condition": "phase_firsthalf_random==1&order_rate<=30",
+    "durationMs": 36000
+  },
+  "910341": {
+    "effect": "Slightly increase velocity on the final straight after pressuring a runner toward the back on a corner late-race. Effect increases for each time the user passed a runner on a corner late-race.",
+    "condition": "is_last_straight_onetime==1",
+    "durationMs": 30000
+  },
+  "910351": {
+    "effect": "Very slightly increase velocity steadily when in midpack or further back on the final straight in the last spurt. Effect increases when activating a skill (up to 3 times).",
+    "condition": "is_lastspurt==1&is_finalcorner==1&corner==0&order_rate>=40",
+    "durationMs": 36000
+  },
+  "910371": {
+    "effect": "Slightly increase velocity continuously on the final straight if the skill user passed another runner at least 2 times on the final corner or later.",
+    "condition": "change_order_up_finalcorner_after>=2&is_finalcorner==1&corner==0",
+    "durationMs": 36000
+  },
+  "910381": {
+    "effect": "If positioned toward the front with 350m remaining and there is another Umamusume close behind, break out of the pack slightly more easily.",
+    "condition": "remain_distance<=350&order_rate<=40&order_rate>=20&bashin_diff_behind<=1",
+    "durationMs": 30000
+  },
+  "910401": {
+    "effect": "Very slightly increase ability to break out of the pack when engaged in a challenge in midpack on the final corner.",
+    "condition": "is_finalcorner==1&corner!=0&order_rate>=30&order_rate<=70&blocked_side_continuetime>=2",
+    "durationMs": 30000
+  },
+  "910451": {
+    "effect": "Very slightly increase ability to break out of the pack when well-positioned and close to the runner ahead on the final straight.",
+    "condition": "is_finalcorner==1&corner==0&order<=4&bashin_diff_infront<=1",
+    "durationMs": 30000
+  },
+  "910461": {
+    "effect": "Very slightly increase velocity steadily when positioned toward the lead around halfway through the race. Also very slightly recover endurance if it's a dirt race.",
+    "condition": "distance_rate>=40&distance_rate<=50&distance_diff_rate<=10&ground_type==2",
+    "durationMs": 36000
+  },
+  "910501": {
+    "effect": "Slightly increase velocity from midpack upon approaching the final straight late-race.",
+    "condition": "phase>=2&is_finalcorner_laterhalf==1&order_rate<=75&order_rate>=40",
+    "durationMs": 30000
+  },
+  "910521": {
+    "effect": "Give max effort when far from the lead on the final corner, very slightly increasing velocity steadily for a duration proportional to distance from the lead.",
+    "condition": "is_finalcorner==1&corner!=0&distance_diff_top>=7",
+    "durationMs": 30000
+  },
+  "910561": {
+    "effect": "Slightly increase velocity with a surge of fortune when pressured by another runner toward the back in the second half of the race.",
+    "condition": "distance_rate>=50&order_rate>=40&overtake_target_time>=2",
+    "durationMs": 30000
+  },
+  "910581": {
+    "effect": "Slightly increase velocity and very minimally intimidate up to 2 runners ahead and up to 2 runners behind when positioned toward the front upon entering the final straight.",
+    "condition": "is_last_straight_onetime==1&order_rate<=40",
+    "durationMs": 30000
+  },
+  "910591": {
+    "effect": "If positioned midpack on a downhill just before late-race and there's a large distance left to the finish, slightly increase velocity.",
+    "condition": "distance_rate>=60&slope==2&phase==1&order_rate>=40&order_rate<=80&remain_distance>=500",
+    "durationMs": 30000
+  },
+  "910601": {
+    "effect": "If the user passed another runner on the final corner or later, slightly increase velocity from the midpack onward on the final straight. If the user isn't one of the top favorites, keep steadily increasing velocity slightly.",
+    "condition": "is_finalcorner==1&corner==0&order_rate>=40&order_rate<=70&popularity>=4",
+    "durationMs": 36000
+  },
+  "910611": {
+    "effect": "If the user stayed toward the very back during the first half of the race without being rushed, slightly increase acceleration on the final straight.",
+    "condition": "is_finalcorner==1&corner==0",
+    "durationMs": 24000
+  },
+  "910671": {
+    "effect": "Slightly increase velocity and very slightly recover endurance when positioned midpack around halfway through the race.",
+    "condition": "distance_rate>=40&distance_rate<=50&order_rate>=40&order_rate<=80",
+    "durationMs": 30000
+  },
+  "910681": {
+    "effect": "Slightly surge ahead for a moderate duration and very minimally increase acceleration when positioned toward the front on a late-race corner far from the finish.",
+    "condition": "phase>=2&corner!=0&remain_distance>=600&order<=3",
+    "durationMs": 24000
+  },
+  "910691": {
+    "effect": "If the skill user engaged in a challenge mid-race, slightly increase acceleration continuously when well-positioned with 650m remaining.",
+    "condition": "remain_distance<=651&remain_distance>=649&order_rate<=40&order_rate>=30",
+    "durationMs": 30000
+  },
+  "910711": {
+    "effect": "Expend endurance to slightly increase velocity and minimally surge ahead when well-positioned on the final straight late-race with another runner close behind.",
+    "condition": "phase>=2&is_finalcorner==1&corner==0&order_rate>=20&order_rate<=40&bashin_diff_behind<=1",
+    "durationMs": 30000
+  },
+  "920011": {
+    "effect": "If the user activates another skill on the final corner late-race, very slightly increase velocity. If racing at Nakayama Racecourse, moderately increase velocity instead.",
+    "condition": "phase>=2&is_finalcorner==1&corner!=0&is_activate_any_skill==1",
+    "durationMs": 30000
+  },
+  "920131": {
+    "effect": "When positioned in the front part of the pack in the second half of the race, start a long spurt based on remaining endurance, minimally increasing velocity continuously.",
+    "condition": "distance_rate>=50&order_rate<=40",
+    "durationMs": 30000
+  },
   "1000011": {
     "effect": "Increase attributes by +{0}％ in the Racing Carnival. {1}％ chance to also raise runner's mood to Great. This skill will disappear when the event ends."
   },
   "1000012": {
+    "effect": "Increase attributes by +{0}％ in the Racing Carnival. {1}％ chance to also raise runner's mood to Great. This skill will disappear when the event ends."
+  },
+  "1000013": {
     "effect": "Increase attributes by +{0}％ in the Racing Carnival. {1}％ chance to also raise runner's mood to Great. This skill will disappear when the event ends."
   },
   "1100011": {
@@ -4573,12 +5448,64 @@
     "condition": "always==1",
     "durationMs": 20000
   },
+  "1200011": {
+    "effect": "Increase performance in Medium Turf races. This skill is exclusive to the event.",
+    "condition": "distance_type==3&ground_type==1"
+  },
+  "1200021": {
+    "effect": "Increase performance in Long Turf races. This skill is exclusive to the event.",
+    "condition": "distance_type==4&ground_type==1"
+  },
+  "1200031": {
+    "effect": "Increase performance in Mile Turf races. This skill is exclusive to the event.",
+    "condition": "distance_type==2&ground_type==1"
+  },
+  "1200041": {
+    "effect": "Increase performance in turf sprint races. (Event Exclusive)",
+    "condition": "distance_type==1&ground_type==1"
+  },
+  "1200051": {
+    "effect": "Increase performance in medium-distance dirt races. (Event Exclusive)",
+    "condition": "distance_type==3&ground_type==2"
+  },
+  "100101111": {
+    "effect": "Recover endurance and slightly increase velocity mid-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_random==1",
+    "durationMs": 30000
+  },
+  "100101211": {
+    "effect": "Greatly increase velocity during the last spurt.",
+    "condition": "is_lastspurt==1&phase_firsthalf_random==3",
+    "durationMs": 24000
+  },
+  "100102111": {
+    "effect": "Increase velocity for a medium duration when positioned midpack or further back mid-race. (Late Surger)",
+    "condition": "running_style==3&phase_random==1&order_rate>=40",
+    "durationMs": 40000
+  },
+  "100102211": {
+    "effect": "Increase velocity for a medium duration after passing another runner mid-race.",
+    "condition": "phase==1&change_order_onetime<0",
+    "durationMs": 40000
+  },
   "100103111": {
+    "effect": "Increase velocity, very slightly increase acceleration, and slightly recover endurance after passing another runner late-race. (Long)",
     "condition": "distance_type==4&phase==2&change_order_onetime<0",
     "durationMs": 30000
   },
   "100103211": {
+    "effect": "Take inspiration from everyone's hopes, greatly increasing velocity on the final corner. (Long)",
     "condition": "distance_type==4&is_finalcorner_random==1",
+    "durationMs": 30000
+  },
+  "100201111": {
+    "effect": "Decrease time lost to slow starts and slightly increase acceleration at the start of the race.",
+    "condition": "always==1",
+    "durationMs": 30000
+  },
+  "100201211": {
+    "effect": "Increase acceleration and slightly surge ahead when leading on the final corner. (Front Runner)",
+    "condition": "running_style==1&is_finalcorner_random==1&order==1",
     "durationMs": 30000
   },
   "100202111": {
@@ -4593,6 +5520,26 @@
     "condition": "distance_type==3&always==1",
     "durationMs": 15000
   },
+  "100301111": {
+    "effect": "Increase acceleration and moderately increase velocity when moving sideways. (Pace Chaser)",
+    "condition": "running_style==2&is_move_lane==1@running_style==2&is_move_lane==2",
+    "durationMs": 30000
+  },
+  "100301211": {
+    "effect": "Increase navigation for a medium duration and moderately increase velocity and acceleration mid-race. (Medium)",
+    "condition": "distance_type==3&phase_random==1",
+    "durationMs": 40000
+  },
+  "100302111": {
+    "effect": "Recover endurance and slightly increase velocity when positioned toward the front mid-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_random==1&order_rate<=50",
+    "durationMs": 30000
+  },
+  "100302211": {
+    "effect": "Recover endurance and slightly increase velocity when moving sideways. (Medium)",
+    "condition": "distance_type==3&is_move_lane==1&accumulatetime>=10@distance_type==3&is_move_lane==2&accumulatetime>=10",
+    "durationMs": 30000
+  },
   "100303111": {
     "condition": "running_style==2&course_distance>=2400&course_distance<=2500&phase_firstquarter_random==2&order_rate<=50&base_stamina>=1000",
     "durationMs": 18000
@@ -4605,6 +5552,25 @@
     "condition": "running_style==2&phase_firsthalf_random==1&order_rate<=50",
     "durationMs": 30000
   },
+  "100401111": {
+    "effect": "Greatly increase velocity when positioned toward the front mid-race. (Mile)",
+    "condition": "distance_type==2&phase_random==1&order_rate<=50",
+    "durationMs": 24000
+  },
+  "100401211": {
+    "effect": "Greatly increase velocity when leading in the second half of the race. (Mile)",
+    "condition": "distance_type==2&distance_rate>=50&order==1",
+    "durationMs": 30000
+  },
+  "100402111": {
+    "effect": "Greatly recover endurance on an uphill. (Front Runner)",
+    "condition": "running_style==1&slope==1&accumulatetime>=10"
+  },
+  "100402211": {
+    "effect": "Greatly increase velocity when positioned toward the front upon approaching mid-race. (Mile)",
+    "condition": "distance_type==2&phase_laterhalf_random==0&order_rate<=50",
+    "durationMs": 30000
+  },
   "100403111": {
     "condition": "running_style==1&distance_type==2&is_overtake==1&accumulatetime>=5@running_style==1&distance_type==2&overtake_target_time>=1&accumulatetime>=5",
     "durationMs": 24000
@@ -4613,6 +5579,26 @@
     "condition": "running_style==1&distance_type==2&distance_rate>=50&overtake_target_time>=1",
     "durationMs": 24000
   },
+  "100501111": {
+    "effect": "Greatly increase velocity when trying to pass another runner. (Mile)",
+    "condition": "distance_type==2&is_overtake==1&accumulatetime>=5",
+    "durationMs": 24000
+  },
+  "100501211": {
+    "effect": "Recover endurance and slightly increase velocity when positioned toward the front mid-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_random==1&order_rate<=50",
+    "durationMs": 30000
+  },
+  "100502111": {
+    "effect": "When positioned toward the front mid-race and a runner behind rushes, reduce that runner's endurance and increase the skill user's own velocity.",
+    "condition": "phase==1&order_rate<=50&temptation_opponent_count_behind>=1",
+    "durationMs": 30000
+  },
+  "100502211": {
+    "effect": "Greatly increase velocity when positioned toward the front on the final corner. (Pace Chaser)",
+    "condition": "running_style==2&is_finalcorner_random==1&order_rate<=50",
+    "durationMs": 18000
+  },
   "100503111": {
     "condition": "distance_type==3&running_style==2&distance_rate>=50",
     "durationMs": 30000
@@ -4620,6 +5606,24 @@
   "100503211": {
     "condition": "distance_type==3&track_id!=10005&running_style==2&phase>=2&is_finalcorner==1&corner!=0&order_rate<=70@distance_type==3&track_id==10005&running_style==2&phase>=2&corner!=0&order_rate<=70",
     "durationMs": 9000
+  },
+  "100601111": {
+    "effect": "Greatly recover endurance mid-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_random==1"
+  },
+  "100601211": {
+    "effect": "Increase acceleration and slightly recover endurance on corners.",
+    "condition": "all_corner_random==1",
+    "durationMs": 30000
+  },
+  "100602111": {
+    "effect": "Greatly recover endurance mid-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_random==1"
+  },
+  "100602211": {
+    "effect": "Increase velocity and slightly recover endurance when near the inner rail on the final corner. (Long)",
+    "condition": "distance_type==4&is_finalcorner==1&corner!=0&lane_type==0",
+    "durationMs": 30000
   },
   "100603111": {
     "condition": "phase_random==1&order_rate<=50",
@@ -4633,17 +5637,25 @@
     "condition": "distance_type==2&running_style==2&phase_firsthalf_random==2&order_rate<=50",
     "durationMs": 12000
   },
+  "100701111": {
+    "effect": "Moderately widen field of view and slightly recover endurance when moving sideways. (End Closer)",
+    "condition": "running_style==4&is_move_lane==1@running_style==4&is_move_lane==2",
+    "durationMs": 30000
+  },
+  "100701211": {
+    "effect": "Recover endurance and slightly increase velocity on a downhill. (End Closer)",
+    "condition": "running_style==4&slope==2&accumulatetime>=10",
+    "durationMs": 30000
+  },
   "100702111": {
+    "effect": "Increase velocity for a medium duration when near the inner rail on the final corner. (Long)",
     "condition": "distance_type==4&is_finalcorner==1&corner!=0&lane_type==0",
     "durationMs": 40000
   },
   "100702211": {
+    "effect": "Increase velocity for a medium duration when positioned toward the back mid-race. (Medium)",
     "condition": "distance_type==3&phase_random==1&order_rate>=50",
     "durationMs": 40000
-  },
-  "100702221": {
-    "condition": "distance_type==4&phase_random==1&order_rate>=50",
-    "durationMs": 24000
   },
   "100703111": {
     "condition": "running_style==4&is_lastspurt==1&corner==0",
@@ -4652,24 +5664,64 @@
   "100703211": {
     "condition": "ground_condition==2@ground_condition==3@ground_condition==4"
   },
+  "100801111": {
+    "effect": "Recover endurance and slightly increase velocity when entering a mid-race straight.",
+    "condition": "phase==1&corner==0",
+    "durationMs": 30000
+  },
+  "100801211": {
+    "effect": "Greatly increase acceleration when positioned toward the back late-race. (Mile)",
+    "condition": "distance_type==2&phase_random==2&order_rate>50",
+    "durationMs": 30000
+  },
   "100802111": {
+    "effect": "Increase maneuverability and slightly recover endurance when the way ahead is blocked in the last spurt.",
     "condition": "infront_near_lane_time>=1&is_lastspurt==1&hp_per>=1",
     "durationMs": 30000
   },
   "100802211": {
-    "condition": "running_style==3&is_last_straight==1&order>=2&distance_diff_top<=10",
+    "effect": "Massively increase velocity when positioned 2nd or later within 4 lengths of the lead on the final straight. (Late Surger)",
+    "condition": "running_style==3&is_finalcorner==1&corner==0&order>=2&distance_diff_top<=10",
     "durationMs": 24000
+  },
+  "100901111": {
+    "effect": "Increase velocity and slightly recover endurance when positioned toward the front mid-race. (Medium)",
+    "condition": "distance_type==3&phase_random==1&order_rate<=50",
+    "durationMs": 24000
+  },
+  "100901211": {
+    "effect": "Recover endurance and slightly increase velocity when positioned toward the front mid-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_random==1&order_rate<=50",
+    "durationMs": 30000
   },
   "100902111": {
+    "effect": "Greatly recover endurance on an uphill. (Front Runner)",
     "condition": "running_style==1&slope==1&accumulatetime>=10"
   },
-  "100902121": {
-    "condition": "running_style==1&distance_type==4&phase_laterhalf_random==0&order_rate<=50",
+  "100902211": {
+    "effect": "Massively increase velocity when leading on the final straight with another runner within 1 length behind. (Front Runner)",
+    "condition": "running_style==1&is_finalcorner==1&corner==0&order==1&bashin_diff_behind<=1",
     "durationMs": 24000
   },
-  "100902211": {
-    "condition": "running_style==1&is_last_straight==1&order==1&bashin_diff_behind<=1",
+  "101001111": {
+    "effect": "Greatly increase velocity when positioned toward the front mid-race. (Mile)",
+    "condition": "distance_type==2&phase_random==1&order_rate<=50",
     "durationMs": 24000
+  },
+  "101001211": {
+    "effect": "Greatly increase velocity when positioned toward the front upon approaching mid-race. (Mile)",
+    "condition": "distance_type==2&phase_laterhalf_random==0&accumulatetime>=5&order_rate<=50",
+    "durationMs": 30000
+  },
+  "101002111": {
+    "effect": "Greatly increase velocity when positioned toward the front upon approaching mid-race. (Mile)",
+    "condition": "distance_type==2&phase_laterhalf_random==0&accumulatetime>=5&order_rate<=50",
+    "durationMs": 30000
+  },
+  "101002211": {
+    "effect": "Increase acceleration and slightly widen field of view when positioned toward the front in the early part of late-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_firsthalf_random==2&order_rate<=50",
+    "durationMs": 18000
   },
   "101003111": {
     "condition": "running_style==2&phase_corner_random==1&order_rate<=50&distance_type==2",
@@ -4679,6 +5731,26 @@
     "condition": "phase_firstquarter==2&order==1@phase_firstquarter==2&is_overtake==1@phase_firstquarter_random==2",
     "durationMs": 15000
   },
+  "101101111": {
+    "effect": "Greatly increase velocity late-race. (Medium)",
+    "condition": "distance_type==3&phase_random==2",
+    "durationMs": 30000
+  },
+  "101101211": {
+    "effect": "Increase acceleration and slightly widen field of view when positioned midpack or further back in the early part of late-race. (Late Surger)",
+    "condition": "running_style==3&phase_firsthalf_random==2&order_rate>=40",
+    "durationMs": 18000
+  },
+  "101102111": {
+    "effect": "Recover endurance and slightly increase velocity mid-race. (Long)",
+    "condition": "distance_type==4&phase_random==1",
+    "durationMs": 30000
+  },
+  "101102211": {
+    "effect": "Recover endurance and slightly increase velocity when positioned midpack or further back mid-race. (Late Surger)",
+    "condition": "running_style==3&phase_random==1&order_rate>=40",
+    "durationMs": 30000
+  },
   "101103111": {
     "condition": "running_style==3&phase_straight_random==1&distance_type==4&track_id==10005",
     "durationMs": 24000
@@ -4686,6 +5758,16 @@
   "101103211": {
     "condition": "distance_type==3&phase>=2&is_finalcorner==1&is_other_character_activate_advantage_skill==27@distance_type==4&phase>=2&is_finalcorner==1&is_other_character_activate_advantage_skill==27@distance_type==3&phase>=2&is_finalcorner==1&is_other_character_activate_advantage_skill==22@distance_type==4&phase>=2&is_finalcorner==1&is_other_character_activate_advantage_skill==22",
     "durationMs": 40000
+  },
+  "101201111": {
+    "effect": "Greatly increase velocity and very slightly increase acceleration when trying to pass another runner on the final corner or later. (Medium)",
+    "condition": "distance_type==3&is_finalcorner==1&corner!=0&is_overtake==1",
+    "durationMs": 30000
+  },
+  "101201211": {
+    "effect": "Greatly increase velocity in the last spurt when positioned toward the back late-race. (End Closer)",
+    "condition": "running_style==4&phase_firsthalf_random==3&is_lastspurt==1",
+    "durationMs": 30000
   },
   "101202111": {
     "condition": "running_style==4&phase_random==1&order_rate>=50",
@@ -4699,44 +5781,228 @@
     "condition": "distance_type==3&running_style==4&phase_firsthalf_random==2",
     "durationMs": 12000
   },
+  "101301111": {
+    "effect": "Greatly increase velocity when positioned toward the front mid-race. (Long)",
+    "condition": "distance_type==4&phase_random==1&order_rate<=50",
+    "durationMs": 30000
+  },
+  "101301211": {
+    "effect": "Recover endurance and slightly increase velocity when positioned toward the front upon approaching mid-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_laterhalf_random==0&order_rate<=50",
+    "durationMs": 30000
+  },
+  "101302111": {
+    "effect": "Recover endurance and slightly increase velocity mid-race. (Long)",
+    "condition": "distance_type==4&phase_random==1",
+    "durationMs": 30000
+  },
+  "101302211": {
+    "effect": "Greatly increase velocity on a straight.",
+    "condition": "straight_random==1",
+    "durationMs": 30000
+  },
   "101303111": {
+    "effect": "Increase velocity for a medium duration when positioned toward the front upon approaching late-race. (Long)",
     "condition": "distance_type==4&phase_laterhalf_random==1&order_rate<=50",
     "durationMs": 40000
   },
   "101303211": {
+    "effect": "If the skill user began the race without a late start, massively recover endurance in the early part of mid-race. (Pace, Long)",
     "condition": "is_badstart==0&running_style==2&distance_type==4&phase_firsthalf_random==1"
   },
+  "101401111": {
+    "effect": "Widen field of view and slightly increase velocity early-race. (Medium)",
+    "condition": "distance_type==3&phase_random==0",
+    "durationMs": 30000
+  },
+  "101401211": {
+    "effect": "Recover endurance and slightly increase velocity when positioned toward the front upon approaching mid-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_laterhalf_random==0&order_rate<=50",
+    "durationMs": 30000
+  },
+  "101402111": {
+    "effect": "Greatly increase passing ability when positioned near the back late-race. (Mile)",
+    "condition": "distance_type==2&phase_random==2&order_rate>50",
+    "durationMs": 30000
+  },
+  "101402211": {
+    "effect": "Increase velocity for a medium duration after passing from the outside on the final corner. (Late Surger)",
+    "condition": "running_style==3&is_finalcorner==1&corner!=0&is_behind_in==1&change_order_onetime<0",
+    "durationMs": 40000
+  },
+  "101501111": {
+    "effect": "Increase velocity for a medium duration when positioned toward the front on the final corner. (Pace Chaser)",
+    "condition": "running_style==2&is_finalcorner_random==1&order_rate<=50",
+    "durationMs": 40000
+  },
+  "101501211": {
+    "effect": "Greatly increase velocity when positioned toward the front mid-race. (Medium)",
+    "condition": "distance_type==3&phase_random==1&order_rate<=50",
+    "durationMs": 24000
+  },
+  "101502111": {
+    "effect": "Greatly recover endurance on a corner.",
+    "condition": "corner_random==1@corner_random==2@corner_random==3@corner_random==4"
+  },
+  "101502211": {
+    "effect": "Greatly increase velocity when positioned toward the front upon approaching late-race. (Long)",
+    "condition": "distance_type==4&phase_laterhalf_random==1&order_rate<=50",
+    "durationMs": 24000
+  },
+  "101601111": {
+    "effect": "Greatly increase velocity on a straight.",
+    "condition": "straight_random==1",
+    "durationMs": 30000
+  },
+  "101601211": {
+    "effect": "Greatly increase velocity during the last spurt.",
+    "condition": "is_lastspurt==1&phase_firsthalf_random==3",
+    "durationMs": 24000
+  },
   "101602111": {
+    "effect": "Increase velocity for a medium duration when trying to pass another runner in the second half of the race. (Pace/Late)",
     "condition": "running_style==2&distance_rate>=50&is_overtake==1@running_style==3&distance_rate>=50&is_overtake==1",
     "durationMs": 40000
   },
   "101602211": {
+    "effect": "Greatly increase acceleration late-race if the skill user led or was within 4 lengths of the lead just before late-race. (Pace, Long)",
     "condition": "distance_type==4&running_style==2&phase==2",
     "durationMs": 12000
   },
+  "101701111": {
+    "effect": "Greatly surge ahead late-race. (Medium)",
+    "condition": "distance_type==3&phase_random==2",
+    "durationMs": 30000
+  },
+  "101701211": {
+    "effect": "Increase performance on corners, increasing velocity for a medium duration.",
+    "condition": "all_corner_random==1",
+    "durationMs": 40000
+  },
+  "101702111": {
+    "effect": "Greatly recover endurance when positioned toward the front upon approaching mid-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_laterhalf_random==0&order_rate<=50"
+  },
+  "101702211": {
+    "effect": "Increase performance in autumn races, greatly increasing Speed and Power.",
+    "condition": "season==3"
+  },
+  "101801111": {
+    "effect": "Increase velocity for a medium duration when positioned toward the front late-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_random==2&order_rate<=50",
+    "durationMs": 40000
+  },
+  "101801211": {
+    "effect": "Increase navigation and slightly surge ahead late-race.",
+    "condition": "phase_random==2",
+    "durationMs": 30000
+  },
+  "101802111": {
+    "effect": "Increase velocity for a medium duration when trying to pass another runner. (Mile)",
+    "condition": "distance_type==2&is_overtake==1&accumulatetime>=5",
+    "durationMs": 40000
+  },
+  "101802211": {
+    "effect": "Increase acceleration and slightly surge ahead on a corner.",
+    "condition": "all_corner_random==1",
+    "durationMs": 30000
+  },
+  "101901111": {
+    "effect": "Increase velocity and slightly recover endurance when near several other runners.",
+    "condition": "near_count>=3&accumulatetime>=5",
+    "durationMs": 30000
+  },
+  "101901211": {
+    "effect": "For a medium duration, increase navigation and moderately increase acceleration late-race. (Dirt)",
+    "condition": "ground_type==2&phase_random==2",
+    "durationMs": 40000
+  },
   "101902111": {
+    "effect": "Increase velocity and slightly recover endurance after passing another runner mid-race.",
     "condition": "phase==1&change_order_onetime<0",
     "durationMs": 18000
   },
-  "101902121": {
-    "condition": "ground_type==2&phase==1&change_order_onetime<0",
-    "durationMs": 40000
-  },
   "101902211": {
+    "effect": "Increase velocity and slightly recover endurance when positioned toward the back mid-race. (Dirt)",
     "condition": "ground_type==2&phase_random==1&order_rate>=50",
     "durationMs": 24000
   },
+  "102001111": {
+    "effect": "Increase velocity for a medium duration when in the lead by a fair margin mid-race. (Long)",
+    "condition": "distance_type==4&phase_random==1&bashin_diff_behind>=1&order==1",
+    "durationMs": 40000
+  },
+  "102001211": {
+    "effect": "Increase velocity for a medium duration when positioned toward the front mid-race. (Front Runner)",
+    "condition": "running_style==1&phase_random==1&order_rate<=50",
+    "durationMs": 40000
+  },
+  "102002111": {
+    "effect": "Increase velocity and slightly recover endurance when positioned toward the front mid-race. (Front Runner)",
+    "condition": "running_style==1&phase_random==1&order_rate<=50",
+    "durationMs": 30000
+  },
+  "102002211": {
+    "effect": "Increase velocity and slightly recover endurance when passed or engaged in a challenge early or mid-race. (Front Runner)",
+    "condition": "running_style==1&phase<=1&change_order_onetime>0&accumulatetime>=5@running_style==1&phase<=1&blocked_side_continuetime>=2&accumulatetime>=5",
+    "durationMs": 30000
+  },
+  "102101111": {
+    "effect": "Greatly increase velocity when positioned midpack or further back mid-race. (Late Surger)",
+    "condition": "running_style==3&phase_random==1&order_rate>=40",
+    "durationMs": 24000
+  },
+  "102101211": {
+    "effect": "Greatly increase velocity after activating several skills mid-race.",
+    "condition": "activate_count_middle>=3",
+    "durationMs": 30000
+  },
   "102102111": {
+    "effect": "Greatly increase velocity when positioned toward the front mid-race. (Medium)",
     "condition": "distance_type==3&phase_random==1&order_rate<=50",
     "durationMs": 24000
   },
   "102102211": {
+    "effect": "Greatly increase velocity after passing another runner mid-race.",
     "condition": "phase==1&change_order_onetime<0",
     "durationMs": 18000
   },
-  "102102221": {
-    "condition": "phase==1&change_order_onetime<0",
-    "durationMs": 40000
+  "102201111": {
+    "effect": "Increase ability to break out of the pack and slightly recover endurance on the final corner. (Pace Chaser)",
+    "condition": "running_style==2&is_finalcorner_random==1&order_rate<=50",
+    "durationMs": 18000
+  },
+  "102201211": {
+    "effect": "Increase acceleration on a downhill. (Pace Chaser)",
+    "condition": "running_style==2&down_slope_random==1",
+    "durationMs": 30000
+  },
+  "102202111": {
+    "effect": "Greatly increase velocity when positioned toward the front mid-race. (Mile)",
+    "condition": "distance_type==2&phase_random==1&order_rate<=50",
+    "durationMs": 24000
+  },
+  "102202211": {
+    "effect": "Increase acceleration and slightly widen field of view when positioned toward the front in the early part of late-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_firsthalf_random==2&order_rate<=50",
+    "durationMs": 18000
+  },
+  "102301111": {
+    "effect": "Greatly recover endurance when positioned toward the front upon approaching mid-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_laterhalf_random==0&order_rate<=50"
+  },
+  "102301211": {
+    "effect": "Greatly recover endurance mid-race. (Long)",
+    "condition": "distance_type==4&phase_random==1"
+  },
+  "102302111": {
+    "effect": "Greatly recover endurance when trying to pass another runner. (Long)",
+    "condition": "distance_type==4&is_overtake==1&accumulatetime>=5"
+  },
+  "102302211": {
+    "effect": "Greatly increase velocity during the last spurt.",
+    "condition": "is_lastspurt==1&phase_firsthalf_random==3",
+    "durationMs": 24000
   },
   "102303111": {
     "condition": "running_style==2&distance_type==4&phase_firstquarter_random==2",
@@ -4745,6 +6011,24 @@
   "102303211": {
     "condition": "distance_type==4&running_style==2&phase_firsthalf_random==1"
   },
+  "102401111": {
+    "effect": "Greatly recover endurance on a straight mid-race.",
+    "condition": "phase==1&corner==0"
+  },
+  "102401211": {
+    "effect": "Increase maneuverability and slightly recover endurance when the way ahead is blocked in the last spurt.",
+    "condition": "infront_near_lane_time>=1&is_lastspurt==1&hp_per>=1",
+    "durationMs": 30000
+  },
+  "102402111": {
+    "effect": "Reduce the endurance of runners ahead and slightly increase own velocity when the way ahead is jammed mid-race. (Medium)",
+    "condition": "distance_type==3&phase==1&blocked_front_continuetime>=1",
+    "durationMs": 30000
+  },
+  "102402211": {
+    "effect": "Greatly recover endurance with flawless cornering.",
+    "condition": "corner_random==1@corner_random==2@corner_random==3@corner_random==4"
+  },
   "102403111": {
     "condition": "distance_type==4&running_style==1&is_lastspurt==1&corner==0&order==1",
     "durationMs": 18000
@@ -4752,6 +6036,16 @@
   "102403211": {
     "condition": "running_style==1&phase_random==1&order_rate<=50",
     "durationMs": 40000
+  },
+  "102501111": {
+    "effect": "Recover endurance and slightly increase velocity when positioned midpack or further back mid-race. (Late Surger)",
+    "condition": "running_style==3&phase_random==1&order_rate>=40",
+    "durationMs": 30000
+  },
+  "102501211": {
+    "effect": "Slightly leech endurance from runners ahead and slightly increase velocity when positioned toward the back mid-race. (Long)",
+    "condition": "distance_type==4&phase_random==1&order>=5",
+    "durationMs": 30000
   },
   "102502111": {
     "condition": "running_style==4&is_lastspurt==1&corner==0",
@@ -4769,17 +6063,54 @@
     "condition": "running_style==3&distance_type==4&is_lastspurt==1",
     "durationMs": 9000
   },
+  "102601111": {
+    "effect": "Greatly increase acceleration in the start dash. (Front Runner)",
+    "condition": "running_style==1&phase==0",
+    "durationMs": 12000
+  },
+  "102601211": {
+    "effect": "Recover endurance and slightly increase velocity when positioned toward the front mid-race. (Medium)",
+    "condition": "distance_type==3&phase_random==1&order<=3",
+    "durationMs": 30000
+  },
+  "102602111": {
+    "effect": "Increase velocity and slightly recover endurance when positioned toward the front mid-race. (Front Runner)",
+    "condition": "running_style==1&phase_random==1&order_rate<=50",
+    "durationMs": 30000
+  },
+  "102602211": {
+    "effect": "Decrease time lost to slow starts and very slightly increase all attributes.",
+    "condition": "always==1"
+  },
+  "102701111": {
+    "effect": "Greatly increase velocity when positioned toward the front mid-race. (Medium)",
+    "condition": "distance_type==3&phase_random==1&order_rate<=50",
+    "durationMs": 24000
+  },
+  "102701211": {
+    "effect": "Greatly increase velocity after passing another runner from the outside on the final corner. (Late Surger)",
+    "condition": "running_style==3&is_finalcorner==1&corner!=0&is_behind_in==1&change_order_onetime<0",
+    "durationMs": 30000
+  },
   "102702111": {
+    "effect": "Increase acceleration on a downhill. (Pace Chaser)",
     "condition": "running_style==2&down_slope_random==1",
     "durationMs": 30000
   },
   "102702211": {
+    "effect": "Greatly increase velocity on a downhill.",
     "condition": "down_slope_random==1",
     "durationMs": 24000
   },
-  "102702221": {
-    "condition": "down_slope_random==1",
+  "102801111": {
+    "effect": "Increase navigation for a medium duration, moderately increase acceleration, and slightly increase velocity mid-race. (Sprint)",
+    "condition": "distance_type==1&phase_random==1",
     "durationMs": 40000
+  },
+  "102801211": {
+    "effect": "Recover endurance and slightly increase velocity mid-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_random==1",
+    "durationMs": 30000
   },
   "102802111": {
     "condition": "distance_type==1&phase_random==1@distance_type==2&phase_random==1",
@@ -4790,16 +6121,14 @@
     "durationMs": 18000
   },
   "102901111": {
+    "effect": "Increase acceleration and moderately increase navigation for a medium duration when the way ahead is blocked in the last spurt.",
     "condition": "infront_near_lane_time>=1&is_lastspurt==1&hp_per>=1",
     "durationMs": 40000
   },
   "102901211": {
+    "effect": "Moderately increase acceleration for a medium duration on a downhill. (Pace Chaser)",
     "condition": "running_style==2&down_slope_random==1",
     "durationMs": 40000
-  },
-  "102901221": {
-    "condition": "running_style==2&down_slope_random==1",
-    "durationMs": 30000
   },
   "102902111": {
     "condition": "phase_random==1&running_style==2",
@@ -4813,6 +6142,26 @@
     "condition": "ground_type==1&distance_type==2&is_finalcorner_random==1",
     "durationMs": 40000
   },
+  "103001111": {
+    "effect": "Moderately increase acceleration and slightly surge ahead on a downhill. (Pace Chaser)",
+    "condition": "running_style==2&down_slope_random==1",
+    "durationMs": 30000
+  },
+  "103001211": {
+    "effect": "Recover endurance and slightly increase velocity mid-race. (Long)",
+    "condition": "distance_type==4&phase_random==1",
+    "durationMs": 30000
+  },
+  "103002111": {
+    "effect": "Recover endurance and slightly increase velocity when positioned toward the front upon approaching mid-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_laterhalf_random==0&order_rate<=50",
+    "durationMs": 30000
+  },
+  "103002211": {
+    "effect": "When positioned toward the front mid-race and a runner behind rushes, reduce that runner's endurance and increase the skill user's own velocity.",
+    "condition": "phase==1&order_rate<=50&temptation_opponent_count_behind>=1",
+    "durationMs": 30000
+  },
   "103003111": {
     "condition": "up_slope_random_later_half==1&running_style==2",
     "durationMs": 30000
@@ -4820,10 +6169,22 @@
   "103003211": {
     "condition": "track_id==10008"
   },
+  "103101111": {
+    "effect": "Recover endurance and slightly increase velocity on an uphill. (Front Runner)",
+    "condition": "running_style==1&slope==1&accumulatetime>=10",
+    "durationMs": 30000
+  },
+  "103101211": {
+    "effect": "Slightly decrease the velocity of runners behind and increase own velocity for a medium duration when positioned toward the front mid-race. (Medium)",
+    "condition": "distance_type==3&phase_random==1&order<=3",
+    "durationMs": 40000
+  },
   "103102111": {
+    "effect": "Decrease time lost to slow starts and very slightly increase all attributes.",
     "condition": "always==1"
   },
   "103102211": {
+    "effect": "Increase velocity and slightly increase acceleration on a corner. (Front Runner)",
     "condition": "running_style==1&all_corner_random==1",
     "durationMs": 30000
   },
@@ -4833,6 +6194,16 @@
   },
   "103103211": {
     "condition": "behind_near_lane_time>=3&accumulatetime>=10&distance_type==3",
+    "durationMs": 30000
+  },
+  "103201111": {
+    "effect": "Greatly increase velocity late-race. (Medium)",
+    "condition": "distance_type==3&phase_random==2",
+    "durationMs": 30000
+  },
+  "103201211": {
+    "effect": "Recover endurance and slightly increase velocity when positioned toward the front mid-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_random==1&order_rate<=50",
     "durationMs": 30000
   },
   "103202111": {
@@ -4850,6 +6221,16 @@
     "condition": "near_count>=3&accumulatetime>=5&course_distance==2000",
     "durationMs": 30000
   },
+  "103301111": {
+    "effect": "Recover endurance and slightly increase velocity when following directly behind a runner. (End Closer)",
+    "condition": "running_style==4&infront_near_lane_time>=1&accumulatetime>=10",
+    "durationMs": 30000
+  },
+  "103301211": {
+    "effect": "Greatly increase velocity in the last spurt when positioned toward the back late-race. (End Closer)",
+    "condition": "running_style==4&phase_firsthalf_random==3&is_lastspurt==1",
+    "durationMs": 30000
+  },
   "103302111": {
     "condition": "running_style==4&distance_type==3&phase_random==1&order_rate>=40&course_distance==2400",
     "durationMs": 40000
@@ -4858,24 +6239,44 @@
     "condition": "distance_type==3&phase_firsthalf_random==2&course_distance==2400",
     "durationMs": 40000
   },
+  "103401111": {
+    "effect": "Greatly increase velocity after activating several skills mid-race.",
+    "condition": "activate_count_middle>=3",
+    "durationMs": 30000
+  },
+  "103401211": {
+    "effect": "Increase velocity and greatly recover endurance when positioned toward the back mid-race. (Dirt)",
+    "condition": "ground_type==2&phase_random==1&order_rate>=50",
+    "durationMs": 18000
+  },
   "103402111": {
+    "effect": "Greatly increase velocity when near the inner rail on the final corner. (Long)",
     "condition": "distance_type==4&is_finalcorner==1&corner!=0&lane_type==0",
     "durationMs": 30000
   },
   "103402211": {
+    "effect": "Increase acceleration and slightly widen field of view on a straight during the last spurt. (End Closer)",
     "condition": "running_style==4&is_lastspurt==1&corner==0",
     "durationMs": 9000
   },
-  "103402221": {
-    "condition": "running_style==4&is_lastspurt==1&corner==0&distance_type==4",
-    "durationMs": 9000
+  "103501111": {
+    "effect": "Moderately increase acceleration and slightly increase velocity for a medium duration when trying to pass another runner. (Late Surger)",
+    "condition": "running_style==3&is_overtake==1&accumulatetime>=5",
+    "durationMs": 40000
+  },
+  "103501211": {
+    "effect": "Increase velocity and slightly recover endurance when positioned midpack or further back mid-race. (Late Surger)",
+    "condition": "running_style==3&phase_random==1&order_rate>=40",
+    "durationMs": 24000
   },
   "103502111": {
+    "effect": "Increase velocity for a medium duration on an uphill. (Late Surger)",
     "condition": "running_style==3&up_slope_random==1",
     "durationMs": 40000
   },
   "103502211": {
-    "condition": "distance_type==3&is_last_straight==1&phase>=2&order_rate>=20&order_rate<=60",
+    "effect": "Increase velocity for a medium duration when well-positioned on a straight during the last spurt. (Medium)",
+    "condition": "distance_type==3&is_lastspurt==1&corner==0&order_rate>=20&order_rate<=60",
     "durationMs": 40000
   },
   "103503111": {
@@ -4885,6 +6286,16 @@
   "103503211": {
     "condition": "running_style==3&phase_random==1&order_rate>=40&order_rate<=90",
     "durationMs": 40000
+  },
+  "103601111": {
+    "effect": "Increase velocity and slightly recover endurance when positioned toward the back mid-race. (Medium)",
+    "condition": "distance_type==3&phase_random==1&order_rate>=50",
+    "durationMs": 24000
+  },
+  "103601211": {
+    "effect": "Increase velocity and slightly surge ahead on a straight. (End Closer)",
+    "condition": "running_style==4&straight_random==1",
+    "durationMs": 30000
   },
   "103602111": {
     "condition": "distance_type==4&phase_random==1"
@@ -4897,12 +6308,62 @@
     "condition": "distance_type==4&is_finalcorner==1&corner!=0&lane_type==0",
     "durationMs": 40000
   },
+  "103701111": {
+    "effect": "Increase navigation and moderately surge ahead late-race.",
+    "condition": "phase_random==2",
+    "durationMs": 30000
+  },
+  "103701211": {
+    "effect": "Greatly increase velocity during the last spurt.",
+    "condition": "is_lastspurt==1&phase_firsthalf_random==3",
+    "durationMs": 24000
+  },
+  "103702111": {
+    "effect": "Surge ahead for a medium duration late-race. (Medium)",
+    "condition": "distance_type==3&phase_random==2",
+    "durationMs": 40000
+  },
+  "103702211": {
+    "effect": "Greatly increase velocity on a straight. (Medium)",
+    "condition": "distance_type==3&straight_random==1",
+    "durationMs": 30000
+  },
   "103703111": {
     "condition": "track_id==10006"
   },
   "103703211": {
     "condition": "running_style==3&phase_random==1&track_id==10006",
     "durationMs": 40000
+  },
+  "103801111": {
+    "effect": "Slightly surge ahead and moderately narrow the field of view of runners behind when positioned toward the front late-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_random==2&order_rate<=50",
+    "durationMs": 30000
+  },
+  "103801211": {
+    "effect": "Intimidate runners behind and slightly increase velocity when positioned toward the front early-race. (Sprint)",
+    "condition": "distance_type==1&phase_random==0&order_rate<=50&accumulatetime>=5",
+    "durationMs": 30000
+  },
+  "103802111": {
+    "effect": "Intimidate runners behind and slightly increase velocity when positioned toward the front early-race. (Sprint)",
+    "condition": "distance_type==1&phase_random==0&order_rate<=50&accumulatetime>=5",
+    "durationMs": 30000
+  },
+  "103802211": {
+    "effect": "Increase acceleration and slightly widen field of view late-race. (Sprint)",
+    "condition": "distance_type==1&phase_random==2",
+    "durationMs": 30000
+  },
+  "103901111": {
+    "effect": "Greatly increase acceleration and moderately increase navigation when the way ahead is blocked during the last spurt.",
+    "condition": "infront_near_lane_time>=1&is_lastspurt==1&hp_per>=1",
+    "durationMs": 30000
+  },
+  "103901211": {
+    "effect": "Increase velocity and slightly increase acceleration after passing from the outside on the final corner. (Late Surger)",
+    "condition": "running_style==3&is_finalcorner==1&corner!=0&is_behind_in==1&change_order_onetime<0",
+    "durationMs": 30000
   },
   "103902111": {
     "condition": "running_style==3&is_last_straight==1&order>=2&distance_diff_top<=10",
@@ -4916,6 +6377,26 @@
     "condition": "distance_type==2&down_slope_random==1@distance_type==3&down_slope_random==1",
     "durationMs": 24000
   },
+  "104001111": {
+    "effect": "Recover endurance, moderately increase own velocity, and moderately decrease velocity of runners ahead when positioned toward the back upon approaching mid-race. (Mile)",
+    "condition": "distance_type==2&phase_laterhalf_random==0&order_rate>50",
+    "durationMs": 30000
+  },
+  "104001211": {
+    "effect": "Increase acceleration and slightly widen field of view when positioned midpack or further back in the early part of late-race. (Late Surger)",
+    "condition": "running_style==3&phase_firsthalf_random==2&order_rate>=40",
+    "durationMs": 18000
+  },
+  "104002111": {
+    "effect": "Decrease movement of runners ahead and slightly recover endurance when positioned toward the back early-race. (Mile)",
+    "condition": "distance_type==2&phase_random==0&order_rate>50&accumulatetime>=3",
+    "durationMs": 30000
+  },
+  "104002211": {
+    "effect": "Recover endurance and slightly increase velocity when positioned midpack or further back upon approaching mid-race. (Late Surger)",
+    "condition": "running_style==3&phase_laterhalf_random==0&order_rate>=40",
+    "durationMs": 30000
+  },
   "104003111": {
     "condition": "running_style==3&phase_random==1&order_rate>=30&order_rate<=80",
     "durationMs": 24000
@@ -4923,6 +6404,16 @@
   "104003211": {
     "condition": "running_style==3&phase_random==1&base_power>=1200&order_rate>=40",
     "durationMs": 24000
+  },
+  "104101111": {
+    "effect": "Increase acceleration and slightly increase velocity late-race. (Sprint)",
+    "condition": "distance_type==1&phase_random==2",
+    "durationMs": 30000
+  },
+  "104101211": {
+    "effect": "Greatly increase velocity when leading by a large margin mid-race. (Sprint)",
+    "condition": "distance_type==1&phase==1&bashin_diff_behind>=3&order==1",
+    "durationMs": 30000
   },
   "104102111": {
     "condition": "distance_type==1&phase_laterhalf_random==1&order_rate<=50",
@@ -4941,10 +6432,12 @@
     "durationMs": 15000
   },
   "104201111": {
+    "effect": "Increase velocity and slightly surge ahead on a straight. (Sprint/Mile)",
     "condition": "distance_type==1&straight_random==1@distance_type==2&straight_random==1",
     "durationMs": 30000
   },
   "104201211": {
+    "effect": "Increase velocity for a medium duration when trying to pass another runner. (Sprint/Mile)",
     "condition": "distance_type==2&is_overtake==1&accumulatetime>=5@distance_type==1&is_overtake==1&accumulatetime>=5",
     "durationMs": 40000
   },
@@ -4957,14 +6450,23 @@
     "durationMs": 40000
   },
   "104301111": {
+    "effect": "Greatly increase velocity when positioned toward the front during the last spurt. (Dirt)",
     "condition": "ground_type==2&phase_random==3&order_rate<=50&is_lastspurt==1",
     "durationMs": 30000
   },
   "104301211": {
+    "effect": "Increase performance on soft and heavy ground, greatly increasing Speed and Power. (Dirt)",
     "condition": "ground_type==2&ground_condition==3@ground_type==2&ground_condition==4"
   },
-  "104301221": {
-    "condition": "ground_type==2&ground_condition>=3"
+  "104401111": {
+    "effect": "Recover endurance and slightly increase velocity on a downhill. (End Closer)",
+    "condition": "running_style==4&slope==2&accumulatetime>=10",
+    "durationMs": 30000
+  },
+  "104401211": {
+    "effect": "Unnerve runners in focus and slightly surge ahead when positioned 2nd or later late-race. (End Closer)",
+    "condition": "running_style==4&phase_random==2&order>=2",
+    "durationMs": 30000
   },
   "104402111": {
     "condition": "course_distance==2200&running_style==4&phase_firstquarter_random==2",
@@ -4978,6 +6480,24 @@
     "condition": "running_style==4&phase_random==1",
     "durationMs": 24000
   },
+  "104501111": {
+    "effect": "Increase velocity for a medium duration when positioned toward the front late-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_random==2&order_rate<=50",
+    "durationMs": 40000
+  },
+  "104501211": {
+    "effect": "Greatly recover endurance with flawless cornering.",
+    "condition": "corner_random==1@corner_random==2@corner_random==3@corner_random==4"
+  },
+  "104502111": {
+    "effect": "Increase velocity and slightly recover endurance on a corner.",
+    "condition": "all_corner_random==1",
+    "durationMs": 24000
+  },
+  "104502211": {
+    "effect": "Reduce the endurance of runners ahead and slightly recover own endurance when the way ahead is jammed mid-race. (Medium)",
+    "condition": "distance_type==3&phase==1&blocked_front_continuetime>=1"
+  },
   "104503111": {
     "condition": "phase_random==1&running_style==2",
     "durationMs": 24000
@@ -4986,15 +6506,23 @@
     "condition": "distance_type==4&running_style==2&phase==2",
     "durationMs": 12000
   },
-  "104602111": {
+  "104601111": {
+    "effect": "Greatly increase navigation for a medium duration early-race.",
+    "condition": "phase_random==0",
+    "durationMs": 40000
+  },
+  "104601211": {
+    "effect": "Increase velocity and slightly recover endurance when engaging in a challenge mid-race. (Dirt)",
     "condition": "ground_type==2&phase==1&blocked_side_continuetime>=2",
     "durationMs": 24000
   },
-  "104602121": {
+  "104602111": {
+    "effect": "Increase velocity and slightly recover endurance when engaging in a challenge mid-race. (Dirt)",
     "condition": "ground_type==2&phase==1&blocked_side_continuetime>=2",
     "durationMs": 24000
   },
   "104602211": {
+    "effect": "Greatly increase acceleration when positioned toward the front late-race. (Dirt)",
     "condition": "ground_type==2&phase_random==2&order_rate<=50",
     "durationMs": 30000
   },
@@ -5007,13 +6535,11 @@
     "durationMs": 24000
   },
   "104701111": {
+    "effect": "Greatly recover endurance when positioned toward the front mid-race. (Pace Chaser)",
     "condition": "running_style==2&phase_random==1&order_rate<=50"
   },
-  "104701121": {
-    "condition": "running_style==2&phase_random==1&order_rate<=50",
-    "durationMs": 30000
-  },
   "104701211": {
+    "effect": "Greatly increase velocity on a corner. (Medium/Long)",
     "condition": "distance_type==3&all_corner_random==1@distance_type==4&all_corner_random==1",
     "durationMs": 30000
   },
@@ -5023,6 +6549,16 @@
   },
   "104702211": {
     "condition": "season==3@season==4"
+  },
+  "104801111": {
+    "effect": "Increase acceleration and slightly recover endurance in the early part of late-race. (Pace/Late)",
+    "condition": "running_style==3&phase_firsthalf_random==2@running_style==2&phase_firsthalf_random==2",
+    "durationMs": 18000
+  },
+  "104801211": {
+    "effect": "Recover endurance and slightly increase velocity mid-race. (Pace/Late)",
+    "condition": "running_style==2&phase_random==1@running_style==3&phase_random==1",
+    "durationMs": 30000
   },
   "104802111": {
     "condition": "distance_type==3&is_finalcorner_random==1&order_rate>=40&track_id==10006",
@@ -5045,10 +6581,12 @@
     "durationMs": 9000
   },
   "104901111": {
+    "effect": "Massively increase velocity in the second half of the race, but also massively increase fatigue sometimes.",
     "condition": "distance_rate_after_random==50",
     "durationMs": 18000
   },
   "104901211": {
+    "effect": "Occasionally tap into untold inner strength, massively increasing Speed, Power, and Guts. More likely to activate when skill user is unfavored.",
     "condition": "popularity<=3&random_lot==30"
   },
   "104902111": {
@@ -5059,11 +6597,23 @@
     "condition": "phase_laterhalf_random==0&distance_type==3@phase_laterhalf_random==0&distance_type==4",
     "durationMs": 12000
   },
+  "105001111": {
+    "effect": "Recover endurance and slightly increase velocity when positioned around the very back mid-race. (End Closer)",
+    "condition": "running_style==4&phase_random==1&distance_diff_rate>=75",
+    "durationMs": 30000
+  },
+  "105001211": {
+    "effect": "Increase acceleration and slightly widen field of view on a straight during the last spurt. (End Closer)",
+    "condition": "running_style==4&is_lastspurt==1&corner==0",
+    "durationMs": 9000
+  },
   "105002111": {
-    "condition": "phase_random==1&running_style==4&order_rate>=50",
+    "effect": "Increase velocity and navigation for a medium duration when positioned around the very back mid-race. (End Closer)",
+    "condition": "phase_random==1&running_style==4&order_rate>=75",
     "durationMs": 40000
   },
   "105002211": {
+    "effect": "Increase acceleration for a medium duration when positioned midpack or further back in the early part of late-race. (Medium)",
     "condition": "distance_type==3&phase_firsthalf_random==2&order_rate>=40",
     "durationMs": 40000
   },
@@ -5074,6 +6624,16 @@
   "105003211": {
     "condition": "running_style==4&is_last_straight==1&order>=2&distance_diff_top<=10",
     "durationMs": 24000
+  },
+  "105101111": {
+    "effect": "Increase velocity and slightly recover endurance on a straight.",
+    "condition": "straight_random==1",
+    "durationMs": 30000
+  },
+  "105101211": {
+    "effect": "Increase acceleration on a downhill. (Pace Chaser)",
+    "condition": "running_style==2&down_slope_random==1",
+    "durationMs": 30000
   },
   "105102111": {
     "condition": "distance_type==2&all_corner_random==1",
@@ -5087,15 +6647,33 @@
     "condition": "distance_type==2&down_slope_random==1",
     "durationMs": 24000
   },
+  "105201111": {
+    "effect": "Increase navigation and greatly recover endurance when the way ahead is jammed early or mid-race.",
+    "condition": "phase<=1&accumulatetime>=5&blocked_front_continuetime>=1",
+    "durationMs": 20000
+  },
+  "105201211": {
+    "effect": "Recover endurance and slightly increase velocity when passed mid-race.",
+    "condition": "phase==1&change_order_onetime>0",
+    "durationMs": 30000
+  },
+  "105202111": {
+    "effect": "Greatly increase navigation and slightly increase velocity early-race.",
+    "condition": "phase_random==0",
+    "durationMs": 30000
+  },
+  "105202211": {
+    "effect": "Moderately increase acceleration and slightly increase velocity for a medium duration when trying to pass another runner. (Late Surger)",
+    "condition": "running_style==3&is_overtake==1&accumulatetime>=5",
+    "durationMs": 40000
+  },
   "105301111": {
+    "effect": "Increase velocity and slightly increase acceleration after passing from the outside on the final corner. (Late Surger)",
     "condition": "running_style==3&is_finalcorner==1&corner!=0&is_behind_in==1&change_order_onetime<0",
     "durationMs": 30000
   },
-  "105301121": {
-    "condition": "distance_type==2&running_style==3&is_finalcorner==1&corner!=0&change_order_onetime<0",
-    "durationMs": 40000
-  },
   "105301211": {
+    "effect": "Increase velocity and slightly increase acceleration when positioned toward the back on the final corner. (Mile)",
     "condition": "distance_type==2&is_finalcorner_random==1&order_rate>=50",
     "durationMs": 18000
   },
@@ -5134,16 +6712,33 @@
   "105502211": {
     "condition": "base_wiz>=1200&distance_type==3&ground_condition==1@base_wiz>=1200&distance_type==4&ground_condition==1"
   },
+  "105601111": {
+    "effect": "Increase velocity for a medium duration late-race. (Long)",
+    "condition": "distance_type==4&phase_random==2",
+    "durationMs": 40000
+  },
+  "105601211": {
+    "effect": "Great things may happen when in bracket 7.",
+    "condition": "post_number==7"
+  },
+  "105602111": {
+    "effect": "Increase velocity and very slightly increase acceleration for a medium duration after passing another runner late-race. (Long)",
+    "condition": "distance_type==4&phase==2&change_order_onetime<0",
+    "durationMs": 40000
+  },
+  "105602211": {
+    "effect": "Increase velocity for a medium duration when near the inner rail on the final corner. (Long)",
+    "condition": "distance_type==4&is_finalcorner==1&corner!=0&lane_type==0",
+    "durationMs": 40000
+  },
   "105701111": {
+    "effect": "Greatly surge ahead when positioned toward the back on a third corner just before the final corner. (Medium/Long)",
     "condition": "distance_type==3&corner_random==3&order_rate>=50@distance_type==4&corner_random==3&order_rate>=50",
     "durationMs": 30000
   },
   "105701211": {
+    "effect": "Increase acceleration and slightly widen field of view on a straight during the last spurt. (End Closer)",
     "condition": "running_style==4&is_lastspurt==1&corner==0",
-    "durationMs": 9000
-  },
-  "105701221": {
-    "condition": "distance_type==3&running_style==4&phase_firstquarter==2&corner==0@distance_type==3&running_style==4&phase_firstquarter_random==2",
     "durationMs": 9000
   },
   "105702111": {
@@ -5154,16 +6749,63 @@
     "condition": "running_style==4&distance_type==4&phase_firstquarter_random==2&order_rate>=40",
     "durationMs": 12000
   },
-  "105802111": {
-    "condition": "running_style==2&phase_firsthalf_random==2&order_rate<=50",
-    "durationMs": 18000
+  "105801111": {
+    "effect": "Increase velocity for a medium duration when positioned toward the front on the final corner. (Pace Chaser)",
+    "condition": "running_style==2&is_finalcorner_random==1&order_rate<=50",
+    "durationMs": 40000
   },
-  "105802121": {
+  "105801211": {
+    "effect": "Recover endurance and slightly increase velocity when passed mid-race.",
+    "condition": "phase==1&change_order_onetime>0",
+    "durationMs": 30000
+  },
+  "105802111": {
+    "effect": "Increase acceleration and slightly recover endurance when positioned toward the front in the early part of late-race. (Pace Chaser)",
     "condition": "running_style==2&phase_firsthalf_random==2&order_rate<=50",
     "durationMs": 18000
   },
   "105802211": {
-    "condition": "phase==1&corner!=0",
+    "effect": "Recover endurance and slightly increase velocity on a corner.",
+    "condition": "corner_random==1@corner_random==2@corner_random==3@corner_random==4",
+    "durationMs": 30000
+  },
+  "105901111": {
+    "effect": "Reduce the endurance of runners ahead and slightly surge ahead when positioned toward the back late-race. (Late Surger)",
+    "condition": "running_style==3&phase_random==2&order_rate>50",
+    "durationMs": 30000
+  },
+  "105901211": {
+    "effect": "Increase performance at Kyoto Racecourse, greatly increasing Speed, Stamina, and Wit.",
+    "condition": "track_id==10008"
+  },
+  "105902111": {
+    "effect": "Increase velocity and very slightly increase acceleration for a medium duration when positioned midpack in the second half of the race. (Late Surger)",
+    "condition": "running_style==3&distance_rate_after_random==50&order_rate>=30&order_rate<=80",
+    "durationMs": 40000
+  },
+  "105902211": {
+    "effect": "Increase acceleration for a medium duration when positioned midpack or further back in the early part of late-race. (Medium)",
+    "condition": "distance_type==3&phase_firsthalf_random==2&order_rate>=40",
+    "durationMs": 40000
+  },
+  "106001111": {
+    "effect": "Increase acceleration for a medium duration when the way ahead is jammed late-race. (Medium)",
+    "condition": "distance_type==3&phase>=2&blocked_front_continuetime>=1",
+    "durationMs": 40000
+  },
+  "106001211": {
+    "effect": "Increase velocity for a medium duration late-race. (Late Surger)",
+    "condition": "running_style==3&phase_random==2",
+    "durationMs": 40000
+  },
+  "106002111": {
+    "effect": "Increase velocity for a medium duration late-race. (Medium)",
+    "condition": "distance_type==3&phase_random==2",
+    "durationMs": 40000
+  },
+  "106002211": {
+    "effect": "Increase acceleration, moderately increase navigation, and slightly recover endurance when the way ahead is blocked in the last spurt.",
+    "condition": "infront_near_lane_time>=1&is_lastspurt==1&hp_per>=1",
     "durationMs": 30000
   },
   "106003111": {
@@ -5178,6 +6820,25 @@
     "condition": "distance_type==3&running_style==3&phase_firstquarter_random==2&order_rate>=40",
     "durationMs": 18000
   },
+  "106101111": {
+    "effect": "Increase velocity and very slightly increase acceleration for a medium duration when positioned toward the back late-race. (Sprint)",
+    "condition": "distance_type==1&phase_random==2&order_rate>50",
+    "durationMs": 40000
+  },
+  "106101211": {
+    "effect": "Widen field of view and slightly increase velocity mid-race. (Late Surger)",
+    "condition": "running_style==3&phase_random==1",
+    "durationMs": 30000
+  },
+  "106102111": {
+    "effect": "Increase velocity for a medium duration after passing from the outside on the final corner. (Late Surger)",
+    "condition": "running_style==3&is_finalcorner==1&corner!=0&is_behind_in==1&change_order_onetime<0",
+    "durationMs": 40000
+  },
+  "106102211": {
+    "effect": "Increase performance in spring, greatly increasing Speed and Power.",
+    "condition": "season==1@season==5"
+  },
   "106103111": {
     "condition": "distance_type==1&phase_random==2@distance_type==2&phase_random==2",
     "durationMs": 30000
@@ -5189,6 +6850,16 @@
   "106103221": {
     "condition": "distance_type==1&phase_laterhalf_random==1&order_rate>=40",
     "durationMs": 40000
+  },
+  "106201111": {
+    "effect": "Recover endurance and slightly increase velocity when surrounded mid-race.",
+    "condition": "phase==1&is_surrounded==1",
+    "durationMs": 30000
+  },
+  "106201211": {
+    "effect": "Increase velocity, very slightly increase acceleration, and slightly recover endurance after passing another runner late-race. (Long)",
+    "condition": "distance_type==4&phase==2&change_order_onetime<0",
+    "durationMs": 30000
   },
   "106202111": {
     "condition": "running_style==3&phase_firsthalf_random==1"
@@ -5215,6 +6886,16 @@
     "condition": "running_style==2&phase_laterhalf_random==1&order_rate<=50&distance_type==3",
     "durationMs": 24000
   },
+  "106401111": {
+    "effect": "Increase velocity for a medium duration when another runner is right behind the skill user for a long time.",
+    "condition": "behind_near_lane_time>=3&accumulatetime>=10",
+    "durationMs": 40000
+  },
+  "106401211": {
+    "effect": "Increase velocity for a medium duration when leading by a fair margin mid-race. (Long)",
+    "condition": "distance_type==4&phase_random==1&bashin_diff_behind>=1&order==1",
+    "durationMs": 40000
+  },
   "106402111": {
     "condition": "distance_type==4&straight_random==1",
     "durationMs": 40000
@@ -5224,10 +6905,12 @@
     "durationMs": 24000
   },
   "106501111": {
+    "effect": "Increase velocity for a medium duration when positioned toward the front mid-race. (Mile)",
     "condition": "distance_type==2&phase_random==1&order_rate<=50",
     "durationMs": 40000
   },
   "106501211": {
+    "effect": "Increase velocity for a medium duration when positioned toward the front upon approaching late-race. (Mile)",
     "condition": "distance_type==2&phase_laterhalf_random==1&order_rate<=50",
     "durationMs": 40000
   },
@@ -5240,18 +6923,31 @@
     "durationMs": 30000
   },
   "106601111": {
+    "effect": "Greatly expend endurance to massively increase velocity in the early part of mid-race. (Front Runner)",
     "condition": "phase_firsthalf_random==1&running_style==1",
     "durationMs": 27000
   },
   "106601211": {
-    "condition": "running_style==1&always==1",
+    "effect": "Greatly increase acceleration in the start dash. (Front Runner)",
+    "condition": "running_style==1&phase==0",
     "durationMs": 12000
   },
+  "106701111": {
+    "effect": "Recover endurance and slightly increase velocity when positioned midpack or further back upon approaching mid-race. (Late Surger)",
+    "condition": "running_style==3&phase_laterhalf_random==0&order_rate>=40",
+    "durationMs": 30000
+  },
+  "106701211": {
+    "effect": "Improve performance on right-handed tracks, greatly increasing Speed and Power.",
+    "condition": "rotation==1"
+  },
   "106702111": {
+    "effect": "Very slightly expend endurance to increase acceleration when positioned midpack or further back in the last spurt. (Late, Long)",
     "condition": "distance_type==4&running_style==3&is_lastspurt==1&order_rate>=40",
     "durationMs": 15000
   },
   "106702211": {
+    "effect": "Slightly leech endurance from runners ahead and slightly increase velocity when positioned toward the back mid-race. (Long)",
     "condition": "distance_type==4&phase_random==1&order>=5",
     "durationMs": 30000
   },
@@ -5263,12 +6959,24 @@
     "condition": "track_id==10201&distance_type==3&all_corner_random==1&motivation==5",
     "durationMs": 40000
   },
+  "106801111": {
+    "effect": "Greatly increase acceleration in the start dash. (Front Runner)",
+    "condition": "running_style==1&phase==0",
+    "durationMs": 12000
+  },
+  "106801211": {
+    "effect": "Greatly increase velocity on a straight. (Long)",
+    "condition": "distance_type==4&straight_random==1",
+    "durationMs": 30000
+  },
   "106802111": {
+    "effect": "Increase velocity for a medium duration when positioned toward the front mid-race. (Front Runner)",
     "condition": "running_style==1&phase_random==1&order_rate<=50",
     "durationMs": 40000
   },
   "106802211": {
-    "condition": "running_style==1&always==1",
+    "effect": "Greatly increase acceleration in the start dash. (Front Runner)",
+    "condition": "running_style==1&phase==0",
     "durationMs": 12000
   },
   "106803111": {
@@ -5279,11 +6987,22 @@
     "condition": "distance_type==4&running_style==1&is_lastspurt==1&corner==0&order<=3",
     "durationMs": 9000
   },
+  "106901111": {
+    "effect": "Increase velocity for a medium duration when positioned toward the front on the final corner. (Pace Chaser)",
+    "condition": "running_style==2&is_finalcorner_random==1&order_rate<=50",
+    "durationMs": 40000
+  },
+  "106901211": {
+    "effect": "Increase performance in spring, greatly increasing Speed and Power.",
+    "condition": "season==1@season==5"
+  },
   "106902111": {
+    "effect": "Greatly increase velocity on a straight.",
     "condition": "straight_random==1",
     "durationMs": 30000
   },
   "106902211": {
+    "effect": "Recover endurance and increase velocity when engaging in a challenge midpack mid-race. (Medium)",
     "condition": "distance_type==3&phase==1&order_rate<=80&order_rate>=30&blocked_side_continuetime>=2",
     "durationMs": 24000
   },
@@ -5309,16 +7028,34 @@
     "condition": "distance_type==3&phase_firstquarter_random==2&order_rate>=30&order_rate<=80",
     "durationMs": 30000
   },
+  "107101111": {
+    "effect": "Recover endurance and slightly increase velocity when positioned toward the front mid-race. (Pace Chaser)",
+    "condition": "running_style==2&phase_random==1&order_rate<=50",
+    "durationMs": 30000
+  },
+  "107101211": {
+    "effect": "Greatly increase velocity when well-positioned on a straight in the last spurt. (Medium)",
+    "condition": "distance_type==3&is_lastspurt==1&corner==0&order_rate>=20&order_rate<=60",
+    "durationMs": 30000
+  },
   "107102111": {
+    "effect": "Recover endurance and slightly increase velocity upon approaching late-race. (Pace Chaser)",
     "condition": "running_style==2&phase_laterhalf_random==1",
     "durationMs": 30000
   },
-  "107102121": {
-    "condition": "running_style==2&phase_firsthalf_random==1",
+  "107102211": {
+    "effect": "Moderately expend endurance to massively increase velocity on a straight during the last spurt. (Pace, Medium)",
+    "condition": "running_style==2&distance_type==3&corner==0&is_lastspurt==1",
     "durationMs": 30000
   },
-  "107102211": {
-    "condition": "running_style==2&distance_type==3&is_last_straight==1&phase>=2",
+  "107201111": {
+    "effect": "Increase velocity for a medium duration after passing another runner mid-race.",
+    "condition": "phase==1&change_order_onetime<0",
+    "durationMs": 40000
+  },
+  "107201211": {
+    "effect": "Greatly increase velocity and very slightly increase acceleration when pressured on the final corner or later. (Medium)",
+    "condition": "distance_type==3&is_finalcorner==1&overtake_target_time>=2",
     "durationMs": 30000
   },
   "107202111": {
@@ -5336,6 +7073,15 @@
   "107301211": {
     "condition": "distance_type==3&all_corner_random==1",
     "durationMs": 30000
+  },
+  "107401111": {
+    "effect": "Greatly recover endurance when passed mid-race.",
+    "condition": "phase==1&change_order_onetime>0"
+  },
+  "107401211": {
+    "effect": "Slightly decrease velocity and massively recover endurance when positioned midpack in the early part of mid-race. (Long)",
+    "condition": "distance_type==4&phase_firsthalf_random==1&order_rate>=40&order_rate<=80",
+    "durationMs": 12000
   },
   "107402111": {
     "condition": "running_style==3&phase_random==1&base_stamina>=1200",
@@ -5375,15 +7121,13 @@
     "durationMs": 40000
   },
   "107801111": {
+    "effect": "Increase velocity for a medium duration when positioned toward the front mid-race. (Mile)",
     "condition": "distance_type==2&phase_random==1&order_rate<=50",
     "durationMs": 40000
   },
   "107801211": {
+    "effect": "Increase velocity for a medium duration when positioned 2nd or later within 2 lengths of the lead just before late-race. (Pace Chaser)",
     "condition": "running_style==2&order>=2&distance_diff_top<=5&distance_rate>=60&phase==1",
-    "durationMs": 40000
-  },
-  "107801221": {
-    "condition": "running_style==2&order>=3&distance_rate>=50",
     "durationMs": 40000
   },
   "107802111": {
@@ -5443,10 +7187,12 @@
     "durationMs": 12000
   },
   "108301111": {
+    "effect": "Moderately expend endurance to increase acceleration when in midpack or further back in the last spurt. If at Nakayama Racecourse, slightly recover endurance instead of expending it. (Late, Long)",
     "condition": "distance_type==4&running_style==3&is_lastspurt==1&order_rate>=40&track_id==10005",
     "durationMs": 15000
   },
   "108301211": {
+    "effect": "Increase velocity and slightly recover endurance when positioned toward the back upon approaching late-race. (Medium/Long)",
     "condition": "distance_type==3&phase_laterhalf_random==1&order_rate>=50@distance_type==4&phase_laterhalf_random==1&order_rate>=50",
     "durationMs": 24000
   },
@@ -5474,14 +7220,12 @@
     "durationMs": 40000
   },
   "108501111": {
+    "effect": "When positioned midpack or further back on the final corner, slightly decrease the velocity of 3 runners ahead and 3 behind. Greatly increase own velocity. (Late Surger)",
     "condition": "running_style==3&order_rate>=40&is_finalcorner_random==1",
     "durationMs": 18000
   },
-  "108501121": {
-    "condition": "order_rate>=40&is_finalcorner_random==1&distance_type==1&temptation_count==0",
-    "durationMs": 18000
-  },
   "108501211": {
+    "effect": "Increase acceleration and slightly intimidate runners ahead when trying to pass from toward the back late-race. (Sprint/Mile)",
     "condition": "distance_type==1&phase>=2&order_rate>=50&is_overtake==1@distance_type==2&phase>=2&order_rate>=50&is_overtake==1",
     "durationMs": 20000
   },
@@ -5510,10 +7254,12 @@
     "durationMs": 40000
   },
   "108701111": {
-    "condition": "running_style==1&always==1",
+    "effect": "Increase acceleration for a medium duration in the start dash. (Front Runner)",
+    "condition": "running_style==1&phase==0",
     "durationMs": 40000
   },
   "108701211": {
+    "effect": "Increase velocity and slightly increase acceleration when positioned toward the front upon approaching late-race. (Sprint)",
     "condition": "distance_type==1&phase_laterhalf_random==1&order_rate<=50",
     "durationMs": 24000
   },
@@ -5658,10 +7404,12 @@
     "durationMs": 24000
   },
   "109801111": {
+    "effect": "Greatly increase velocity when positioned toward the front upon approaching late-race. (Dirt)",
     "condition": "ground_type==2&phase_laterhalf_random==1&order_rate<=50",
     "durationMs": 24000
   },
   "109801211": {
+    "effect": "Greatly increase Speed when the Power attribute exceeds a certain amount. If Power greatly exceeds that amount, increase Speed massively instead.",
     "condition": "ground_type==2&base_power>=1200"
   },
   "109802111": {
@@ -5675,14 +7423,12 @@
     "condition": "ground_type==2&motivation==5"
   },
   "109901111": {
+    "effect": "Recover endurance and slightly increase velocity when positioned toward the front upon approaching mid-race. (Pace Chaser)",
     "condition": "running_style==2&phase_laterhalf_random==0&order_rate<=50",
     "durationMs": 30000
   },
   "109901211": {
-    "condition": "ground_type==2&phase==1&blocked_side_continuetime>=2",
-    "durationMs": 24000
-  },
-  "109901221": {
+    "effect": "Greatly increase velocity when engaging in a challenge mid-race. (Dirt)",
     "condition": "ground_type==2&phase==1&blocked_side_continuetime>=2",
     "durationMs": 24000
   },
@@ -5695,14 +7441,12 @@
     "durationMs": 18000
   },
   "110001111": {
+    "effect": "Increase velocity for a medium duration when trying to pass another runner. (Mile)",
     "condition": "distance_type==2&is_overtake==1&accumulatetime>=5",
     "durationMs": 40000
   },
-  "110001121": {
-    "condition": "ground_type==2&is_overtake==1&accumulatetime>=5",
-    "durationMs": 24000
-  },
   "110001211": {
+    "effect": "Increase velocity for a medium duration when following directly behind another runner. (Dirt)",
     "condition": "ground_type==2&accumulatetime>=5&infront_near_lane_time>=3",
     "durationMs": 40000
   },
