@@ -41,7 +41,8 @@ the app hides it until the day and then shows it without another refresh (the SP
 optimizer is the exception: it counts only `global` skills, so it needs the next
 refresh). Items the game holds back (dated 2099) stay `jp` with no date. A skill is
 out when its first source is: an uma, a card, or for an evolved skill both the uma
-and the evolution.
+and the evolution. Dates are whole UTC days, but banners open at 22:00 UTC, so on the
+release day the app is up to 22 hours early: publish a refresh for that day after 22:00.
 
 **Champions Meetings.** The report also prints a ready-made entry for every CM newer
 than the latest one on the timeline, and names any recorded CM that differs from the
