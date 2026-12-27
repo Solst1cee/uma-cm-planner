@@ -80,7 +80,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10002",
@@ -173,7 +173,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10003",
@@ -251,7 +251,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10004",
@@ -324,7 +324,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10005",
@@ -422,7 +422,7 @@
     ],
     "hintPoolSize": 10,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10006",
@@ -540,7 +540,7 @@
     ],
     "hintPoolSize": 14,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10007",
@@ -633,7 +633,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10008",
@@ -711,7 +711,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10009",
@@ -803,7 +803,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10010",
@@ -891,7 +891,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10011",
@@ -974,7 +974,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10012",
@@ -1057,7 +1057,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10013",
@@ -1145,7 +1145,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10014",
@@ -1223,7 +1223,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10015",
@@ -1316,7 +1316,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10016",
@@ -1389,7 +1389,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10017",
@@ -1452,7 +1452,7 @@
     ],
     "hintPoolSize": 3,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10018",
@@ -1540,7 +1540,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10019",
@@ -1613,7 +1613,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10020",
@@ -1661,7 +1661,7 @@
     ],
     "hintPoolSize": 0,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10021",
@@ -1717,7 +1717,7 @@
     ],
     "hintPoolSize": 0,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10022",
@@ -1781,7 +1781,7 @@
     ],
     "hintPoolSize": 0,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10023",
@@ -1859,7 +1859,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10024",
@@ -1932,7 +1932,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10025",
@@ -2010,7 +2010,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10026",
@@ -2092,7 +2092,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10027",
@@ -2175,7 +2175,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10028",
@@ -2248,7 +2248,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10029",
@@ -2321,7 +2321,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10030",
@@ -2399,7 +2399,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10031",
@@ -2477,7 +2477,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10032",
@@ -2545,7 +2545,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10033",
@@ -2613,7 +2613,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10034",
@@ -2681,7 +2681,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10035",
@@ -2754,7 +2754,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10036",
@@ -2822,7 +2822,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10037",
@@ -2885,7 +2885,7 @@
     ],
     "hintPoolSize": 3,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10038",
@@ -2958,7 +2958,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10039",
@@ -3046,7 +3046,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10040",
@@ -3129,7 +3129,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10041",
@@ -3198,7 +3198,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10042",
@@ -3281,7 +3281,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10043",
@@ -3354,7 +3354,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10044",
@@ -3433,7 +3433,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10045",
@@ -3516,7 +3516,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10046",
@@ -3589,7 +3589,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10047",
@@ -3677,7 +3677,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10048",
@@ -3755,7 +3755,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10049",
@@ -3828,7 +3828,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10050",
@@ -3907,7 +3907,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10051",
@@ -3985,7 +3985,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10052",
@@ -4068,7 +4068,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10053",
@@ -4141,7 +4141,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10054",
@@ -4224,7 +4224,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10055",
@@ -4308,7 +4308,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10056",
@@ -4391,7 +4391,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10057",
@@ -4464,7 +4464,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10058",
@@ -4537,7 +4537,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10059",
@@ -4625,7 +4625,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10060",
@@ -4689,7 +4689,7 @@
     ],
     "hintPoolSize": 0,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10061",
@@ -4767,7 +4767,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10062",
@@ -4835,7 +4835,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10063",
@@ -4903,7 +4903,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10064",
@@ -4981,7 +4981,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10065",
@@ -5059,7 +5059,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10066",
@@ -5127,7 +5127,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10067",
@@ -5224,7 +5224,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10068",
@@ -5312,7 +5312,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10069",
@@ -5385,7 +5385,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10070",
@@ -5463,7 +5463,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10071",
@@ -5531,7 +5531,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10072",
@@ -5619,7 +5619,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10073",
@@ -5692,7 +5692,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10074",
@@ -5756,7 +5756,7 @@
     ],
     "hintPoolSize": 0,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10075",
@@ -5829,7 +5829,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10076",
@@ -5902,7 +5902,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10077",
@@ -5985,7 +5985,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10078",
@@ -6068,7 +6068,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10079",
@@ -6171,7 +6171,7 @@
     ],
     "hintPoolSize": 11,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10080",
@@ -6249,7 +6249,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10081",
@@ -6322,7 +6322,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10082",
@@ -6410,7 +6410,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10083",
@@ -6470,7 +6470,7 @@
     ],
     "hintPoolSize": 0,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10084",
@@ -6548,7 +6548,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10085",
@@ -6641,7 +6641,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10086",
@@ -6734,7 +6734,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10087",
@@ -6817,7 +6817,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10088",
@@ -6910,7 +6910,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10089",
@@ -6993,7 +6993,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10090",
@@ -7156,7 +7156,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "10092",
@@ -11013,7 +11013,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20002",
@@ -11095,7 +11095,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20003",
@@ -11172,7 +11172,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20004",
@@ -11254,7 +11254,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20005",
@@ -11340,7 +11340,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20006",
@@ -11417,7 +11417,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20007",
@@ -11499,7 +11499,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20008",
@@ -11581,7 +11581,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20009",
@@ -11657,7 +11657,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20010",
@@ -11729,7 +11729,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20011",
@@ -11797,7 +11797,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20012",
@@ -11869,7 +11869,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20013",
@@ -11946,7 +11946,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20014",
@@ -12033,7 +12033,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20015",
@@ -12106,7 +12106,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20016",
@@ -12189,7 +12189,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20017",
@@ -12276,7 +12276,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20018",
@@ -12353,7 +12353,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20019",
@@ -12445,7 +12445,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20020",
@@ -12523,7 +12523,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20021",
@@ -12587,7 +12587,7 @@
     ],
     "hintPoolSize": 0,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20022",
@@ -12678,7 +12678,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20023",
@@ -12773,7 +12773,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20024",
@@ -12864,7 +12864,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20025",
@@ -12945,7 +12945,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20026",
@@ -13037,7 +13037,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20027",
@@ -13114,7 +13114,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20028",
@@ -13206,7 +13206,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20029",
@@ -13292,7 +13292,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20030",
@@ -13381,7 +13381,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20031",
@@ -13453,7 +13453,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20032",
@@ -13545,7 +13545,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20033",
@@ -13622,7 +13622,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20034",
@@ -13695,7 +13695,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20035",
@@ -13777,7 +13777,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20036",
@@ -13939,7 +13939,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20038",
@@ -14011,7 +14011,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20039",
@@ -14108,7 +14108,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20040",
@@ -14175,7 +14175,7 @@
     ],
     "hintPoolSize": 3,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20041",
@@ -14252,7 +14252,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20042",
@@ -14344,7 +14344,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20043",
@@ -14431,7 +14431,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20044",
@@ -14512,7 +14512,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20045",
@@ -14603,7 +14603,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20046",
@@ -14694,7 +14694,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20047",
@@ -14776,7 +14776,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20048",
@@ -14868,7 +14868,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20049",
@@ -14949,7 +14949,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20050",
@@ -15035,7 +15035,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20051",
@@ -15117,7 +15117,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20052",
@@ -15194,7 +15194,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20053",
@@ -15271,7 +15271,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20054",
@@ -15368,7 +15368,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20055",
@@ -15471,7 +15471,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20056",
@@ -15562,7 +15562,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20057",
@@ -15644,7 +15644,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20058",
@@ -15740,7 +15740,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20059",
@@ -15837,7 +15837,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20060",
@@ -15924,7 +15924,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "20061",
@@ -19318,7 +19318,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30002",
@@ -19423,7 +19423,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30003",
@@ -19505,7 +19505,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30004",
@@ -19639,7 +19639,7 @@
     ],
     "hintPoolSize": 14,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30005",
@@ -19740,7 +19740,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30006",
@@ -19844,7 +19844,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30007",
@@ -19935,7 +19935,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30008",
@@ -20029,7 +20029,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30009",
@@ -20120,7 +20120,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30010",
@@ -20201,7 +20201,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30011",
@@ -20282,7 +20282,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30012",
@@ -20363,7 +20363,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30013",
@@ -20438,7 +20438,7 @@
     ],
     "hintPoolSize": 3,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30014",
@@ -20509,7 +20509,7 @@
     ],
     "hintPoolSize": 3,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30015",
@@ -20601,7 +20601,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30016",
@@ -20678,7 +20678,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30017",
@@ -20786,7 +20786,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30018",
@@ -20867,7 +20867,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30019",
@@ -20919,7 +20919,7 @@
     ],
     "hintPoolSize": 0,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30020",
@@ -21006,7 +21006,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30021",
@@ -21066,7 +21066,7 @@
     ],
     "hintPoolSize": 0,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30022",
@@ -21172,7 +21172,7 @@
     ],
     "hintPoolSize": 10,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30023",
@@ -21273,7 +21273,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30024",
@@ -21383,7 +21383,7 @@
     ],
     "hintPoolSize": 10,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30025",
@@ -21478,7 +21478,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30026",
@@ -21568,7 +21568,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30027",
@@ -21675,7 +21675,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30028",
@@ -21767,7 +21767,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30029",
@@ -21858,7 +21858,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30030",
@@ -21939,7 +21939,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30031",
@@ -22019,7 +22019,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30032",
@@ -22108,7 +22108,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30033",
@@ -22185,7 +22185,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30034",
@@ -22286,7 +22286,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30036",
@@ -22350,7 +22350,7 @@
     ],
     "hintPoolSize": 0,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30037",
@@ -22552,7 +22552,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30039",
@@ -22628,7 +22628,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30040",
@@ -22726,7 +22726,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30041",
@@ -22803,7 +22803,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30042",
@@ -22905,7 +22905,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30043",
@@ -23014,7 +23014,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30044",
@@ -23106,7 +23106,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30045",
@@ -23193,7 +23193,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30046",
@@ -23286,7 +23286,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30047",
@@ -23372,7 +23372,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30048",
@@ -23448,7 +23448,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30052",
@@ -23508,7 +23508,7 @@
     ],
     "hintPoolSize": 0,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30053",
@@ -23594,7 +23594,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30054",
@@ -23686,7 +23686,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30055",
@@ -23772,7 +23772,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30056",
@@ -23866,7 +23866,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30057",
@@ -24000,7 +24000,7 @@
     ],
     "hintPoolSize": 14,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30058",
@@ -24082,7 +24082,7 @@
     ],
     "hintPoolSize": 6,
     "server": "jp",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30059",
@@ -24158,7 +24158,7 @@
     ],
     "hintPoolSize": 4,
     "server": "jp",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30060",
@@ -24244,7 +24244,7 @@
     ],
     "hintPoolSize": 6,
     "server": "jp",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30061",
@@ -24325,7 +24325,7 @@
     ],
     "hintPoolSize": 5,
     "server": "jp",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30062",
@@ -24430,7 +24430,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30063",
@@ -24511,7 +24511,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30064",
@@ -24602,7 +24602,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30065",
@@ -24702,7 +24702,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30066",
@@ -24778,7 +24778,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30067",
@@ -24858,7 +24858,7 @@
     ],
     "hintPoolSize": 0,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30068",
@@ -24947,7 +24947,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30069",
@@ -25043,7 +25043,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30070",
@@ -25123,7 +25123,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30071",
@@ -25222,7 +25222,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30072",
@@ -25312,7 +25312,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30073",
@@ -25411,7 +25411,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30074",
@@ -25496,7 +25496,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30075",
@@ -25582,7 +25582,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30076",
@@ -25679,7 +25679,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30077",
@@ -25760,7 +25760,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30078",
@@ -25847,7 +25847,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30079",
@@ -25938,7 +25938,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30080",
@@ -26006,7 +26006,7 @@
     ],
     "hintPoolSize": 0,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30081",
@@ -26090,7 +26090,7 @@
     ],
     "hintPoolSize": 0,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30082",
@@ -26167,7 +26167,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30083",
@@ -26267,7 +26267,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30084",
@@ -26353,7 +26353,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30085",
@@ -26451,7 +26451,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30086",
@@ -26546,7 +26546,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30087",
@@ -26627,7 +26627,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30088",
@@ -26717,7 +26717,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30089",
@@ -26794,7 +26794,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30090",
@@ -26890,7 +26890,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30091",
@@ -26979,7 +26979,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30092",
@@ -27064,7 +27064,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30093",
@@ -27149,7 +27149,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30094",
@@ -27239,7 +27239,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30095",
@@ -27344,7 +27344,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30096",
@@ -27416,7 +27416,7 @@
     ],
     "hintPoolSize": 4,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30097",
@@ -27511,7 +27511,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30098",
@@ -27563,7 +27563,7 @@
     ],
     "hintPoolSize": 0,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30099",
@@ -27654,7 +27654,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30100",
@@ -27740,7 +27740,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30101",
@@ -27840,7 +27840,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30102",
@@ -27927,7 +27927,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30103",
@@ -28017,7 +28017,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30104",
@@ -28107,7 +28107,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30105",
@@ -28197,7 +28197,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30106",
@@ -28291,7 +28291,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30107",
@@ -28397,7 +28397,7 @@
     ],
     "hintPoolSize": 10,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30108",
@@ -28517,7 +28517,7 @@
     ],
     "hintPoolSize": 12,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30109",
@@ -28608,7 +28608,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30110",
@@ -28695,7 +28695,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30111",
@@ -28791,7 +28791,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30112",
@@ -28882,7 +28882,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30113",
@@ -28993,7 +28993,7 @@
     ],
     "hintPoolSize": 11,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30114",
@@ -29108,7 +29108,7 @@
     ],
     "hintPoolSize": 11,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30115",
@@ -29208,7 +29208,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30116",
@@ -29313,7 +29313,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30117",
@@ -29414,7 +29414,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30118",
@@ -29510,7 +29510,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30119",
@@ -29587,7 +29587,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30120",
@@ -29682,7 +29682,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30121",
@@ -29768,7 +29768,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30122",
@@ -29859,7 +29859,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30123",
@@ -29965,7 +29965,7 @@
     ],
     "hintPoolSize": 10,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30124",
@@ -30065,7 +30065,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30125",
@@ -30166,7 +30166,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30126",
@@ -30267,7 +30267,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30127",
@@ -30373,7 +30373,7 @@
     ],
     "hintPoolSize": 10,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30128",
@@ -30469,7 +30469,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30129",
@@ -30554,7 +30554,7 @@
     ],
     "hintPoolSize": 5,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30130",
@@ -30640,7 +30640,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30131",
@@ -30736,7 +30736,7 @@
     ],
     "hintPoolSize": 8,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30132",
@@ -30831,7 +30831,7 @@
     ],
     "hintPoolSize": 7,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30133",
@@ -30917,7 +30917,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30134",
@@ -31022,7 +31022,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30135",
@@ -31123,7 +31123,7 @@
     ],
     "hintPoolSize": 9,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30136",
@@ -31209,7 +31209,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30137",
@@ -31313,7 +31313,7 @@
     ],
     "hintPoolSize": 0,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30138",
@@ -31412,9 +31412,8 @@
       }
     ],
     "hintPoolSize": 8,
-    "server": "jp",
-    "dataVersion": "global-mdb-20261225",
-    "releaseDate": "2026-12-27"
+    "server": "global",
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30139",
@@ -31518,9 +31517,8 @@
       }
     ],
     "hintPoolSize": 9,
-    "server": "jp",
-    "dataVersion": "global-mdb-20261225",
-    "releaseDate": "2026-12-27"
+    "server": "global",
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30140",
@@ -31610,9 +31608,8 @@
       }
     ],
     "hintPoolSize": 7,
-    "server": "jp",
-    "dataVersion": "global-mdb-20261225",
-    "releaseDate": "2026-12-27"
+    "server": "global",
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30141",
@@ -31955,7 +31952,7 @@
     ],
     "hintPoolSize": 6,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30146",
@@ -32071,7 +32068,7 @@
     ],
     "hintPoolSize": 12,
     "server": "global",
-    "dataVersion": "global-mdb-20261225"
+    "dataVersion": "global-mdb-20261227"
   },
   {
     "cardId": "30147",
